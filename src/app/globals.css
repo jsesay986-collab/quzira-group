@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-public), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, serif;
+}
+
+@theme {
+  --color-navy-950: #071324;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #12305a;
+  --color-brand: #1f5fbf;
+  --color-brand-dark: #174b97;
+  --color-brand-light: #5b93e6;
+  --color-mist: #eef3fa;
+  --color-silver-50: #f6f8fb;
+  --color-silver-200: #e1e6ed;
+  --color-silver-300: #c7d0db;
+  --color-silver-500: #7a8798;
+  --color-ink-soft: #4a5a70;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  color: var(--color-navy-900);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-light);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Subtle grid used on dark sections */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Page transition: plays each time the route changes (see template.tsx) */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-page { animation: page-in 0.4s ease-out both; }
+
+/* Staggered entrance for hero content */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Mega-menu panel */
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-menu { animation: menu-in 0.18s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
