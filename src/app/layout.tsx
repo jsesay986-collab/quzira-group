@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Public_Sans, Source_Serif_4 } from "next/font/google";
+import Script from "next/script";
 
 import "./globals.css";
 
@@ -38,6 +39,20 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body className="font-sans antialiased">
+        <Script
+          id="tawk-chat-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.Tawk_API = window.Tawk_API || {}; window.Tawk_LoadStart = new Date();",
+          }}
+        />
+        <Script
+          id="tawk-chat"
+          src="https://embed.tawk.to/6b109d0862deab3c9d3192c1/1k8seaqrc"
+          strategy="lazyOnload"
+        />
+
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-navy-900 focus:shadow-lg"
