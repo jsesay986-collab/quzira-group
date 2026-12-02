@@ -4,7 +4,7 @@ import { PHOTOS } from "@/lib/photos";
 import { wrap } from "@/lib/ui";
 import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
-import { ContactBand, TextLink } from "@/components/ui";
+import { ContactBand, PageHero, TextLink } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "About",
@@ -65,14 +65,20 @@ const functions = [
 export default function AboutPage() {
   return (
     <>
+      <PageHero
+        crumbs={[{ label: "About" }]}
+        eyebrow="Who we are"
+        title="Built around dependable service."
+        text="Quzira helps organisations serve customers well and manage essential operations with care, clarity and a willingness to keep improving."
+      />
       {/* Who we are */}
       <section
         className={`${wrap} grid gap-12 py-20 md:py-28 lg:grid-cols-2 lg:items-center`}
       >
         <Reveal>
-          <h1 className="font-serif text-3xl font-semibold leading-tight md:text-4xl">
+          <h2 className="font-sans text-3xl font-bold leading-tight tracking-tight text-navy-950 md:text-4xl">
             Who we are
-          </h1>
+          </h2>
 
           <div className="mt-6 space-y-5 text-lg leading-8 text-ink-soft">
             <p>

@@ -1,76 +1,65 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articles, getArticleBySlug } from "@/data/articles";
+import { ContactBand, PageHero } from "@/components/ui";
+import { wrap } from "@/lib/ui";
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
-  return articles.map((article) => ({
-    slug: article.slug,
-  }));
+  return articles.map((article) => ({ slug: article.slug }));
 }
 
 export default async function ArticleDetailPage({ params }: ArticlePageProps) {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
 
-  if (!article) {
-    notFound();
-  }
+  if (!article) notFound();
 
   return (
-    <main className="min-h-screen bg-[#071426] px-6 py-16 text-white">
-      <div className="mx-auto max-w-3xl">
-        <Link
-          href="/insights"
-          className="inline-flex items-center gap-2 text-sm font-medium text-blue-400 hover:text-blue-300"
-        >
-          ← Back to all articles
+    <>
+      <PageHero
+        crumbs={[{ label: "Insights", href: "/insights" }, { label: article.category }]}
+        eyebrow={`${article.category} · ${article.date} · ${article.readTime}`}
+        title={article.title}
+        text={article.summary}
+      />
+      <article className={`${wrap} max-w-4xl py-14 md:py-20`}>
+        <Link href="/insights" className="group inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-dark">
+          <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span> All insights
         </Link>
-
-        <div className="mt-8 flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-wider text-blue-400">
-          <span>{article.category}</span>
-          <span className="text-gray-500">•</span>
-          <span className="text-gray-400">{article.date}</span>
-          <span className="text-gray-500">•</span>
-          <span className="text-gray-400">{article.readTime}</span>
-        </div>
-
-        <h1 className="mt-4 text-3xl font-black leading-tight sm:text-5xl">
-          {article.title}
-        </h1>
-
-        <p className="mt-6 text-lg leading-8 text-gray-300">{article.summary}</p>
-
-        <hr className="my-10 border-white/10" />
-
-        <div className="space-y-10">
-          {article.sections.map((section) => (
-            <section key={section.heading} className="space-y-4">
-              <h2 className="text-2xl font-bold text-white">{section.heading}</h2>
-
-              {section.paragraphs.map((paragraph, index) => (
-                <p key={index} className="leading-8 text-gray-300">
-                  {paragraph}
-                </p>
-              ))}
-
-              {section.bullets && (
-                <ul className="mt-4 space-y-3 rounded-2xl border border-white/10 bg-[#0B1D33] p-6 text-gray-200">
-                  {section.bullets.map((bullet) => (
-                    <li key={bullet} className="flex gap-3 leading-7">
-                      <span className="mt-1 text-blue-400">✦</span>
-                      <span>{bullet}</span>
-                    </li>
+        <div className="mt-10 space-y-12">
+          {article.sections.map((section, index) => (
+            <section key={section.heading} className="grid gap-5 md:grid-cols-[3.5rem_1fr] md:gap-8">
+              <span className="hidden pt-1 text-sm font-bold tracking-[0.16em] text-brand md:block">0{index + 1}</span>
+              <div>
+                <h2 className="font-sans text-2xl font-bold leading-tight tracking-tight text-navy-950 md:text-3xl">{section.heading}</h2>
+                <div className="mt-5 space-y-4">
+                  {section.paragraphs.map((paragraph, paragraphIndex) => (
+                    <p key={paragraphIndex} className="text-base leading-8 text-ink-soft md:text-lg">{paragraph}</p>
                   ))}
-                </ul>
-              )}
+                </div>
+                {section.bullets && (
+                  <ul className="mt-6 space-y-3 rounded-2xl border border-silver-200 bg-silver-50 p-6 md:p-7">
+                    {section.bullets.map((bullet) => (
+                      <li key={bullet} className="flex gap-3 leading-7 text-navy-900">
+                        <span aria-hidden="true" className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-pale text-xs font-black text-brand">✓</span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </section>
           ))}
         </div>
-      </div>
-    </main>
+      </article>
+      <ContactBand
+        title="Put good service into practice."
+        text="Talk with Quzira about a thoughtful, practical plan for your customers and your team."
+      />
+    </>
   );
 }

@@ -27,10 +27,7 @@ function Chevron({ open }: { open: boolean }) {
 }
 
 const plainLinks = [
-  { label: "Management", href: "/management" },
-  { label: "Projects", href: "/projects" },
   { label: "Insights", href: "/insights" },
-  { label: "Why Quzira", href: "/why-quzira" },
 ];
 
 export default function Header() {
@@ -88,16 +85,22 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 border-b border-silver-200 bg-white"
+      className="sticky top-0 z-50 border-b border-silver-200/80 bg-white/95 shadow-[0_8px_30px_rgba(8,21,47,.04)] backdrop-blur-xl"
     >
-      <div className={`${wrap} flex items-center justify-between py-4`}>
-        <Link href="/" onClick={close} className="text-2xl font-bold tracking-tight">
-          Quzira
+      <div className={`${wrap} flex items-center justify-between py-3.5`}>
+        <Link href="/" onClick={close} aria-label="Quzira home" className="group inline-flex items-center gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand to-[#1748cb] text-white shadow-lg shadow-brand/20 transition-transform group-hover:-rotate-3">
+            <svg aria-hidden="true" viewBox="0 0 32 32" className="h-7 w-7" fill="none">
+              <path d="M16 4.5a11.5 11.5 0 1 0 8.13 19.63L16 16" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M18.5 16h9M23 11.5l4.5 4.5-4.5 4.5" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+          <span className="text-[1.35rem] font-bold tracking-[-0.045em] text-navy-950">Quzira<span className="text-brand">.</span></span>
         </Link>
 
         {/* Desktop navigation */}
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-9 text-[15px] font-medium">
+          <ul className="flex items-center gap-4 text-sm font-semibold xl:gap-6">
             <li>
               <Link href="/about" onClick={close} className={linkClass("/about")}>
                 About
@@ -126,7 +129,7 @@ export default function Header() {
                 {open === id && (
                   <div
                     id={`menu-${id}`}
-                    className="animate-menu absolute inset-x-0 top-full border-t border-silver-200 bg-white shadow-xl"
+                    className="animate-menu absolute inset-x-0 top-full border-y border-silver-200 bg-white shadow-[0_24px_50px_rgba(8,21,47,.12)]"
                   >
                     {id === "services" ? (
                       <>
@@ -220,7 +223,7 @@ export default function Header() {
         <Link
           href="/contact"
           onClick={close}
-          className="hidden rounded-md bg-brand px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-brand-dark lg:inline-block"
+          className="hidden rounded-full bg-brand px-5 py-3 text-sm font-bold text-white shadow-lg shadow-brand/20 transition hover:-translate-y-0.5 hover:bg-brand-dark lg:inline-block"
         >
           Contact us
         </Link>
@@ -231,7 +234,7 @@ export default function Header() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="rounded-md border border-navy-900/20 px-4 py-2 text-sm font-semibold lg:hidden"
+          className="rounded-full border border-silver-300 bg-white px-4 py-2 text-sm font-bold text-navy-950 transition hover:border-brand hover:text-brand lg:hidden"
         >
           {mobileOpen ? "Close" : "Menu"}
         </button>
@@ -241,7 +244,7 @@ export default function Header() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="animate-menu max-h-[80vh] overflow-y-auto border-t border-silver-200 bg-white lg:hidden"
+          className="animate-menu max-h-[80vh] overflow-y-auto border-t border-silver-200 bg-white shadow-xl lg:hidden"
         >
           <ul className={`${wrap} divide-y divide-silver-200 py-2`}>
             <li>
@@ -252,7 +255,7 @@ export default function Header() {
 
             <li>
               <details>
-                <summary className="cursor-pointer list-none py-4 font-medium">Services</summary>
+                <summary className="cursor-pointer list-none py-4 font-semibold">Services</summary>
                 <ul className="space-y-3 pb-4 pl-4">
                   {services.map((s) => (
                     <li key={s.slug}>
@@ -272,7 +275,7 @@ export default function Header() {
 
             <li>
               <details>
-                <summary className="cursor-pointer list-none py-4 font-medium">Industries</summary>
+                <summary className="cursor-pointer list-none py-4 font-semibold">Industries</summary>
                 <ul className="space-y-3 pb-4 pl-4">
                   {industries.map((i) => (
                     <li key={i.slug}>
@@ -297,6 +300,10 @@ export default function Header() {
                 </Link>
               </li>
             ))}
+
+            <li><Link href="/management" onClick={close} className="block py-4 font-medium">Management</Link></li>
+            <li><Link href="/projects" onClick={close} className="block py-4 font-medium">Projects</Link></li>
+            <li><Link href="/why-quzira" onClick={close} className="block py-4 font-medium">Why Quzira</Link></li>
 
             <li className="py-4">
               <Link

@@ -1,6 +1,9 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHero, ContactBand } from "@/components/ui";
+import { PHOTOS } from "@/lib/photos";
+import { wrap } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -50,34 +53,25 @@ const services = [
 export default function ServicesPage() {
   return (
     <>
-      <section className="bg-navy-950 text-white">
-        <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand-light">
-            Quzira
-          </p>
-
-          <h1 className="mt-5 max-w-4xl font-serif text-4xl font-semibold leading-tight md:text-6xl">
-            Services that help your organisation move forward.
-          </h1>
-
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-white/75">
-            We support organisations with customer communication,
-            business administration, operations and practical
-            digital solutions.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[{ label: "Services" }]}
+        eyebrow="How we can help"
+        title="Support that helps your organisation move forward."
+        text="Customer communication, business operations and practical digital support—shaped around the work your organisation needs to get done."
+        image={PHOTOS.team}
+      />
 
       <section className="bg-silver-50">
-        <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
+        <div className={`${wrap} py-16 md:py-24`}>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <Link
                 key={service.slug}
                 href={`/services/${service.slug}`}
-                className="group flex h-full flex-col rounded-lg border border-silver-200 bg-white p-8 transition hover:-translate-y-1 hover:border-brand hover:shadow-lg"
+                className="group flex h-full flex-col rounded-2xl border border-silver-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_20px_50px_rgba(8,21,47,.09)] md:p-8"
               >
-                <h2 className="text-xl font-bold text-navy-950">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-pale text-sm font-extrabold text-brand">0{services.indexOf(service) + 1}</span>
+                <h2 className="mt-5 text-xl font-bold text-navy-950">
                   {service.title}
                 </h2>
 
@@ -97,25 +91,10 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-navy-900 text-white">
-        <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
-          <h2 className="font-serif text-3xl font-semibold md:text-4xl">
-            Let&apos;s discuss your organisation&apos;s needs.
-          </h2>
-
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-white/75">
-            Contact our team to discuss the services you need
-            and how we can support your organisation.
-          </p>
-
-          <Link
-            href="/contact?type=client"
-            className="mt-8 inline-flex rounded-md bg-white px-6 py-3 font-semibold text-navy-950 hover:bg-silver-100"
-          >
-            Contact Quzira
-          </Link>
-        </div>
-      </section>
+      <ContactBand
+        title="Let’s discuss what your organisation needs."
+        text="Tell us what you are trying to solve and we will help you explore a practical way forward."
+      />
     </>
   );
 }

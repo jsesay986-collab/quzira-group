@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { serviceCatalog } from "@/lib/services-catalog";
+import { PageHero } from "@/components/ui";
+import { PHOTOS } from "@/lib/photos";
 
 const routeAliases: Record<
   string,
@@ -101,35 +103,13 @@ export default async function ServiceDetailPage({
 
   return (
     <>
-      <section className="bg-navy-950 text-white">
-        <div className="mx-auto max-w-7xl px-6 py-16 md:py-24">
-          <Link
-            href="/services"
-            className="text-sm text-white/70 hover:text-white"
-          >
-            ← Back to all services
-          </Link>
-
-          <p className="mt-8 text-sm font-semibold uppercase tracking-widest text-brand-light">
-            Quzira Services
-          </p>
-
-          <h1 className="mt-5 max-w-4xl font-serif text-4xl font-semibold leading-tight md:text-6xl">
-            {route.title}
-          </h1>
-
-          <p className="mt-7 max-w-3xl text-lg leading-8 text-white/75">
-            {route.summary}
-          </p>
-
-          <Link
-            href="/contact?type=client"
-            className="mt-9 inline-flex rounded-md bg-white px-6 py-3 font-semibold text-navy-950 hover:bg-silver-100"
-          >
-            Request this service
-          </Link>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[{ label: "Services", href: "/services" }, { label: route.title }]}
+        eyebrow="Quzira services"
+        title={route.title}
+        text={route.summary}
+        image={PHOTOS.band}
+      />
 
       <section className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:py-24 lg:grid-cols-[1.2fr_0.8fr]">
         <div>

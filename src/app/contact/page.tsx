@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SITE } from "@/lib/data";
 import ContactForm from "@/components/ContactForm";
+import { PageHero } from "@/components/ui";
+import { PHOTOS } from "@/lib/photos";
+import { wrap } from "@/lib/ui";
 
 export const metadata: Metadata = {
   title: "Contact | Quzira",
@@ -24,29 +27,20 @@ async function ContactFormSection({ searchParams }: Props) {
 export default function ContactPage({ searchParams }: Props) {
   return (
     <div className="bg-white text-ink">
-      <section className="relative overflow-hidden bg-ink px-6 py-20 text-white md:px-12 md:py-28">
-        <div className="mx-auto max-w-7xl">
-          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-brand">
-            Contact Quzira
-          </p>
+      <PageHero
+        crumbs={[{ label: "Contact" }]}
+        eyebrow="We are ready to listen"
+        title="Tell us what your team needs."
+        text="Whether you are looking for customer support, operational assistance or a partnership, start a conversation with our team."
+        image={PHOTOS.band}
+      />
 
-          <h1 className="max-w-4xl text-4xl font-bold leading-tight md:text-6xl">
-            Tell us what you need.
-          </h1>
-
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">
-            Whether you are looking for support for your customers,
-            business operations assistance, or exploring a partnership,
-            our team is ready to hear from you.
-          </p>
-        </div>
-      </section>
-
-      <section className="px-6 py-16 md:px-12 md:py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+      <section className={`${wrap} py-16 md:py-24`}>
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
             <div className="mb-8">
-              <h2 className="text-3xl font-bold">Send us a message</h2>
+              <p className="section-kicker">Get in touch</p>
+              <h2 className="mt-3 font-sans text-3xl font-bold tracking-tight text-navy-950">Send us a message</h2>
               <p className="mt-3 max-w-xl text-ink-soft">
                 Complete the form below and tell us how Quzira can help your
                 organisation.
@@ -58,8 +52,8 @@ export default function ContactPage({ searchParams }: Props) {
             </Suspense>
           </div>
 
-          <aside className="h-fit rounded-xl border border-black/10 bg-silver-50 p-8 md:p-10">
-            <h2 className="text-2xl font-bold">Contact details</h2>
+          <aside className="h-fit rounded-2xl border border-silver-200 bg-silver-50 p-8 md:p-10">
+            <h2 className="font-sans text-2xl font-bold tracking-tight text-navy-950">Contact details</h2>
             <p className="mt-3 text-ink-soft">
               You can also reach our team directly using the information below.
             </p>

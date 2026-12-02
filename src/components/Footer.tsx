@@ -15,14 +15,16 @@ const linkClass = "transition-colors hover:text-white";
 
 export function Footer() {
   return (
-    <footer className="bg-navy-950 text-white/70">
-      <div className={`${wrap} py-16`}>
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
-            <Link href="/" className="text-2xl font-bold text-white">
-              Quzira
+    <footer className="relative overflow-hidden bg-navy-950 text-white/70">
+      <div aria-hidden="true" className="absolute -right-32 -top-56 h-[34rem] w-[34rem] rounded-full border border-white/[0.06]" />
+      <div className={`${wrap} relative py-16 md:py-20`}>
+        <div className="grid gap-12 border-b border-white/10 pb-14 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+          <div className="max-w-sm">
+            <Link href="/" className="inline-flex items-center gap-3 text-2xl font-bold tracking-tight text-white">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white">Q</span>
+              Quzira<span className="text-brand-light">.</span>
             </Link>
-            <p className="mt-4 max-w-xs leading-7">
+            <p className="mt-5 leading-7 text-white/65">
               Customer care, customer experience and business operations
               support for organisations that want to be dependable for their
               customers.
@@ -83,8 +85,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/15 pt-8 text-sm md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 pt-7 text-sm md:flex-row md:items-center md:justify-between">
           <p>© 2026 {SITE.name}. All rights reserved.</p>
+          <p className="text-white/45">Thoughtful service. Built around people.</p>
         </div>
       </div>
     </footer>

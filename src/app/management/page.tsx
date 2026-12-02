@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { wrap } from "@/lib/ui";
+import { PageHero } from "@/components/ui";
+import { PHOTOS } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Management",
@@ -68,24 +70,17 @@ const principles = [
 export default function ManagementPage() {
   return (
     <>
-      <section className="bg-silver-50">
-        <div className={`${wrap} py-16 md:py-24`}>
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand">
-            How we work
-          </p>
-          <h1 className="mt-4 max-w-4xl font-serif text-4xl font-semibold leading-tight text-navy-950 md:text-6xl">
-            Clear responsibilities. Capable teams. Consistent quality.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-ink-soft">
-            Reliable service starts with thoughtful organisation. These are the
-            responsibilities and principles that guide how Quzira works.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[{ label: "Management" }]}
+        eyebrow="How we work"
+        title="Clear responsibilities. Capable teams. Consistent quality."
+        text="Reliable service starts with thoughtful organisation. These are the responsibilities and principles that guide how Quzira works."
+        image={PHOTOS.team}
+      />
 
       <section className={`${wrap} py-16 md:py-24`}>
         <div className="max-w-2xl">
-          <h2 className="font-serif text-3xl font-semibold text-navy-950 md:text-4xl">
+          <h2 className="font-sans text-3xl font-bold tracking-tight text-navy-950 md:text-4xl">
             The teams behind our service
           </h2>
           <p className="mt-5 text-lg leading-8 text-ink-soft">
