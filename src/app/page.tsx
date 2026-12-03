@@ -125,7 +125,7 @@ export default function Home() {
                 "Regular reviews focused on quality and next steps",
               ].map((item) => <li key={item} className="flex gap-3 leading-7 text-navy-900"><span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-pale text-xs font-black text-brand">✓</span>{item}</li>)}
             </ul>
-            <div className="mt-8"><TextLink href="/why-quzira">Why organisations choose Quozira</TextLink></div>
+            <div className="mt-8"><TextLink href="/why-quozira">Why organisations choose Quozira</TextLink></div>
           </Reveal>
         </div>
       </section>

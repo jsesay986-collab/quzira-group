@@ -134,7 +134,7 @@ export default function ManagementPage() {
               together.
             </h2>
             <Link
-              href="/why-quzira"
+              href="/why-quozira"
               className="mt-5 inline-block font-semibold text-brand underline underline-offset-4 hover:text-brand-dark"
             >
               Why choose Quozira

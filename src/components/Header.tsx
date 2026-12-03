@@ -303,7 +303,7 @@ export default function Header() {
 
             <li><Link href="/management" onClick={close} className="block py-4 font-medium">Management</Link></li>
             <li><Link href="/projects" onClick={close} className="block py-4 font-medium">Projects</Link></li>
-            <li><Link href="/why-quzira" onClick={close} className="block py-4 font-medium">Why Quozira</Link></li>
+            <li><Link href="/why-quozira" onClick={close} className="block py-4 font-medium">Why Quozira</Link></li>
 
             <li className="py-4">
               <Link

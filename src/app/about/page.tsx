@@ -181,7 +181,7 @@ export default function AboutPage() {
             </p>
 
             <div className="mt-6">
-              <TextLink href="/why-quzira">Why Quozira</TextLink>
+              <TextLink href="/why-quozira">Why Quozira</TextLink>
             </div>
           </Reveal>
 

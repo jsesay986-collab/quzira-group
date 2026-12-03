@@ -6,7 +6,7 @@ import { wrap } from "@/lib/ui";
 const company = [
   { label: "About", href: "/about" },
   { label: "Management", href: "/management" },
-  { label: "Why Quozira", href: "/why-quzira" },
+  { label: "Why Quozira", href: "/why-quozira" },
   { label: "Projects", href: "/projects" },
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
