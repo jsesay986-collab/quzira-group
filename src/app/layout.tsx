@@ -1,34 +1,64 @@
 
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Public_Sans, Source_Serif_4 } from "next/font/google";
 import Script from "next/script";
 
 import "./globals.css";
 
 import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
-
-const sans = Public_Sans({
-  subsets: ["latin"],
-  variable: "--font-public",
-  display: "swap",
-});
-
-const serif = Source_Serif_4({
-  subsets: ["latin"],
-  variable: "--font-source-serif",
-  weight: ["500", "600"],
-  display: "swap",
-});
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import StructuredData from "@/components/StructuredData";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_IMAGE,
+  absoluteSiteUrl,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Quozira | Customer care and business services",
+    default: "Customer care and business operations",
     template: "%s | Quozira",
   },
-  description:
-    "Quozira provides customer care, customer experience and business operations support for organisations that want to be dependable for their customers.",
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    title: "Customer care and business operations | Quozira",
+    description: SITE_DESCRIPTION,
+    url: absoluteSiteUrl("/"),
+    siteName: SITE_NAME,
+    type: "website",
+    images: [
+      {
+        url: SOCIAL_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Quozira",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Customer care and business operations | Quozira",
+    description: SITE_DESCRIPTION,
+    images: [SOCIAL_IMAGE],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export default function RootLayout({
@@ -37,8 +67,36 @@ export default function RootLayout({
   children: ReactNode;
 }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="en">
       <body className="font-sans antialiased">
+        <StructuredData
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Organization",
+                "@id": `${SITE_URL}/#organization`,
+                name: SITE_NAME,
+                url: absoluteSiteUrl("/"),
+                description: SITE_DESCRIPTION,
+                logo: {
+                  "@type": "ImageObject",
+                  url: absoluteSiteUrl("/quozira-logo.png"),
+                },
+              },
+              {
+                "@type": "WebSite",
+                "@id": `${SITE_URL}/#website`,
+                name: SITE_NAME,
+                url: absoluteSiteUrl("/"),
+                description: SITE_DESCRIPTION,
+                inLanguage: "en",
+                publisher: { "@id": `${SITE_URL}/#organization` },
+              },
+            ],
+          }}
+        />
+        <GoogleAnalytics />
         <Script
           id="tawk-chat-init"
           strategy="beforeInteractive"

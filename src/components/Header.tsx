@@ -95,7 +95,7 @@ export default function Header() {
             alt="Quozira"
             width={2048}
             height={768}
-            priority
+            loading="eager"
             className="h-12 w-auto sm:h-[3.25rem]"
           />
         </Link>

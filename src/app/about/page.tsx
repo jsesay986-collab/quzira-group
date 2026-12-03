@@ -1,16 +1,17 @@
 
-import type { Metadata } from "next";
 import { PHOTOS } from "@/lib/photos";
 import { wrap } from "@/lib/ui";
+import { createSeoMetadata } from "@/lib/seo";
 import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
 import { ContactBand, PageHero, TextLink } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata = createSeoMetadata({
   title: "About",
   description:
-    "Learn about Quozira, our approach to customer care, customer experience and dependable business operations.",
-};
+    "Learn how Quozira approaches customer care, customer experience and reliable business operations with thoughtful, people-led support.",
+  path: "/about",
+});
 
 const values = [
   {

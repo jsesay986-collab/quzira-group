@@ -1,9 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { industries } from "@/lib/industries-data";
 import { PageHero } from "@/components/ui";
 import { wrap } from "@/lib/ui";
+import StructuredData from "@/components/StructuredData";
+import { createBreadcrumbSchema } from "@/lib/structured-data";
+import { createSeoMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -13,18 +15,19 @@ export function generateStaticParams() {
   return industries.map((industry) => ({ slug: industry.slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const industry = industries.find((item) => item.slug === slug);
 
   if (!industry) {
-    return { title: "Industry not found" };
+    notFound();
   }
 
-  return {
+  return createSeoMetadata({
     title: industry.title,
     description: industry.description,
-  };
+    path: `/industries/${slug}`,
+  });
 }
 
 export default async function IndustryDetailPage({ params }: Props) {
@@ -37,6 +40,13 @@ export default async function IndustryDetailPage({ params }: Props) {
 
   return (
     <div className="bg-white text-navy-950">
+      <StructuredData
+        data={createBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Industries", path: "/industries" },
+          { name: industry.title, path: `/industries/${slug}` },
+        ])}
+      />
       <PageHero
         crumbs={[{ label: "Industries", href: "/industries" }, { label: industry.title }]}
         eyebrow="Industry-specific support"

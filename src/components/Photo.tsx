@@ -6,7 +6,8 @@ type Props = {
   photo: { src: string; alt: string };
   className?: string;
   sizes?: string;
-  priority?: boolean;
+  loading?: "eager" | "lazy";
+  fetchPriority?: "high" | "low" | "auto";
   fallback?: React.ReactNode;
 };
 
@@ -17,7 +18,8 @@ export default function Photo({
   photo,
   className = "",
   sizes = "100vw",
-  priority = false,
+  loading,
+  fetchPriority,
   fallback,
 }: Props) {
   const isRemote = /^https:\/\//.test(photo.src);
@@ -42,7 +44,8 @@ export default function Photo({
         alt={photo.alt}
         fill
         sizes={sizes}
-        priority={priority}
+        loading={loading}
+        fetchPriority={fetchPriority}
         className="object-cover"
       />
     </div>

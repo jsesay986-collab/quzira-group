@@ -85,8 +85,8 @@ export function Footer() {
                   {SITE.email}
                 </a>
               </li>
-              <li>{SITE.phone}</li>
-              <li>{SITE.hours}</li>
+              {SITE.phone && <li>{SITE.phone}</li>}
+              {SITE.hours && <li>{SITE.hours}</li>}
             </ul>
           </div>
         </div>

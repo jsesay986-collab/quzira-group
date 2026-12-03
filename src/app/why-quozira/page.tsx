@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
 import { wrap } from "@/lib/ui";
 import Reveal from "@/components/Reveal";
 import { ContactBand, PageHero, TextLink } from "@/components/ui";
+import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Why Quozira",
-  description: "Why organisations choose Quozira for customer care, customer experience and business operations support.",
-};
+export const metadata = createSeoMetadata({
+  title: "Why Choose Quozira",
+  description:
+    "Discover Quozira's people-first approach to customer care, customer experience and practical business operations support.",
+  path: "/why-quozira",
+});
 
 const reasons = [
   { title: "We start with the customer", text: "Every good business relationship begins with understanding the customer and giving them support that actually helps." },

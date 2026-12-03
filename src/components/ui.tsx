@@ -81,7 +81,7 @@ export function PageHero({
         {image ? (
           <div className="relative mx-auto w-full max-w-xl lg:mx-0">
             <div aria-hidden="true" className="absolute -inset-4 rounded-[2rem] bg-brand/25 blur-2xl" />
-            <Photo photo={image} sizes="(min-width: 1024px) 42vw, 100vw" className="relative aspect-[5/4] w-full rounded-[1.5rem] border border-white/15 shadow-2xl shadow-black/30" />
+            <Photo photo={image} sizes="(min-width: 1024px) 42vw, 100vw" loading="eager" fetchPriority="high" className="relative aspect-[5/4] w-full rounded-[1.5rem] border border-white/15 shadow-2xl shadow-black/30" />
             <div className="absolute -bottom-5 left-5 right-5 rounded-xl border border-white/15 bg-navy-900/90 p-4 shadow-xl backdrop-blur-md sm:left-auto sm:right-6 sm:w-64">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-light">The Quozira approach</p>
               <p className="mt-2 text-sm leading-6 text-white/85">Clear plans. Thoughtful people. Better everyday service.</p>

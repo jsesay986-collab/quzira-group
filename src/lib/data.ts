@@ -1,12 +1,10 @@
-/* ------------------------------------------------------------------
-   EDIT THESE: replace with your real contact details before going live
-------------------------------------------------------------------- */
+/* Set contact fields to verified details; blank optional fields are omitted. */
 export const SITE = {
   name: "Quozira",
   email: "hello@quozira.com",
-  phone: "+000 000 000 000",
-  hours: "Monday to Friday, 8:00 to 17:00",
-  location: "Your city, Country",
+  phone: "",
+  hours: "",
+  location: "",
 };
 
 /* ----------------------------- Services ----------------------------- */
@@ -141,6 +139,26 @@ export const services: Service[] = [
       "Tools chosen to fit your needs, not the other way round",
       "Automation limited to routine work, with people handling the rest",
       "Careful introduction so teams and customers are comfortable",
+    ],
+  },
+  {
+    slug: "ai-assisted-customer-service",
+    title: "AI-assisted customer service",
+    capability: "enable",
+    summary:
+      "Use carefully scoped AI assistance for routine customer support, with people reviewing responses and handling complex needs.",
+    intro:
+      "AI can help organise repetitive customer service work, but it should use approved information and remain subject to human review. We help teams define suitable workflows, escalation rules and quality checks before using them with customers.",
+    offerings: [
+      "AI-assisted reply drafting and suggested responses",
+      "Frequently asked question and message categorisation support",
+      "Human review and escalation procedures",
+      "Testing and quality reviews for approved workflows",
+    ],
+    benefits: [
+      "Less repetitive work for customer support teams",
+      "More organised enquiries and follow-up",
+      "Human attention for complex or sensitive customer needs",
     ],
   },
 ];

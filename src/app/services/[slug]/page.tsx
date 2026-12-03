@@ -1,64 +1,16 @@
 
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { serviceCatalog } from "@/lib/services-catalog";
+import { serviceRouteAliases } from "@/lib/service-routes";
 import { PageHero } from "@/components/ui";
 import { PHOTOS } from "@/lib/photos";
-
-const routeAliases: Record<
-  string,
-  {
-    catalogSlug: string;
-    title: string;
-    summary: string;
-  }
-> = {
-  "customer-care": {
-    catalogSlug: "customer-care",
-    title: "Customer Care",
-    summary:
-      "Customer support through WhatsApp, email, social media, website chat and other communication channels.",
-  },
-
-  "customer-experience": {
-    catalogSlug: "customer-care",
-    title: "Customer Experience Management",
-    summary:
-      "We help organisations improve customer satisfaction, communication, follow-up and service quality.",
-  },
-
-  "business-process-outsourcing": {
-    catalogSlug: "business-administration",
-    title: "Business Process Outsourcing",
-    summary:
-      "We help organisations outsource selected customer service, administrative and operational activities.",
-  },
-
-  "workforce-operations": {
-    catalogSlug: "operations-management",
-    title: "Workforce and Operations Support",
-    summary:
-      "We support workforce coordination, operational planning, task management and daily business activities.",
-  },
-
-  "quality-reporting": {
-    catalogSlug: "quality-assurance-reporting",
-    title: "Quality Assurance and Reporting",
-    summary:
-      "We help organisations review service quality, monitor performance and prepare useful management reports.",
-  },
-
-  "digital-solutions": {
-    catalogSlug: "digital-business-support",
-    title: "Digital Solutions",
-    summary:
-      "We support practical digital tools, online communication and AI-assisted business workflows.",
-  },
-};
+import StructuredData from "@/components/StructuredData";
+import { createBreadcrumbSchema } from "@/lib/structured-data";
+import { absoluteSiteUrl, createSeoMetadata, SITE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
-  return Object.keys(routeAliases).map((slug) => ({
+  return Object.keys(serviceRouteAliases).map((slug) => ({
     slug,
   }));
 }
@@ -67,27 +19,26 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateMetadata({
-  params,
-}: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const route = routeAliases[slug];
+  const route = serviceRouteAliases[slug];
 
   if (!route) {
-    return { title: "Service not found" };
+    notFound();
   }
 
-  return {
+  return createSeoMetadata({
     title: route.title,
     description: route.summary,
-  };
+    path: `/services/${slug}`,
+  });
 }
 
 export default async function ServiceDetailPage({
   params,
 }: Props) {
   const { slug } = await params;
-  const route = routeAliases[slug];
+  const route = serviceRouteAliases[slug];
 
   if (!route) {
     notFound();
@@ -103,6 +54,24 @@ export default async function ServiceDetailPage({
 
   return (
     <>
+      <StructuredData
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: route.title,
+          serviceType: route.title,
+          description: route.summary,
+          provider: { "@id": `${SITE_URL}/#organization` },
+          url: absoluteSiteUrl(`/services/${slug}`),
+        }}
+      />
+      <StructuredData
+        data={createBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: route.title, path: `/services/${slug}` },
+        ])}
+      />
       <PageHero
         crumbs={[{ label: "Services", href: "/services" }, { label: route.title }]}
         eyebrow="Quozira services"

@@ -1,17 +1,18 @@
 
 import Link from "next/link";
-import type { Metadata } from "next";
 import Photo from "@/components/Photo";
 import { industries } from "@/lib/industries-data";
 import { PHOTOS } from "@/lib/photos";
 import { PageHero } from "@/components/ui";
 import { wrap } from "@/lib/ui";
+import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Industries",
+export const metadata = createSeoMetadata({
+  title: "Industries We Support",
   description:
-    "Explore how Quozira supports organisations across retail, finance, telecoms, travel, technology, healthcare and more.",
-};
+    "Explore customer care and business operations support for retail, finance, telecoms, travel, technology, healthcare and other sectors.",
+  path: "/industries",
+});
 
 export default function IndustriesPage() {
   return (

@@ -4,6 +4,14 @@ import Photo from "@/components/Photo";
 import { PageHero } from "@/components/ui";
 import { PHOTOS } from "@/lib/photos";
 import { wrap } from "@/lib/ui";
+import { createSeoMetadata } from "@/lib/seo";
+
+export const metadata = createSeoMetadata({
+  title: "Customer Service and Operations Insights",
+  description:
+    "Practical guidance from Quozira on customer care, service quality, customer experience and dependable business operations.",
+  path: "/insights",
+});
 
 export default function InsightsPage() {
   return (

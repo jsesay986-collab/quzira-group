@@ -7,6 +7,14 @@ import { btnLight, btnPrimary, wrap } from "@/lib/ui";
 import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
 import { Arrow, TextLink } from "@/components/ui";
+import { createSeoMetadata } from "@/lib/seo";
+
+export const metadata = createSeoMetadata({
+  title: "Customer care and business operations",
+  description:
+    "Quozira helps organisations deliver thoughtful customer care, improve customer experience and manage dependable business operations.",
+  path: "/",
+});
 
 const steps = [
   { number: "01", title: "We listen", text: "We learn how your business works, what your customers need and where support would make the biggest difference." },
@@ -47,7 +55,7 @@ export default function Home() {
           <div className="relative mx-auto w-full max-w-[36rem] lg:mx-0 lg:justify-self-end">
             <div aria-hidden="true" className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-brand/40 via-brand/10 to-teal/20 blur-2xl" />
             <div className="relative rounded-[1.5rem] border border-white/15 bg-white/10 p-2 shadow-2xl shadow-black/30 backdrop-blur-sm">
-              <Photo photo={PHOTOS.hero} priority sizes="(min-width: 1024px) 44vw, 100vw" className="aspect-[4/4.2] w-full rounded-[1.1rem]" />
+              <Photo photo={PHOTOS.hero} loading="eager" fetchPriority="high" sizes="(min-width: 1024px) 44vw, 100vw" className="aspect-[4/4.2] w-full rounded-[1.1rem]" />
               <div className="absolute inset-x-2 bottom-2 rounded-b-[1.1rem] bg-gradient-to-t from-navy-950/95 via-navy-950/70 to-transparent p-6 pt-16 sm:p-8 sm:pt-20">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-light">A practical partner</p>
                 <p className="mt-2 max-w-sm text-xl font-semibold leading-snug text-white sm:text-2xl">Good conversations. Reliable follow-through.</p>

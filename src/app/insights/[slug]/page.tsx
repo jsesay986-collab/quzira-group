@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { articles, getArticleBySlug } from "@/data/articles";
 import { ContactBand, PageHero } from "@/components/ui";
 import { wrap } from "@/lib/ui";
+import StructuredData from "@/components/StructuredData";
+import { createBreadcrumbSchema } from "@/lib/structured-data";
+import { createSeoMetadata } from "@/lib/seo";
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -10,6 +13,22 @@ interface ArticlePageProps {
 
 export function generateStaticParams() {
   return articles.map((article) => ({ slug: article.slug }));
+}
+
+export async function generateMetadata({ params }: ArticlePageProps) {
+  const { slug } = await params;
+  const article = getArticleBySlug(slug);
+
+  if (!article) {
+    notFound();
+  }
+
+  return createSeoMetadata({
+    title: article.title,
+    description: article.summary,
+    path: `/insights/${slug}`,
+    type: "article",
+  });
 }
 
 export default async function ArticleDetailPage({ params }: ArticlePageProps) {
@@ -20,6 +39,13 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
 
   return (
     <>
+      <StructuredData
+        data={createBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Insights", path: "/insights" },
+          { name: article.title, path: `/insights/${slug}` },
+        ])}
+      />
       <PageHero
         crumbs={[{ label: "Insights", href: "/insights" }, { label: article.category }]}
         eyebrow={`${article.category} · ${article.date} · ${article.readTime}`}

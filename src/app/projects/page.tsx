@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
 import { scenarios } from "@/lib/data";
 import { wrap } from "@/lib/ui";
 import Reveal from "@/components/Reveal";
 import { ContactBand, PageHero } from "@/components/ui";
+import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description: "Illustrative scenarios showing how Quozira plans and runs typical customer care and operations projects.",
-};
+export const metadata = createSeoMetadata({
+  title: "Project Approaches",
+  description:
+    "See illustrative examples of how Quozira plans customer care, business operations and service quality projects. These are not client case studies.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

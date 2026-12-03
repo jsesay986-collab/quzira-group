@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SITE } from "@/lib/data";
 import ContactForm from "@/components/ContactForm";
 import { PageHero } from "@/components/ui";
 import { PHOTOS } from "@/lib/photos";
 import { wrap } from "@/lib/ui";
+import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact | Quozira",
+export const metadata = createSeoMetadata({
+  title: "Contact",
   description:
-    "Contact Quozira for customer care, business operations support, or partnership opportunities.",
-};
+    "Contact Quozira to discuss customer support, customer experience, business operations or partnership enquiries.",
+  path: "/contact",
+});
 
 type Props = {
   searchParams: Promise<{ type?: string }>;
@@ -71,29 +72,35 @@ export default function ContactPage({ searchParams }: Props) {
                 </dd>
               </div>
 
-              <div>
-                <dt className="text-sm font-medium text-ink-soft">Telephone</dt>
-                <dd className="mt-2 font-semibold">
-                  <a
-                    href={`tel:${SITE.phone.replace(/\s/g, "")}`}
-                    className="text-brand hover:underline"
-                  >
-                    {SITE.phone}
-                  </a>
-                </dd>
-              </div>
+              {SITE.phone && (
+                <div>
+                  <dt className="text-sm font-medium text-ink-soft">Telephone</dt>
+                  <dd className="mt-2 font-semibold">
+                    <a
+                      href={`tel:${SITE.phone.replace(/\s/g, "")}`}
+                      className="text-brand hover:underline"
+                    >
+                      {SITE.phone}
+                    </a>
+                  </dd>
+                </div>
+              )}
 
-              <div>
-                <dt className="text-sm font-medium text-ink-soft">
-                  Opening hours
-                </dt>
-                <dd className="mt-2 font-semibold">{SITE.hours}</dd>
-              </div>
+              {SITE.hours && (
+                <div>
+                  <dt className="text-sm font-medium text-ink-soft">
+                    Opening hours
+                  </dt>
+                  <dd className="mt-2 font-semibold">{SITE.hours}</dd>
+                </div>
+              )}
 
-              <div>
-                <dt className="text-sm font-medium text-ink-soft">Location</dt>
-                <dd className="mt-2 font-semibold">{SITE.location}</dd>
-              </div>
+              {SITE.location && (
+                <div>
+                  <dt className="text-sm font-medium text-ink-soft">Location</dt>
+                  <dd className="mt-2 font-semibold">{SITE.location}</dd>
+                </div>
+              )}
             </dl>
 
             <div className="mt-8 border-t border-black/10 pt-6">

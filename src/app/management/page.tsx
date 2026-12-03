@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { wrap } from "@/lib/ui";
 import { PageHero } from "@/components/ui";
 import { PHOTOS } from "@/lib/photos";
+import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createSeoMetadata({
   title: "Management",
   description:
-    "Learn how Quozira organises responsibilities, supports its teams and maintains consistent service quality.",
-};
+    "Learn how Quozira organises responsibilities, supports service teams and maintains consistent delivery standards.",
+  path: "/management",
+});
 
 const departments = [
   {
