@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { capabilities, services } from "@/lib/data";
@@ -88,14 +89,15 @@ export default function Header() {
       className="sticky top-0 z-50 border-b border-silver-200/80 bg-white/95 shadow-[0_8px_30px_rgba(8,21,47,.04)] backdrop-blur-xl"
     >
       <div className={`${wrap} flex items-center justify-between py-3.5`}>
-        <Link href="/" onClick={close} aria-label="Quozira home" className="group inline-flex items-center gap-3">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand to-[#1748cb] text-white shadow-lg shadow-brand/20 transition-transform group-hover:-rotate-3">
-            <svg aria-hidden="true" viewBox="0 0 32 32" className="h-7 w-7" fill="none">
-              <path d="M16 4.5a11.5 11.5 0 1 0 8.13 19.63L16 16" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M18.5 16h9M23 11.5l4.5 4.5-4.5 4.5" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
-          <span className="text-[1.35rem] font-bold tracking-[-0.045em] text-navy-950">Quozira<span className="text-brand">.</span></span>
+        <Link href="/" onClick={close} aria-label="Quozira home" className="inline-flex items-center">
+          <Image
+            src="/quozira-logo.png"
+            alt="Quozira"
+            width={2048}
+            height={768}
+            priority
+            className="h-12 w-auto sm:h-[3.25rem]"
+          />
         </Link>
 
         {/* Desktop navigation */}

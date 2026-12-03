@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { SITE, services } from "@/lib/data";
 import { industries } from "@/lib/industries-data";
 import { wrap } from "@/lib/ui";
@@ -20,9 +21,14 @@ export function Footer() {
       <div className={`${wrap} relative py-16 md:py-20`}>
         <div className="grid gap-12 border-b border-white/10 pb-14 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div className="max-w-sm">
-            <Link href="/" className="inline-flex items-center gap-3 text-2xl font-bold tracking-tight text-white">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white">Q</span>
-              Quozira<span className="text-brand-light">.</span>
+            <Link href="/" aria-label="Quozira home" className="inline-flex items-center rounded-lg bg-white p-1.5">
+              <Image
+                src="/quozira-logo.png"
+                alt="Quozira"
+                width={2048}
+                height={768}
+                className="h-12 w-auto"
+              />
             </Link>
             <p className="mt-5 leading-7 text-white/65">
               Customer care, customer experience and business operations
