@@ -27,7 +27,7 @@ export default function Home() {
               Better service starts with <span className="text-brand-light">people who care.</span>
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-white/75 md:text-xl md:leading-9">
-              Quzira helps organisations deliver thoughtful customer care and dependable operations—with clear plans, capable people and practical support.
+              Quozira helps organisations deliver thoughtful customer care and dependable operations—with clear plans, capable people and practical support.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/contact?type=client" className={`${btnPrimary} rounded-full px-7 py-3.5 shadow-lg shadow-brand/25`}>
@@ -60,7 +60,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-label="Quzira service principles" className="border-b border-silver-200 bg-white">
+      <section aria-label="Quozira service principles" className="border-b border-silver-200 bg-white">
         <div className={`${wrap} grid gap-5 py-7 sm:grid-cols-3 sm:gap-8 md:py-9`}>
           {[
             ["Designed around your customers", "Support that reflects the way your customers prefer to connect."],
@@ -125,7 +125,7 @@ export default function Home() {
                 "Regular reviews focused on quality and next steps",
               ].map((item) => <li key={item} className="flex gap-3 leading-7 text-navy-900"><span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-pale text-xs font-black text-brand">✓</span>{item}</li>)}
             </ul>
-            <div className="mt-8"><TextLink href="/why-quzira">Why organisations choose Quzira</TextLink></div>
+            <div className="mt-8"><TextLink href="/why-quzira">Why organisations choose Quozira</TextLink></div>
           </Reveal>
         </div>
       </section>

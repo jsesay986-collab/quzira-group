@@ -58,7 +58,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
       </article>
       <ContactBand
         title="Put good service into practice."
-        text="Talk with Quzira about a thoughtful, practical plan for your customers and your team."
+        text="Talk with Quozira about a thoughtful, practical plan for your customers and your team."
       />
     </>
   );

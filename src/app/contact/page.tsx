@@ -7,9 +7,9 @@ import { PHOTOS } from "@/lib/photos";
 import { wrap } from "@/lib/ui";
 
 export const metadata: Metadata = {
-  title: "Contact | Quzira",
+  title: "Contact | Quozira",
   description:
-    "Contact Quzira for customer care, business operations support, or partnership opportunities.",
+    "Contact Quozira for customer care, business operations support, or partnership opportunities.",
 };
 
 type Props = {
@@ -42,7 +42,7 @@ export default function ContactPage({ searchParams }: Props) {
               <p className="section-kicker">Get in touch</p>
               <h2 className="mt-3 font-sans text-3xl font-bold tracking-tight text-navy-950">Send us a message</h2>
               <p className="mt-3 max-w-xl text-ink-soft">
-                Complete the form below and tell us how Quzira can help your
+                Complete the form below and tell us how Quozira can help your
                 organisation.
               </p>
             </div>

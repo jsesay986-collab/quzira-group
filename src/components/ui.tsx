@@ -72,7 +72,7 @@ export function PageHero({
               ))}
             </ol>
           </nav>
-          <p className="section-kicker mt-8 text-brand-light">{eyebrow ?? "Quzira · People-first support"}</p>
+          <p className="section-kicker mt-8 text-brand-light">{eyebrow ?? "Quozira · People-first support"}</p>
           <h1 className="mt-5 max-w-4xl font-sans text-4xl font-bold leading-[1.04] tracking-[-0.045em] md:text-6xl lg:text-[4.25rem]">
             {title}
           </h1>
@@ -83,7 +83,7 @@ export function PageHero({
             <div aria-hidden="true" className="absolute -inset-4 rounded-[2rem] bg-brand/25 blur-2xl" />
             <Photo photo={image} sizes="(min-width: 1024px) 42vw, 100vw" className="relative aspect-[5/4] w-full rounded-[1.5rem] border border-white/15 shadow-2xl shadow-black/30" />
             <div className="absolute -bottom-5 left-5 right-5 rounded-xl border border-white/15 bg-navy-900/90 p-4 shadow-xl backdrop-blur-md sm:left-auto sm:right-6 sm:w-64">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-light">The Quzira approach</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-light">The Quozira approach</p>
               <p className="mt-2 text-sm leading-6 text-white/85">Clear plans. Thoughtful people. Better everyday service.</p>
             </div>
           </div>

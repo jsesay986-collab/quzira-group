@@ -10,7 +10,7 @@ import { wrap } from "@/lib/ui";
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "Explore how Quzira supports organisations across retail, finance, telecoms, travel, technology, healthcare and more.",
+    "Explore how Quozira supports organisations across retail, finance, telecoms, travel, technology, healthcare and more.",
 };
 
 export default function IndustriesPage() {
@@ -32,7 +32,7 @@ export default function IndustriesPage() {
             </h2>
 
             <p className="mt-3 max-w-2xl leading-7 text-ink-soft">
-              Explore how Quzira can help your organisation
+              Explore how Quozira can help your organisation
               deliver better service and manage its operations.
             </p>
           </div>

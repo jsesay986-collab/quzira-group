@@ -1,6 +1,6 @@
 
 /**
- * Quzira
+ * Quozira
  * Shared layout and button styles
  */
 

@@ -6,7 +6,7 @@ import { ContactBand, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Illustrative scenarios showing how Quzira plans and runs typical customer care and operations projects.",
+  description: "Illustrative scenarios showing how Quozira plans and runs typical customer care and operations projects.",
 };
 
 export default function ProjectsPage() {

@@ -43,7 +43,7 @@ export const insightArticles: InsightArticle[] = [
         ],
       },
       {
-        heading: "3. How will your team and Quzira stay aligned?",
+        heading: "3. How will your team and Quozira stay aligned?",
         paragraphs: [
           "Shared notes, weekly check-ins, and a named point of contact prevent mixed messages and help new specialists ramp up smoothly.",
         ],

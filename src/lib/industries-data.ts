@@ -21,7 +21,7 @@ export const industries: Industry[] = [
       alt: "A welcoming, well-organised retail store",
     },
     introduction:
-      "Quzira helps retail and e-commerce businesses deliver reliable customer service, manage customer requests, and support smooth daily operations.",
+      "Quozira helps retail and e-commerce businesses deliver reliable customer service, manage customer requests, and support smooth daily operations.",
     services: [
       "Customer care and order enquiries",
       "Order tracking and delivery support",
@@ -53,7 +53,7 @@ export const industries: Industry[] = [
       alt: "A professional working at a desk with financial information",
     },
     introduction:
-      "Quzira supports banking and financial service teams with customer communication, administrative processes, documentation, and operational assistance.",
+      "Quozira supports banking and financial service teams with customer communication, administrative processes, documentation, and operational assistance.",
     services: [
       "Customer account enquiries",
       "Customer service and complaint handling",
@@ -85,7 +85,7 @@ export const industries: Industry[] = [
       alt: "A person using a laptop for digital communication",
     },
     introduction:
-      "Quzira helps telecoms and media businesses manage customer enquiries, service requests, communication workflows, and quality monitoring.",
+      "Quozira helps telecoms and media businesses manage customer enquiries, service requests, communication workflows, and quality monitoring.",
     services: [
       "Customer care",
       "Technical enquiry coordination",
@@ -117,7 +117,7 @@ export const industries: Industry[] = [
       alt: "An aircraft flying above the clouds",
     },
     introduction:
-      "Quzira supports travel and tourism organisations with customer enquiries, booking-related communication, information requests, and administrative coordination.",
+      "Quozira supports travel and tourism organisations with customer enquiries, booking-related communication, information requests, and administrative coordination.",
     services: [
       "Travel information support",
       "Booking enquiry assistance",
@@ -149,7 +149,7 @@ export const industries: Industry[] = [
       alt: "A technology team collaborating around computers",
     },
     introduction:
-      "Quzira helps technology companies support their users, manage enquiries, coordinate service requests, and improve everyday business operations.",
+      "Quozira helps technology companies support their users, manage enquiries, coordinate service requests, and improve everyday business operations.",
     services: [
       "Customer and user support",
       "Product enquiry assistance",
@@ -181,7 +181,7 @@ export const industries: Industry[] = [
       alt: "Healthcare professionals reviewing information on a tablet",
     },
     introduction:
-      "Quzira provides administrative and customer communication support to healthcare organisations while respecting confidentiality and the importance of accurate information.",
+      "Quozira provides administrative and customer communication support to healthcare organisations while respecting confidentiality and the importance of accurate information.",
     services: [
       "Appointment enquiry assistance",
       "Administrative coordination",
@@ -213,7 +213,7 @@ export const industries: Industry[] = [
       alt: "Electricity pylons against an evening sky",
     },
     introduction:
-      "Quzira helps utility providers manage customer enquiries, service updates and routine administrative requests with clear, consistent communication.",
+      "Quozira helps utility providers manage customer enquiries, service updates and routine administrative requests with clear, consistent communication.",
     services: [
       "Billing and account enquiries",
       "Service interruption communication",
@@ -245,7 +245,7 @@ export const industries: Industry[] = [
       alt: "People gathered together in a community setting",
     },
     introduction:
-      "Quzira supports public service teams with clear information workflows and respectful assistance, helping people navigate routine enquiries and requests.",
+      "Quozira supports public service teams with clear information workflows and respectful assistance, helping people navigate routine enquiries and requests.",
     services: [
       "General information enquiries",
       "Appointment and request coordination",

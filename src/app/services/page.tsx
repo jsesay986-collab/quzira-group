@@ -8,7 +8,7 @@ import { wrap } from "@/lib/ui";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore Quzira customer care, customer experience, business process outsourcing, workforce support, quality reporting and digital solutions.",
+    "Explore Quozira customer care, customer experience, business process outsourcing, workforce support, quality reporting and digital solutions.",
 };
 
 const services = [

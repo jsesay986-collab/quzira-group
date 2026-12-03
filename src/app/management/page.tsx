@@ -7,7 +7,7 @@ import { PHOTOS } from "@/lib/photos";
 export const metadata: Metadata = {
   title: "Management",
   description:
-    "Learn how Quzira organises responsibilities, supports its teams and maintains consistent service quality.",
+    "Learn how Quozira organises responsibilities, supports its teams and maintains consistent service quality.",
 };
 
 const departments = [
@@ -74,7 +74,7 @@ export default function ManagementPage() {
         crumbs={[{ label: "Management" }]}
         eyebrow="How we work"
         title="Clear responsibilities. Capable teams. Consistent quality."
-        text="Reliable service starts with thoughtful organisation. These are the responsibilities and principles that guide how Quzira works."
+        text="Reliable service starts with thoughtful organisation. These are the responsibilities and principles that guide how Quozira works."
         image={PHOTOS.team}
       />
 
@@ -137,7 +137,7 @@ export default function ManagementPage() {
               href="/why-quzira"
               className="mt-5 inline-block font-semibold text-brand underline underline-offset-4 hover:text-brand-dark"
             >
-              Why choose Quzira
+              Why choose Quozira
             </Link>
           </div>
           <Link

@@ -6,7 +6,7 @@ import { wrap } from "@/lib/ui";
 const company = [
   { label: "About", href: "/about" },
   { label: "Management", href: "/management" },
-  { label: "Why Quzira", href: "/why-quzira" },
+  { label: "Why Quozira", href: "/why-quzira" },
   { label: "Projects", href: "/projects" },
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
@@ -22,7 +22,7 @@ export function Footer() {
           <div className="max-w-sm">
             <Link href="/" className="inline-flex items-center gap-3 text-2xl font-bold tracking-tight text-white">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand text-white">Q</span>
-              Quzira<span className="text-brand-light">.</span>
+              Quozira<span className="text-brand-light">.</span>
             </Link>
             <p className="mt-5 leading-7 text-white/65">
               Customer care, customer experience and business operations

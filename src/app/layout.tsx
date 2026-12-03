@@ -24,11 +24,11 @@ const serif = Source_Serif_4({
 
 export const metadata: Metadata = {
   title: {
-    default: "Quzira | Customer care and business services",
-    template: "%s | Quzira",
+    default: "Quozira | Customer care and business services",
+    template: "%s | Quozira",
   },
   description:
-    "Quzira provides customer care, customer experience and business operations support for organisations that want to be dependable for their customers.",
+    "Quozira provides customer care, customer experience and business operations support for organisations that want to be dependable for their customers.",
 };
 
 export default function RootLayout({

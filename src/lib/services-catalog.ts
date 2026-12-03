@@ -19,7 +19,7 @@ export const serviceCatalog: Service[] = [
     summary:
       "Professional customer support that helps organisations respond to customers, resolve questions and build lasting trust.",
     description:
-      "Quzira supports organisations by managing customer enquiries, requests, complaints and follow-ups. We work according to the client's service standards, communication guidelines and agreed procedures.",
+      "Quozira supports organisations by managing customer enquiries, requests, complaints and follow-ups. We work according to the client's service standards, communication guidelines and agreed procedures.",
     process: [
       "Understand the organisation, its products, services and customer expectations.",
       "Agree on the support channels, working hours, response standards and escalation procedures.",
@@ -58,7 +58,7 @@ export const serviceCatalog: Service[] = [
     summary:
       "Manage customer conversations across WhatsApp, Facebook, Instagram and other agreed social platforms.",
     description:
-      "Customers often contact organisations through social media and messaging applications. Quzira helps businesses organise these conversations, respond professionally and ensure that important enquiries do not get lost.",
+      "Customers often contact organisations through social media and messaging applications. Quozira helps businesses organise these conversations, respond professionally and ensure that important enquiries do not get lost.",
     process: [
       "Identify the client's official messaging and social media channels.",
       "Agree on access permissions, response rules and customer privacy requirements.",
@@ -101,7 +101,7 @@ export const serviceCatalog: Service[] = [
     summary:
       "Help website visitors find information, ask questions and connect with the right department.",
     description:
-      "Quzira can support an organisation's website chat service so visitors receive assistance while browsing. The service can include live human responses, approved automated answers and escalation to the appropriate team.",
+      "Quozira can support an organisation's website chat service so visitors receive assistance while browsing. The service can include live human responses, approved automated answers and escalation to the appropriate team.",
     process: [
       "Review the website, products, services and common visitor questions.",
       "Agree on chat availability, response standards and escalation contacts.",
@@ -140,7 +140,7 @@ export const serviceCatalog: Service[] = [
     summary:
       "Professional handling of customer emails, business enquiries, requests and follow-up correspondence.",
     description:
-      "Quzira helps organisations manage their customer and business email communication. We organise incoming messages, prepare responses using approved information and ensure that important requests are followed up.",
+      "Quozira helps organisations manage their customer and business email communication. We organise incoming messages, prepare responses using approved information and ensure that important requests are followed up.",
     process: [
       "Agree on the email inboxes, permissions and responsibilities.",
       "Create categories for enquiries, complaints, requests and urgent messages.",
@@ -181,7 +181,7 @@ export const serviceCatalog: Service[] = [
     summary:
       "Use approved AI tools to support faster responses, organise enquiries and assist customer service teams.",
     description:
-      "Quzira helps organisations introduce practical AI-assisted customer service workflows. AI can support routine tasks, but responses must follow the client's approved information, privacy rules and quality standards.",
+      "Quozira helps organisations introduce practical AI-assisted customer service workflows. AI can support routine tasks, but responses must follow the client's approved information, privacy rules and quality standards.",
     process: [
       "Identify repetitive customer questions and suitable automation opportunities.",
       "Review the client's approved information and knowledge base.",
@@ -221,7 +221,7 @@ export const serviceCatalog: Service[] = [
     summary:
       "Practical administrative and coordination support that helps organisations operate in a more organised way.",
     description:
-      "Quzira supports the administrative work behind daily business operations. We help organise documents, coordinate activities, maintain records and support management with reliable information.",
+      "Quozira supports the administrative work behind daily business operations. We help organise documents, coordinate activities, maintain records and support management with reliable information.",
     process: [
       "Understand the organisation's structure, responsibilities and administrative needs.",
       "Review existing procedures, records and reporting requirements.",
@@ -261,7 +261,7 @@ export const serviceCatalog: Service[] = [
     summary:
       "Organise financial records, support bookkeeping processes and prepare clear information for management and qualified accounting professionals.",
     description:
-      "Quzira can provide agreed accounting administration and bookkeeping support to help organisations maintain accurate, organised financial information. The scope depends on the client's needs and the qualifications of the assigned professionals.",
+      "Quozira can provide agreed accounting administration and bookkeeping support to help organisations maintain accurate, organised financial information. The scope depends on the client's needs and the qualifications of the assigned professionals.",
     process: [
       "Understand the organisation's accounting system and reporting requirements.",
       "Agree on document access, approval procedures and confidentiality controls.",
@@ -305,7 +305,7 @@ export const serviceCatalog: Service[] = [
     summary:
       "Help organisations prepare records, organise evidence and improve internal control documentation for financial and operational reviews.",
     description:
-      "Quzira provides administrative audit preparation and internal control support. We help organisations organise the information auditors or management reviewers may request. Statutory or independent audit opinions must be provided by appropriately authorised audit professionals.",
+      "Quozira provides administrative audit preparation and internal control support. We help organisations organise the information auditors or management reviewers may request. Statutory or independent audit opinions must be provided by appropriately authorised audit professionals.",
     process: [
       "Understand the purpose and scope of the audit or review.",
       "Prepare a checklist of required records and supporting documents.",
@@ -346,7 +346,7 @@ export const serviceCatalog: Service[] = [
     summary:
       "Organise tax-related documents, track deadlines and coordinate administrative preparation with qualified tax professionals.",
     description:
-      "Quzira helps organisations keep tax-related records organised and prepare information needed for tax administration. Tax calculations, declarations, legal interpretations and regulated advice are handled by appropriately qualified professionals where required.",
+      "Quozira helps organisations keep tax-related records organised and prepare information needed for tax administration. Tax calculations, declarations, legal interpretations and regulated advice are handled by appropriately qualified professionals where required.",
     process: [
       "Identify the organisation's tax-document and deadline requirements.",
       "Organise invoices, receipts, payroll information and relevant financial records.",
@@ -385,7 +385,7 @@ export const serviceCatalog: Service[] = [
     summary:
       "Help organisations coordinate daily activities, improve workflows and monitor operational performance.",
     description:
-      "Quzira supports businesses that need clearer processes, better coordination and dependable operational follow-up. We work with management to understand how tasks move through the organisation and where practical improvements can be made.",
+      "Quozira supports businesses that need clearer processes, better coordination and dependable operational follow-up. We work with management to understand how tasks move through the organisation and where practical improvements can be made.",
     process: [
       "Review the organisation's operational objectives and current workflows.",
       "Map responsibilities, activities and handover points.",
@@ -425,7 +425,7 @@ export const serviceCatalog: Service[] = [
     summary:
       "Administrative support for recruitment coordination, employee records, onboarding and workforce organisation.",
     description:
-      "Quzira helps organisations organise workforce-related administration and employee processes. Activities are performed according to the client's policies, confidentiality requirements and applicable employment rules.",
+      "Quozira helps organisations organise workforce-related administration and employee processes. Activities are performed according to the client's policies, confidentiality requirements and applicable employment rules.",
     process: [
       "Understand the client's workforce structure and administrative procedures.",
       "Agree on access controls for employee information.",
@@ -465,7 +465,7 @@ export const serviceCatalog: Service[] = [
     summary:
       "Monitor service quality, review performance and provide practical reports that help organisations improve.",
     description:
-      "Quzira helps organisations establish clear quality standards and review whether services are being delivered as expected. Our approach combines agreed indicators, structured reviews and improvement actions.",
+      "Quozira helps organisations establish clear quality standards and review whether services are being delivered as expected. Our approach combines agreed indicators, structured reviews and improvement actions.",
     process: [
       "Understand the organisation's service standards and objectives.",
       "Agree on quality indicators and reporting frequency.",
@@ -504,7 +504,7 @@ export const serviceCatalog: Service[] = [
     summary:
       "Help organisations use practical digital tools to organise communication, records and everyday business workflows.",
     description:
-      "Quzira supports the adoption and administration of digital tools that make business activities easier to manage. The service focuses on practical implementation, user guidance and workflow organisation.",
+      "Quozira supports the adoption and administration of digital tools that make business activities easier to manage. The service focuses on practical implementation, user guidance and workflow organisation.",
     process: [
       "Understand the organisation's current tools and digital challenges.",
       "Identify practical opportunities to simplify workflows.",

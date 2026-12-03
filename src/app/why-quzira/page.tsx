@@ -4,8 +4,8 @@ import Reveal from "@/components/Reveal";
 import { ContactBand, PageHero, TextLink } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Why Quzira",
-  description: "Why organisations choose Quzira for customer care, customer experience and business operations support.",
+  title: "Why Quozira",
+  description: "Why organisations choose Quozira for customer care, customer experience and business operations support.",
 };
 
 const reasons = [
@@ -29,13 +29,13 @@ const steps = [
   { title: "We report and improve", text: "You receive regular reports, and we adjust the service as your needs change." },
 ];
 
-export default function WhyQuziraPage() {
+export default function WhyQuoziraPage() {
   return (
     <>
       <PageHero
-        crumbs={[{ label: "Why Quzira" }]}
+        crumbs={[{ label: "Why Quozira" }]}
         title="Dependable support from people who take your customers seriously."
-        text="We are building Quzira around a simple idea: businesses deserve dependable support, thoughtful service and practical solutions that help them move forward."
+        text="We are building Quozira around a simple idea: businesses deserve dependable support, thoughtful service and practical solutions that help them move forward."
       />
 
       <section className={`${wrap} py-20 md:py-28`}>
@@ -80,7 +80,7 @@ export default function WhyQuziraPage() {
               commitments in writing.
             </p>
             <div className="mt-6">
-              <TextLink href="/about">About Quzira</TextLink>
+              <TextLink href="/about">About Quozira</TextLink>
             </div>
           </Reveal>
           <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">

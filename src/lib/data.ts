@@ -2,8 +2,8 @@
    EDIT THESE: replace with your real contact details before going live
 ------------------------------------------------------------------- */
 export const SITE = {
-  name: "Quzira",
-  email: "hello@quzira.com",
+  name: "Quozira",
+  email: "hello@quozira.com",
   phone: "+000 000 000 000",
   hours: "Monday to Friday, 8:00 to 17:00",
   location: "Your city, Country",

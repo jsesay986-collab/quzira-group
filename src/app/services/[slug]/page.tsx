@@ -105,7 +105,7 @@ export default async function ServiceDetailPage({
     <>
       <PageHero
         crumbs={[{ label: "Services", href: "/services" }, { label: route.title }]}
-        eyebrow="Quzira services"
+        eyebrow="Quozira services"
         title={route.title}
         text={route.summary}
         image={PHOTOS.band}

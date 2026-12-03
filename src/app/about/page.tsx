@@ -9,7 +9,7 @@ import { ContactBand, PageHero, TextLink } from "@/components/ui";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about Quzira, our approach to customer care, customer experience and dependable business operations.",
+    "Learn about Quozira, our approach to customer care, customer experience and dependable business operations.",
 };
 
 const values = [
@@ -69,7 +69,7 @@ export default function AboutPage() {
         crumbs={[{ label: "About" }]}
         eyebrow="Who we are"
         title="Built around dependable service."
-        text="Quzira helps organisations serve customers well and manage essential operations with care, clarity and a willingness to keep improving."
+        text="Quozira helps organisations serve customers well and manage essential operations with care, clarity and a willingness to keep improving."
       />
       {/* Who we are */}
       <section
@@ -82,7 +82,7 @@ export default function AboutPage() {
 
           <div className="mt-6 space-y-5 text-lg leading-8 text-ink-soft">
             <p>
-              Quzira is a new business services company. We started it with a
+              Quozira is a new business services company. We started it with a
               clear purpose: to help businesses serve their customers well and
               manage essential operations with less strain.
             </p>
@@ -132,7 +132,7 @@ export default function AboutPage() {
             </h2>
 
             <p className="mt-5 max-w-md text-lg leading-8 text-white/80">
-              To build Quzira into a trusted business services company,
+              To build Quozira into a trusted business services company,
               bringing together customer experience, practical operations and
               technology while maintaining the quality of our service.
             </p>
@@ -177,11 +177,11 @@ export default function AboutPage() {
 
             <p className="mt-5 max-w-md text-lg leading-8 text-ink-soft">
               These are the areas of responsibility within the company. As
-              Quzira grows, the structure will grow with it.
+              Quozira grows, the structure will grow with it.
             </p>
 
             <div className="mt-6">
-              <TextLink href="/why-quzira">Why Quzira</TextLink>
+              <TextLink href="/why-quzira">Why Quozira</TextLink>
             </div>
           </Reveal>
 
