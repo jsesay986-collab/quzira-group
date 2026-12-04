@@ -1,11 +1,13 @@
 /* Set contact fields to verified details; blank optional fields are omitted. */
+
 export const SITE = {
   name: "Quozira",
-  email: "hello@quozira.com",
+  email: "info@quozira.com",
   phone: "",
-  hours: "",
+  hours: "Available 24 hours a day, 7 days a week",
   location: "",
 };
+
 
 /* ----------------------------- Services ----------------------------- */
 
