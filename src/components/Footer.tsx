@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import Image from "next/image";
 import { SITE, services } from "@/lib/data";
@@ -12,16 +13,25 @@ const company = [
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ];
+
 const linkClass = "transition-colors hover:text-white";
 
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-navy-950 text-white/70">
-      <div aria-hidden="true" className="absolute -right-32 -top-56 h-[34rem] w-[34rem] rounded-full border border-white/[0.06]" />
+      <div
+        aria-hidden="true"
+        className="absolute -right-32 -top-56 h-[34rem] w-[34rem] rounded-full border border-white/[0.06]"
+      />
+
       <div className={`${wrap} relative py-16 md:py-20`}>
         <div className="grid gap-12 border-b border-white/10 pb-14 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div className="max-w-sm">
-            <Link href="/" aria-label="Quozira home" className="inline-flex items-center rounded-lg bg-white p-1.5">
+            <Link
+              href="/"
+              aria-label="Quozira home"
+              className="inline-flex items-center rounded-lg bg-white p-1.5"
+            >
               <Image
                 src="/quozira-logo.png"
                 alt="Quozira"
@@ -30,6 +40,7 @@ export function Footer() {
                 className="h-12 w-auto"
               />
             </Link>
+
             <p className="mt-5 leading-7 text-white/65">
               Customer care, customer experience and business operations
               support for organisations that want to be dependable for their
@@ -79,21 +90,29 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <ul className="mt-6 space-y-2 text-sm">
+
+            <ul className="mt-6 space-y-3 text-sm">
               <li>
-                <a href={`mailto:${SITE.email}`} className={linkClass}>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className={linkClass}
+                >
                   {SITE.email}
                 </a>
               </li>
-              {SITE.phone && <li>{SITE.phone}</li>}
-              {SITE.hours && <li>{SITE.hours}</li>}
+
+              <li className="text-white/65">
+                Available 24 hours a day, 7 days a week
+              </li>
             </ul>
           </div>
         </div>
 
         <div className="flex flex-col gap-3 pt-7 text-sm md:flex-row md:items-center md:justify-between">
           <p>© 2026 {SITE.name}. All rights reserved.</p>
-          <p className="text-white/45">Thoughtful service. Built around people.</p>
+          <p className="text-white/45">
+            Thoughtful service. Built around people.
+          </p>
         </div>
       </div>
     </footer>
