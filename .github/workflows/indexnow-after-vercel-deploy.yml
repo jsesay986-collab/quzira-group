@@ -1,0 +1,30 @@
+name: Notify IndexNow after Vercel production deployment
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+  deployments: read
+
+jobs:
+  notify-indexnow:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.production_environment == true &&
+      (github.event.deployment.ref == 'main' ||
+      github.event.deployment.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the deployed commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+          fetch-depth: 0
+
+      - name: Notify IndexNow
+        run: node scripts/indexnow-notify.mjs
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INDEXNOW_DEPLOY_SECRET: ${{ secrets.INDEXNOW_DEPLOY_SECRET }}

@@ -41,19 +41,24 @@ The public routes in `src/lib/public-routes.ts` are shared by the generated site
 
 Provide the route paths from the sitemap published by the preceding deployment in `previousPaths`. The callback submits newly listed routes, explicitly changed routes, and routes removed from the previous sitemap in one IndexNow batch (up to 10,000 URLs). Removed sitemap entries are treated as deliberate deletions. `changedPaths` must be current public routes; private, unknown, and non-canonical paths are rejected. Send `{"previousPaths":[],"changedPaths":[],"initialSync":true}` only for a one-time initial submission. An empty change set returns `204` without contacting IndexNow.
 
-Configure these server-side environment variables in the production runtime (never prefix them with `NEXT_PUBLIC_`):
+Configure these server-side environment variables in Vercel under **Project Settings → Environment Variables**, with the **Production** environment selected. Never prefix them with `NEXT_PUBLIC_`:
 
 - `INDEXNOW_API_KEY`: the 8–128 character IndexNow key. It must match both the filename and contents of the root-level key file. The current key file is `public/00b8a6752e64425dba6910e72fb37333.txt`; the protocol requires the file and its key to be publicly readable. The key is a public verification token, not a confidential credential. Keeping the environment variable server-only prevents it from being included in client bundles; it is sent only in server-to-server IndexNow requests.
-- `INDEXNOW_DEPLOY_SECRET`: a randomly generated secret of at least 32 characters. Keep it private and use it as the callback's `Authorization: Bearer <secret>` value.
+- `INDEXNOW_DEPLOY_SECRET`: a randomly generated secret of at least 32 characters. Keep it private. The same value must also be stored in GitHub under **Repository Settings → Secrets and variables → Actions → New repository secret**, named `INDEXNOW_DEPLOY_SECRET`, because the post-deploy workflow sends the callback's bearer token. It is not stored in the repository or passed to client code.
 
-To enable automatic notifications after the hosting provider is confirmed, configure a post-deploy task/webhook that:
+Generate the deployment secret locally in PowerShell; do not paste it into chat or a source file:
 
-1. Retains the preceding deployment's sitemap URL paths before replacing the live deployment.
-2. Compares that snapshot with the new sitemap and identifies changed current routes (including the homepage when its content changes).
-3. After the new deployment is live, sends the snapshot and changed routes to `https://www.quozira.com/api/indexnow` using the bearer secret.
-4. Does not automatically retry failed callbacks. The callback never retries IndexNow requests; inspect server logs and handle `429` responses with a deliberate, bounded retry later rather than a retry loop.
+```powershell
+$bytes = New-Object byte[] 32
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$rng.GetBytes($bytes)
+[BitConverter]::ToString($bytes).Replace("-", "").ToLowerInvariant()
+$rng.Dispose()
+```
 
-Use the explicit `initialSync` payload once when connecting the first deployment. Do not send the full sitemap on subsequent deployments; send the previous sitemap snapshot and only changed current route paths. The endpoint reports IndexNow's `200`, `202`, `400`, `403`, `422`, and `429` outcomes and verifies the live key file before submitting. `200` and `202` mean received/accepted, not guaranteed search indexing.
+The workflow at `.github/workflows/indexnow-after-vercel-deploy.yml` listens for Vercel's GitHub `deployment_status` event. It runs only after a successful Production deployment for `main`, reads the previous successful Vercel deployment's sitemap, compares the deployment commits, and sends only changed public routes plus sitemap additions/deletions. It skips non-content repository changes, logs counts/statuses only, and does not retry rejected submissions. If it cannot retrieve an immutable previous production sitemap, it fails closed instead of submitting every URL. Vercel's GitHub integration deploys pushes to the production branch by default; confirm **Project Settings → Git** has `main` set as the Production Branch and that Production Git deployments are enabled.
+
+After adding both settings above, push this workflow to `main`. Vercel will build and deploy that commit; after it reports success, GitHub Actions should show the `Notify IndexNow after Vercel production deployment` run. The workflow commit itself changes no public route content, so the callback should return `204`. To verify a real submission, make a genuine content update on a public page and push it to `main`; the resulting run should log only the submitted count and upstream status (`200` or `202`). A callback `202` means the request was accepted by IndexNow, not that indexing is guaranteed. The callback itself verifies the live key file and reports IndexNow's `400`, `403`, `422`, or `429` failures without retry loops.
 
 Set verified phone, opening-hours and location values in `src/lib/data.ts` before publishing them. Blank optional contact fields are omitted from the site.
 
