@@ -18,6 +18,7 @@ const UI: Record<
     title: string;
     subtitle: string;
     greeting: string;
+    teaser: string;
     placeholder: string;
     send: string;
     open: string;
@@ -28,9 +29,10 @@ const UI: Record<
   }
 > = {
   en: {
-    title: "Quozira AI",
-    subtitle: "Online 24/7",
-    greeting: "Hello! I'm Quozira AI. How can I help you today?",
+    title: "Ben",
+    subtitle: "Quozira · Online 24/7",
+    greeting: "Hello! I'm Ben from Quozira. How can I help you today?",
+    teaser: "👋 Hi, I'm Ben! I'm here if you'd like to chat.",
     placeholder: "Type your message...",
     send: "Send",
     open: "Open chat",
@@ -40,9 +42,10 @@ const UI: Record<
     human: "A team member will reply to you here soon.",
   },
   fr: {
-    title: "Quozira AI",
-    subtitle: "En ligne 24h/24, 7j/7",
-    greeting: "Bonjour ! Je suis Quozira AI. Comment puis-je vous aider ?",
+    title: "Ben",
+    subtitle: "Quozira · En ligne 24h/24, 7j/7",
+    greeting: "Bonjour ! Je suis Ben de Quozira. Comment puis-je vous aider ?",
+    teaser: "👋 Bonjour, je suis Ben ! Je suis là si vous voulez discuter.",
     placeholder: "Écrivez votre message...",
     send: "Envoyer",
     open: "Ouvrir le chat",
@@ -52,9 +55,10 @@ const UI: Record<
     human: "Un membre de l'équipe vous répondra bientôt ici.",
   },
   de: {
-    title: "Quozira AI",
-    subtitle: "Rund um die Uhr online",
-    greeting: "Hallo! Ich bin Quozira AI. Wie kann ich Ihnen helfen?",
+    title: "Ben",
+    subtitle: "Quozira · Rund um die Uhr online",
+    greeting: "Hallo! Ich bin Ben von Quozira. Wie kann ich Ihnen helfen?",
+    teaser: "👋 Hallo, ich bin Ben! Ich bin da, wenn Sie chatten möchten.",
     placeholder: "Nachricht eingeben...",
     send: "Senden",
     open: "Chat öffnen",
@@ -64,9 +68,10 @@ const UI: Record<
     human: "Ein Teammitglied antwortet Ihnen hier in Kürze.",
   },
   es: {
-    title: "Quozira AI",
-    subtitle: "En línea 24/7",
-    greeting: "¡Hola! Soy Quozira AI. ¿En qué puedo ayudarte?",
+    title: "Ben",
+    subtitle: "Quozira · En línea 24/7",
+    greeting: "¡Hola! Soy Ben de Quozira. ¿En qué puedo ayudarte?",
+    teaser: "👋 ¡Hola, soy Ben! Estoy aquí si quieres charlar.",
     placeholder: "Escribe tu mensaje...",
     send: "Enviar",
     open: "Abrir chat",
@@ -80,10 +85,18 @@ const UI: Record<
 const TOKEN_KEY = "quozira_chat_token";
 const MESSAGES_KEY = "quozira_chat_messages";
 const LANG_KEY = "quozira_chat_lang";
+const SEEN_KEY = "quozira_chat_seen";
+const TEASER_DELAY_MS = 3000;
 
 const CSS = `
 .qz-button{position:fixed;right:20px;bottom:20px;z-index:2147483000;width:60px;height:60px;border-radius:50%;border:none;background:#1e3a5f;color:#fff;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;transition:transform .15s ease}
 .qz-button:hover{transform:scale(1.07)}
+.qz-pulse::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #1e3a5f;animation:qz-pulse 1.8s ease-out infinite;pointer-events:none}
+@keyframes qz-pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+.qz-badge{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;border-radius:10px;background:#e11d48;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.qz-teaser{position:fixed;right:20px;bottom:92px;z-index:2147483000;max-width:250px;background:#fff;color:#1a1a1a;border-radius:16px 16px 4px 16px;box-shadow:0 8px 30px rgba(0,0,0,.22);padding:12px 30px 12px 14px;font-size:14px;line-height:1.4;cursor:pointer;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;animation:qz-pop .35s ease-out}
+@keyframes qz-pop{0%{transform:translateY(10px) scale(.95);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+.qz-teaser-x{position:absolute;top:4px;right:6px;background:none;border:none;color:#6b7280;font-size:18px;line-height:1;cursor:pointer;padding:2px 4px}
 .qz-panel{position:fixed;right:20px;bottom:92px;z-index:2147483000;width:370px;max-width:calc(100vw - 32px);height:540px;max-height:calc(100vh - 120px);background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.28);display:flex;flex-direction:column;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1a1a1a}
 .qz-header{background:#1e3a5f;color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .qz-title{font-weight:700;font-size:16px;line-height:1.2}
@@ -110,6 +123,8 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
+  const [showTeaser, setShowTeaser] = useState(false);
+  const [seen, setSeen] = useState(false);
   const tokenRef = useRef<string>("");
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
@@ -126,10 +141,18 @@ export default function ChatWidget() {
         const browser = (navigator.language || "en").slice(0, 2) as Language;
         if (LANGS.some((l) => l.code === browser)) setLanguage(browser);
       }
+      if (sessionStorage.getItem(SEEN_KEY) === "1") setSeen(true);
     } catch {
       // storage not available, ignore
     }
   }, []);
+
+  // Show the small "I'm here" bubble after a few seconds (once per visit)
+  useEffect(() => {
+    if (seen || open) return;
+    const timer = setTimeout(() => setShowTeaser(true), TEASER_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [seen, open]);
 
   // Save messages
   useEffect(() => {
@@ -146,6 +169,21 @@ export default function ChatWidget() {
   }, [messages, sending, open]);
 
   const t = UI[language];
+
+  function markSeen() {
+    setSeen(true);
+    setShowTeaser(false);
+    try {
+      sessionStorage.setItem(SEEN_KEY, "1");
+    } catch {
+      // ignore
+    }
+  }
+
+  function openChat() {
+    setOpen(true);
+    markSeen();
+  }
 
   function changeLanguage(code: Language) {
     setLanguage(code);
@@ -208,6 +246,22 @@ export default function ChatWidget() {
   return (
     <>
       <style>{CSS}</style>
+
+      {showTeaser && !open && (
+        <div className="qz-teaser" onClick={openChat} role="button">
+          <button
+            className="qz-teaser-x"
+            onClick={(e) => {
+              e.stopPropagation();
+              markSeen();
+            }}
+            aria-label={t.close}
+          >
+            ×
+          </button>
+          {t.teaser}
+        </div>
+      )}
 
       {open && (
         <div className="qz-panel" role="dialog" aria-label={t.title}>
@@ -279,10 +333,11 @@ export default function ChatWidget() {
       )}
 
       <button
-        className="qz-button"
-        onClick={() => setOpen((v) => !v)}
+        className={`qz-button ${open ? "" : "qz-pulse"}`}
+        onClick={() => (open ? setOpen(false) : openChat())}
         aria-label={open ? t.close : t.open}
       >
+        {!open && !seen && <span className="qz-badge">1</span>}
         <svg
           width="28"
           height="28"
