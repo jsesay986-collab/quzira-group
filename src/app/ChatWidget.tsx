@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 type Language = "en" | "fr" | "de" | "es";
-type Msg = { role: "customer" | "ai"; text: string };
+type Msg = { id?: string; role: "customer" | "ai" | "agent"; text: string };
 
 const LANGS: { code: Language; label: string }[] = [
   { code: "en", label: "English" },
@@ -24,6 +24,7 @@ const UI: Record<
     open: string;
     close: string;
     error: string;
+    pollError: string;
     wait: string;
     human: string;
   }
@@ -38,8 +39,9 @@ const UI: Record<
     open: "Open chat",
     close: "Close chat",
     error: "Sorry, something went wrong. Please try again in a moment.",
+    pollError: "New replies could not be loaded. Please check your connection.",
     wait: "Too many messages. Please wait a moment.",
-    human: "A team member will reply to you here soon.",
+    human: "A team member will reply here when available.",
   },
   fr: {
     title: "Ben",
@@ -51,8 +53,9 @@ const UI: Record<
     open: "Ouvrir le chat",
     close: "Fermer le chat",
     error: "Désolé, une erreur est survenue. Veuillez réessayer.",
+    pollError: "Les nouvelles réponses n'ont pas pu être chargées. Vérifiez votre connexion.",
     wait: "Trop de messages. Veuillez patienter un instant.",
-    human: "Un membre de l'équipe vous répondra bientôt ici.",
+    human: "Un membre de l'équipe vous répondra ici dès qu'il sera disponible.",
   },
   de: {
     title: "Ben",
@@ -64,8 +67,9 @@ const UI: Record<
     open: "Chat öffnen",
     close: "Chat schließen",
     error: "Entschuldigung, etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    pollError: "Neue Antworten konnten nicht geladen werden. Bitte prüfen Sie Ihre Verbindung.",
     wait: "Zu viele Nachrichten. Bitte warten Sie einen Moment.",
-    human: "Ein Teammitglied antwortet Ihnen hier in Kürze.",
+    human: "Ein Teammitglied antwortet Ihnen hier, sobald es verfügbar ist.",
   },
   es: {
     title: "Ben",
@@ -77,8 +81,9 @@ const UI: Record<
     open: "Abrir chat",
     close: "Cerrar chat",
     error: "Lo siento, algo salió mal. Inténtalo de nuevo en un momento.",
+    pollError: "No se pudieron cargar las respuestas nuevas. Comprueba tu conexión.",
     wait: "Demasiados mensajes. Espera un momento.",
-    human: "Un miembro del equipo te responderá aquí pronto.",
+    human: "Un miembro del equipo te responderá aquí cuando esté disponible.",
   },
 };
 
@@ -107,7 +112,8 @@ const CSS = `
 .qz-x{background:none;border:none;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0 4px}
 .qz-body{flex:1;overflow-y:auto;padding:14px;background:#f5f7fa;display:flex;flex-direction:column;gap:10px}
 .qz-msg{max-width:82%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
-.qz-ai{align-self:flex-start;background:#fff;border:1px solid #e3e7ee;border-bottom-left-radius:4px}
+.qz-ai,.qz-agent{align-self:flex-start;background:#fff;border:1px solid #e3e7ee;border-bottom-left-radius:4px}
+.qz-agent{background:#edf4ff;border-color:#c8d8ee}
 .qz-customer{align-self:flex-end;background:#1e3a5f;color:#fff;border-bottom-right-radius:4px}
 .qz-typing{color:#6b7280;font-style:italic}
 .qz-footer{display:flex;gap:8px;padding:10px;border-top:1px solid #e3e7ee;background:#fff}
@@ -125,7 +131,9 @@ export default function ChatWidget() {
   const [sending, setSending] = useState(false);
   const [showTeaser, setShowTeaser] = useState(false);
   const [seen, setSeen] = useState(false);
+  const [pollError, setPollError] = useState(false);
   const tokenRef = useRef<string>("");
+  const knownMessageIds = useRef(new Set<string>());
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
   // Load saved token, messages and language
@@ -133,7 +141,15 @@ export default function ChatWidget() {
     try {
       tokenRef.current = localStorage.getItem(TOKEN_KEY) || "";
       const saved = localStorage.getItem(MESSAGES_KEY);
-      if (saved) setMessages(JSON.parse(saved) as Msg[]);
+      if (saved) {
+        const savedMessages = JSON.parse(saved) as Msg[];
+        if (Array.isArray(savedMessages)) {
+          for (const message of savedMessages) {
+            if (message.id) knownMessageIds.current.add(message.id);
+          }
+          setMessages(savedMessages);
+        }
+      }
       const savedLang = localStorage.getItem(LANG_KEY) as Language | null;
       if (savedLang && LANGS.some((l) => l.code === savedLang)) {
         setLanguage(savedLang);
@@ -167,6 +183,63 @@ export default function ChatWidget() {
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, sending, open]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    async function pollAgentReplies() {
+      const token = tokenRef.current;
+      if (!token) return;
+
+      try {
+        const response = await fetch(
+          "/api/chat",
+          {
+            headers: { Authorization: `Bearer ${token}` },
+            cache: "no-store",
+          },
+        );
+        if (!response.ok) throw new Error("Chat replies could not be loaded.");
+        const data: unknown = await response.json();
+        if (
+          !data ||
+          typeof data !== "object" ||
+          !("messages" in data) ||
+          !Array.isArray(data.messages)
+        ) {
+          throw new Error("The chat reply response was invalid.");
+        }
+
+        const newMessages: Msg[] = [];
+        for (const item of data.messages) {
+          if (
+            !item ||
+            typeof item !== "object" ||
+            !("id" in item) ||
+            typeof item.id !== "string" ||
+            !("content" in item) ||
+            typeof item.content !== "string" ||
+            knownMessageIds.current.has(item.id)
+          ) {
+            continue;
+          }
+          knownMessageIds.current.add(item.id);
+          newMessages.push({ id: item.id, role: "agent", text: item.content });
+        }
+        if (newMessages.length > 0) {
+          setMessages((previous) => [...previous, ...newMessages]);
+        }
+        setPollError(false);
+      } catch (error) {
+        console.error("Chat reply polling failed:", error);
+        setPollError(true);
+      }
+    }
+
+    void pollAgentReplies();
+    const timer = window.setInterval(() => void pollAgentReplies(), 2000);
+    return () => window.clearInterval(timer);
+  }, [open]);
 
   const t = UI[language];
 
@@ -297,13 +370,16 @@ export default function ChatWidget() {
             <div className="qz-msg qz-ai">{t.greeting}</div>
             {messages.map((m, i) => (
               <div
-                key={i}
-                className={`qz-msg ${m.role === "customer" ? "qz-customer" : "qz-ai"}`}
+                key={m.id ?? i}
+                className={`qz-msg ${
+                  m.role === "customer" ? "qz-customer" : m.role === "agent" ? "qz-agent" : "qz-ai"
+                }`}
               >
                 {m.text}
               </div>
             ))}
             {sending && <div className="qz-msg qz-ai qz-typing">...</div>}
+            {pollError && <p role="status" className="text-xs text-red-700">{t.pollError}</p>}
             <div ref={bottomRef} />
           </div>
 
