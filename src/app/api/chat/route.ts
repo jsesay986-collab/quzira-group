@@ -85,30 +85,43 @@ async function hasOnlineAgent(supabase: SupabaseClient) {
   return (count ?? 0) > 0;
 }
 
-async function recordHandover(
-  supabase: SupabaseClient,
-  conversationId: string,
-  reason: string
-) {
-  const { data: pending, error: pendingError } = await supabase
-    .from("chat_handover_requests")
-    .select("id")
-    .eq("conversation_id", conversationId)
-    .eq("status", "pending")
-    .limit(1);
-
-  if (pendingError) {
-    throw new Error(`The handover request could not be checked: ${pendingError.message}`);
+async function createWorkspaceHandoff(conversationId: string, reason: string) {
+  const endpoint = process.env.WORKSPACE_CHAT_HANDOFF_URL;
+  const secret = process.env.WEBSITE_SHARED_SECRET;
+  if (!endpoint || !secret) {
+    throw new Error("Workspace chat handoff is not configured.");
   }
 
-  if (!pending || pending.length === 0) {
-    const { error } = await supabase.from("chat_handover_requests").insert({
-      conversation_id: conversationId,
-      reason,
-    });
-    if (error) {
-      throw new Error(`The handover request could not be saved: ${error.message}`);
-    }
+  let endpointUrl: URL;
+  try {
+    endpointUrl = new URL(endpoint);
+  } catch {
+    throw new Error("Workspace chat handoff URL is invalid.");
+  }
+  if (
+    endpointUrl.protocol !== "https:" &&
+    !(endpointUrl.protocol === "http:" && ["localhost", "127.0.0.1"].includes(endpointUrl.hostname))
+  ) {
+    throw new Error("Workspace chat handoff URL must use HTTPS.");
+  }
+
+  const response = await fetch(endpointUrl, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${secret}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ conversationId, reason }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) {
+    throw new Error(`Workspace handoff request failed with status ${response.status}.`);
+  }
+
+  const result: unknown = await response.json();
+  if (!result || typeof result !== "object" || !("ok" in result) || result.ok !== true) {
+    throw new Error("Workspace returned an invalid handoff response.");
   }
 }
 
@@ -352,21 +365,10 @@ export async function POST(request: Request) {
           : "Customer needs a team member";
 
       const agentOnline = await hasOnlineAgent(supabase);
-      await recordHandover(
-        supabase,
+      await createWorkspaceHandoff(
         conversationId,
         agentOnline ? reason : `${reason} (no agent was online)`,
       );
-      const { error: handoffError } = await supabase
-        .from("chat_conversations")
-        .update({
-          status: "waiting_human",
-          last_message_at: new Date().toISOString(),
-        })
-        .eq("id", conversationId);
-      if (handoffError) {
-        throw new Error(`The conversation could not be handed over: ${handoffError.message}`);
-      }
       status = "waiting_human";
       const toolResult = agentOnline
         ? "The request is queued for a team member. Tell the customer a team member will reply here as soon as possible."
@@ -433,21 +435,7 @@ export async function POST(request: Request) {
 
   if (aiFailed) {
     try {
-      await recordHandover(
-        supabase,
-        conversationId,
-        "AI unavailable, routed automatically",
-      );
-      const { error: handoffError } = await supabase
-        .from("chat_conversations")
-        .update({
-          status: "waiting_human",
-          last_message_at: new Date().toISOString(),
-        })
-        .eq("id", conversationId);
-      if (handoffError) {
-        throw new Error(`The conversation could not be handed over: ${handoffError.message}`);
-      }
+      await createWorkspaceHandoff(conversationId, "AI unavailable, routed automatically");
 
       const { error: noticeError } = await supabase.from("chat_messages").insert({
         conversation_id: conversationId,
