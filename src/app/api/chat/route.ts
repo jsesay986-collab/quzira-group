@@ -20,6 +20,14 @@ const FALLBACK: Record<Language, string> = {
   es: "Lo siento, tengo problemas para responder en este momento. Inténtalo de nuevo en un momento.",
 };
 
+// Notice shown when an agent takes over because the AI could not answer.
+const AGENT_JOINING: Record<Language, string> = {
+  en: "A team member is available and will reply here shortly.",
+  fr: "Un membre de l'équipe est disponible et vous répondra ici sous peu.",
+  de: "Ein Teammitglied ist verfügbar und antwortet Ihnen gleich hier.",
+  es: "Un miembro del equipo está disponible y responderá aquí en breve.",
+};
+
 // Used only if the AI gives no wording of its own after connecting a customer.
 const HOLD_ON: Record<Language, string> = {
   en: "Please hold on while I connect you with a team member.",
@@ -274,6 +282,7 @@ export async function POST(request: Request) {
 
   let reply = FALLBACK[language];
   let fallback = true;
+  let aiFailed = false;
 
   try {
     const anthropic = new Anthropic({ apiKey });
@@ -380,7 +389,53 @@ export async function POST(request: Request) {
         .eq("id", conversationId);
     }
   } catch (error) {
+    // For example: no credits left, a wrong AI key, or the AI service is down
     console.error("AI error:", error);
+    aiFailed = true;
+  }
+
+  if (aiFailed) {
+    if (status === "waiting_human") {
+      // The customer was already being connected when the AI failed
+      reply = HOLD_ON[language];
+      fallback = false;
+      await supabase.from("chat_messages").insert({
+        conversation_id: conversationId,
+        sender_type: "ai",
+        content: reply,
+      });
+    } else if (await hasOnlineAgent(supabase)) {
+      // The AI cannot answer and an agent is online: connect directly
+      await recordHandover(
+        supabase,
+        conversationId,
+        "AI unavailable, routed automatically"
+      );
+      await supabase
+        .from("chat_conversations")
+        .update({
+          status: "waiting_human",
+          last_message_at: new Date().toISOString(),
+        })
+        .eq("id", conversationId);
+      await supabase.from("chat_messages").insert({
+        conversation_id: conversationId,
+        sender_type: "system",
+        content: AGENT_JOINING[language],
+      });
+      return NextResponse.json({
+        visitorToken: token,
+        reply: null,
+        status: "waiting_human",
+      });
+    } else {
+      // The AI cannot answer and nobody is online: keep a quiet note for the team
+      await recordHandover(
+        supabase,
+        conversationId,
+        "AI unavailable (no agent was online)"
+      );
+    }
   }
 
   return NextResponse.json({ visitorToken: token, reply, status, fallback });
