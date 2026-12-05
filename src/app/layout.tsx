@@ -1,7 +1,5 @@
-
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Script from "next/script";
 
 import "./globals.css";
 
@@ -97,19 +95,6 @@ export default function RootLayout({
           }}
         />
         <GoogleAnalytics />
-        <Script
-          id="tawk-chat-init"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html:
-              "window.Tawk_API = window.Tawk_API || {}; window.Tawk_LoadStart = new Date();",
-          }}
-        />
-        <Script
-          id="tawk-chat"
-          src="https://embed.tawk.to/6b109d0862deab3c9d3192c1/1k8seaqrc"
-          strategy="lazyOnload"
-        />
 
         <a
           href="#main"
