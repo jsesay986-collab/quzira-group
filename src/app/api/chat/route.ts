@@ -33,8 +33,8 @@ const MAX_MESSAGE_LENGTH = 1000;
 const MAX_MESSAGES_PER_MINUTE = 8;
 const HISTORY_LIMIT = 20;
 
-// An agent counts as online if the workspace checked in during the last 90 seconds.
-const ONLINE_WINDOW_MS = 90_000;
+// An agent counts as online if the workspace checked in during the last two minutes.
+const ONLINE_WINDOW_MS = 120_000;
 
 // EDIT THIS: this is everything the AI knows about Quozira.
 const SYSTEM_PROMPT = `You are Quozira AI, the virtual customer assistant on the Quozira website (quozira.com). Quozira provides customer care and business operations services.
@@ -75,12 +75,26 @@ function getSupabase() {
 }
 
 async function hasOnlineAgent(supabase: SupabaseClient) {
+  const { data: agents, error: agentsError } = await supabase
+    .from("chat_agents")
+    .select("user_id")
+    .eq("is_active", true)
+    .limit(1000);
+  if (agentsError) {
+    throw new Error(`Active chat agents could not be checked: ${agentsError.message}`);
+  }
+
+  const agentIds = (agents ?? []).map((agent) => agent.user_id);
+  if (agentIds.length === 0) return false;
+
   const since = new Date(Date.now() - ONLINE_WINDOW_MS).toISOString();
   const { count, error } = await supabase
     .from("agent_presence")
     .select("user_id", { count: "exact", head: true })
     .eq("is_online", true)
-    .gte("last_seen", since);
+    .gte("last_seen", since)
+    .lte("last_seen", new Date(Date.now() + 30_000).toISOString())
+    .in("user_id", agentIds);
   if (error) throw new Error(`Agent availability could not be checked: ${error.message}`);
   return (count ?? 0) > 0;
 }
@@ -197,7 +211,7 @@ export async function POST(request: Request) {
   const supabase = getSupabase();
   const apiKey = process.env.ANTHROPIC_API_KEY;
 
-  if (!supabase || !apiKey) {
+  if (!supabase) {
     return NextResponse.json(
       { error: "Chat is not configured." },
       { status: 500 }
@@ -297,7 +311,7 @@ export async function POST(request: Request) {
   // A closed conversation reopens when the customer writes again
   if (status === "closed") status = "ai_handling";
 
-  await supabase
+  const { error: conversationUpdateError } = await supabase
     .from("chat_conversations")
     .update({
       language,
@@ -305,6 +319,14 @@ export async function POST(request: Request) {
       last_message_at: new Date().toISOString(),
     })
     .eq("id", conversationId);
+
+  if (conversationUpdateError) {
+    console.error("Chat conversation activity could not be updated:", conversationUpdateError.message);
+    return NextResponse.json(
+      { error: "Your message was saved, but the conversation could not be updated.", visitorToken: token },
+      { status: 503 },
+    );
+  }
 
   // If a human already has this conversation, the AI stays silent
   if (status === "waiting_human" || status === "human_handling") {
@@ -338,99 +360,116 @@ export async function POST(request: Request) {
 
   let reply = FALLBACK[language];
   let fallback = true;
-  let aiFailed = false;
+  let aiFailed = !apiKey;
 
-  try {
-    const anthropic = new Anthropic({ apiKey });
+  if (!apiKey) {
+    console.error("AI error: ANTHROPIC_API_KEY is not configured.");
+  } else {
+    try {
+      const anthropic = new Anthropic({ apiKey });
 
-    const first = await anthropic.messages.create({
-      model: MODEL,
-      max_tokens: 500,
-      system,
-      tools: TOOLS,
-      messages: turns,
-    });
-
-    let finalText = extractText(first.content);
-
-    const toolUses = first.content.filter(
-      (block): block is Anthropic.ToolUseBlock => block.type === "tool_use"
-    );
-
-    if (toolUses.length > 0) {
-      const reasonRaw = (toolUses[0].input as { reason?: unknown }).reason;
-      const reason =
-        typeof reasonRaw === "string" && reasonRaw.trim()
-          ? reasonRaw.trim().slice(0, 180)
-          : "Customer needs a team member";
-
-      const agentOnline = await hasOnlineAgent(supabase);
-      await createWorkspaceHandoff(
-        conversationId,
-        agentOnline ? reason : `${reason} (no agent was online)`,
-      );
-      status = "waiting_human";
-      const toolResult = agentOnline
-        ? "The request is queued for a team member. Tell the customer a team member will reply here as soon as possible."
-        : "No team member is online right now, but the request is queued. Tell the customer a team member will reply here when available.";
-
-      const assistantBlocks: Anthropic.ContentBlockParam[] = [];
-      for (const block of first.content) {
-        if (block.type === "text" && block.text.trim()) {
-          assistantBlocks.push({ type: "text", text: block.text });
-        } else if (block.type === "tool_use") {
-          assistantBlocks.push({
-            type: "tool_use",
-            id: block.id,
-            name: block.name,
-            input: block.input,
-          });
-        }
-      }
-
-      const followUp = await anthropic.messages.create({
+      const first = await anthropic.messages.create({
         model: MODEL,
         max_tokens: 500,
         system,
         tools: TOOLS,
-        messages: [
-          ...turns,
-          { role: "assistant", content: assistantBlocks },
-          {
-            role: "user",
-            content: toolUses.map((toolUse) => ({
-              type: "tool_result" as const,
-              tool_use_id: toolUse.id,
-              content: toolResult,
-            })),
-          },
-        ],
+        messages: turns,
       });
 
-      finalText = extractText(followUp.content);
+      let finalText = extractText(first.content);
+
+      const toolUses = first.content.filter(
+        (block): block is Anthropic.ToolUseBlock => block.type === "tool_use"
+      );
+
+      if (toolUses.length > 0) {
+        const reasonRaw = (toolUses[0].input as { reason?: unknown }).reason;
+        const reason =
+          typeof reasonRaw === "string" && reasonRaw.trim()
+            ? reasonRaw.trim().slice(0, 180)
+            : "Customer needs a team member";
+
+        const agentOnline = await hasOnlineAgent(supabase);
+        await createWorkspaceHandoff(
+          conversationId,
+          agentOnline ? reason : `${reason} (no agent was online)`,
+        );
+        status = "waiting_human";
+        const toolResult = agentOnline
+          ? "The request is queued for a team member. Tell the customer a team member will reply here as soon as possible."
+          : "No team member is online right now, but the request is queued. Tell the customer a team member will reply here when available.";
+
+        const assistantBlocks: Anthropic.ContentBlockParam[] = [];
+        for (const block of first.content) {
+          if (block.type === "text" && block.text.trim()) {
+            assistantBlocks.push({ type: "text", text: block.text });
+          } else if (block.type === "tool_use") {
+            assistantBlocks.push({
+              type: "tool_use",
+              id: block.id,
+              name: block.name,
+              input: block.input,
+            });
+          }
+        }
+
+        const followUp = await anthropic.messages.create({
+          model: MODEL,
+          max_tokens: 500,
+          system,
+          tools: TOOLS,
+          messages: [
+            ...turns,
+            { role: "assistant", content: assistantBlocks },
+            {
+              role: "user",
+              content: toolUses.map((toolUse) => ({
+                type: "tool_result" as const,
+                tool_use_id: toolUse.id,
+                content: toolResult,
+              })),
+            },
+          ],
+        });
+
+        finalText = extractText(followUp.content);
+
+        if (!finalText) {
+          finalText = AGENT_JOINING[language];
+        }
+      }
 
       if (!finalText) {
-        finalText = AGENT_JOINING[language];
+        throw new Error("The AI returned an empty response.");
       }
-    }
 
-    if (finalText) {
       reply = finalText;
       fallback = false;
-      await supabase.from("chat_messages").insert({
-        conversation_id: conversationId,
-        sender_type: "ai",
-        content: finalText,
-      });
-      await supabase
+      const { error: aiMessageError } = await supabase
+        .from("chat_messages")
+        .insert({
+          conversation_id: conversationId,
+          sender_type: "ai",
+          content: finalText,
+        });
+      if (aiMessageError) {
+        throw new Error(`The AI reply could not be saved: ${aiMessageError.message}`);
+      }
+
+      const { error: timestampError } = await supabase
         .from("chat_conversations")
         .update({ last_message_at: new Date().toISOString() })
         .eq("id", conversationId);
+      if (timestampError) {
+        throw new Error(
+          `The conversation activity time could not be updated: ${timestampError.message}`
+        );
+      }
+    } catch (error) {
+      // For example: no credits left, a wrong AI key, or the AI service is down
+      console.error("AI error:", error);
+      aiFailed = true;
     }
-  } catch (error) {
-    // For example: no credits left, a wrong AI key, or the AI service is down
-    console.error("AI error:", error);
-    aiFailed = true;
   }
 
   if (aiFailed) {

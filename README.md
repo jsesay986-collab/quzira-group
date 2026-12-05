@@ -28,6 +28,21 @@ To enable Google Analytics 4, copy `.env.example` to `.env.local` and set `NEXT_
 
 For Google Search Console's HTML verification method, set `GOOGLE_SITE_VERIFICATION` to the token Search Console provides. No token is included by default. Domain-property DNS verification must be completed with your DNS provider; this project does not modify DNS.
 
+## Workspace live-chat handoff
+
+The website's `/api/chat` route stores visitor messages in the shared chat Supabase project. It sends a handoff to the Workspace when a visitor asks for a person or Ben cannot answer, including when `ANTHROPIC_API_KEY` is missing. The handoff creates or reuses a pending request and moves the conversation to `waiting_human`, so it appears in the Workspace Inbox. When a conversation is already `waiting_human` or `human_handling`, Ben stays silent and the customer message is still saved.
+
+Configure these server-side environment variables in the website's Vercel project under **Settings → Environment Variables**:
+
+- `WORKSPACE_CHAT_HANDOFF_URL`: the deployed Workspace URL ending in `/api/chat/handoff`.
+- `WEBSITE_SHARED_SECRET`: a private shared value. Set the exact same value in the Workspace Vercel project. Do not prefix it with `NEXT_PUBLIC_` or put it in source control.
+- `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`: the existing server-side credentials for the same Supabase project used by the Workspace chat inbox.
+- `ANTHROPIC_API_KEY`: the server-side key for Ben. If it is temporarily unavailable, the route queues the message for a human instead of rejecting the customer message before it is saved.
+
+In the Supabase project that contains the website's chat tables, run `supabase/chat_agent_presence_setup.sql` from the Workspace repository if `public.agent_presence` is missing. Online checks count only users who are active in `chat_agents` and whose presence check-in is recent. The Workspace's heartbeat keeps that timestamp current while the agent is online.
+
+After setting the variables, redeploy both Vercel projects. Test using the live website widget (not only the Workspace's built-in test widget): send a message, request a person, then confirm the conversation and pending handover appear in the Workspace Inbox. To test AI outage handling, temporarily disable the Anthropic key in a non-production environment; the visitor message should still be saved and queued. Never share environment-variable values or `.env.local` contents.
+
 ## IndexNow
 
 The public routes in `src/lib/public-routes.ts` are shared by the generated sitemap and the IndexNow deployment callback. The callback is `POST /api/indexnow`; it is server-only and requires a bearer token in `INDEXNOW_DEPLOY_SECRET`. It accepts a JSON body containing:
