@@ -116,7 +116,8 @@ const CSS = `
 .qz-agent{background:#edf4ff;border-color:#c8d8ee}
 .qz-customer{align-self:flex-end;background:#1e3a5f;color:#fff;border-bottom-right-radius:4px}
 .qz-typing{color:#6b7280;font-style:italic}
-.qz-footer{display:flex;gap:8px;padding:10px;border-top:1px solid #e3e7ee;background:#fff}
+.qz-footer{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-top:1px solid #e3e7ee;background:#fff}
+.qz-powered{flex-basis:100%;margin:0;text-align:center;color:#64748b;font-size:10px;line-height:1.2}
 .qz-input{flex:1;border:1px solid #cfd6e0;border-radius:10px;padding:10px 12px;font-size:14px;outline:none;font-family:inherit}
 .qz-input:focus{border-color:#1e3a5f}
 .qz-send{background:#1e3a5f;color:#fff;border:none;border-radius:10px;padding:0 16px;font-size:14px;font-weight:600;cursor:pointer}
@@ -404,6 +405,7 @@ export default function ChatWidget() {
             >
               {t.send}
             </button>
+            <p className="qz-powered">Powered by Quozira</p>
           </div>
         </div>
       )}
