@@ -32,6 +32,17 @@ For Google Search Console's HTML verification method, set `GOOGLE_SITE_VERIFICAT
 
 The website's `/api/chat` route stores visitor messages in the shared chat Supabase project. It sends a handoff to the Workspace when a visitor asks for a person or Ben cannot answer, including when `ANTHROPIC_API_KEY` is missing. The handoff creates or reuses a pending request and moves the conversation to `waiting_human`, so it appears in the Workspace Inbox. When a conversation is already `waiting_human` or `human_handling`, Ben stays silent and the customer message is still saved.
 
+The website's server-side handoff request is a `POST` to the configured URL ending in `/api/chat/handoff`. It sends `Authorization: Bearer <shared secret>` and `Content-Type: application/json`, with this JSON body:
+
+```json
+{
+  "conversationId": "the chat_conversations row ID",
+  "reason": "A short reason for the handoff"
+}
+```
+
+The Workspace endpoint must return a successful HTTP status and JSON containing `{ "ok": true }`. The website waits up to 8 seconds for this request. The live widget sends visitor messages to the website's same-origin `POST /api/chat` route; it does not call the Workspace endpoint from the browser.
+
 Configure these server-side environment variables in the website's Vercel project under **Settings → Environment Variables**:
 
 - `WORKSPACE_CHAT_HANDOFF_URL`: the deployed Workspace URL ending in `/api/chat/handoff`.

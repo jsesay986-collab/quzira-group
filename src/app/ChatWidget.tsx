@@ -128,40 +128,60 @@ export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [language, setLanguage] = useState<Language>("en");
   const [messages, setMessages] = useState<Msg[]>([]);
+  const [messagesLoaded, setMessagesLoaded] = useState(false);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [showTeaser, setShowTeaser] = useState(false);
   const [seen, setSeen] = useState(false);
   const [pollError, setPollError] = useState(false);
   const tokenRef = useRef<string>("");
+  const messagesLoadedRef = useRef(false);
   const knownMessageIds = useRef(new Set<string>());
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
   // Load saved token, messages and language
   useEffect(() => {
+    let active = true;
+    let savedMessages: Msg[] = [];
+    let savedLanguage: Language | undefined;
+    let savedSeen = false;
+
     try {
       tokenRef.current = localStorage.getItem(TOKEN_KEY) || "";
       const saved = localStorage.getItem(MESSAGES_KEY);
       if (saved) {
-        const savedMessages = JSON.parse(saved) as Msg[];
-        if (Array.isArray(savedMessages)) {
-          for (const message of savedMessages) {
+        const parsedMessages = JSON.parse(saved) as Msg[];
+        if (Array.isArray(parsedMessages)) {
+          savedMessages = parsedMessages;
+          for (const message of parsedMessages) {
             if (message.id) knownMessageIds.current.add(message.id);
           }
-          setMessages(savedMessages);
         }
       }
       const savedLang = localStorage.getItem(LANG_KEY) as Language | null;
       if (savedLang && LANGS.some((l) => l.code === savedLang)) {
-        setLanguage(savedLang);
+        savedLanguage = savedLang;
       } else {
         const browser = (navigator.language || "en").slice(0, 2) as Language;
-        if (LANGS.some((l) => l.code === browser)) setLanguage(browser);
+        if (LANGS.some((l) => l.code === browser)) savedLanguage = browser;
       }
-      if (sessionStorage.getItem(SEEN_KEY) === "1") setSeen(true);
+      savedSeen = sessionStorage.getItem(SEEN_KEY) === "1";
     } catch {
       // storage not available, ignore
     }
+
+    queueMicrotask(() => {
+      if (!active) return;
+      setMessages(savedMessages);
+      if (savedLanguage) setLanguage(savedLanguage);
+      setSeen(savedSeen);
+      messagesLoadedRef.current = true;
+      setMessagesLoaded(true);
+    });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Show the small "I'm here" bubble after a few seconds (once per visit)
@@ -173,12 +193,13 @@ export default function ChatWidget() {
 
   // Save messages
   useEffect(() => {
+    if (!messagesLoadedRef.current) return;
     try {
       localStorage.setItem(MESSAGES_KEY, JSON.stringify(messages.slice(-50)));
     } catch {
       // ignore
     }
-  }, [messages]);
+  }, [messages, messagesLoaded]);
 
   // Scroll down on new messages
   useEffect(() => {

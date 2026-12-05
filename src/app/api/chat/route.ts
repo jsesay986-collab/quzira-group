@@ -139,6 +139,23 @@ async function createWorkspaceHandoff(conversationId: string, reason: string) {
   }
 }
 
+async function markConversationWaitingForHuman(
+  supabase: SupabaseClient,
+  conversationId: string,
+) {
+  const { error } = await supabase
+    .from("chat_conversations")
+    .update({
+      status: "waiting_human",
+      last_message_at: new Date().toISOString(),
+    })
+    .eq("id", conversationId);
+
+  if (error) {
+    throw new Error(`The conversation could not be queued for a human: ${error.message}`);
+  }
+}
+
 function extractText(content: Anthropic.ContentBlock[]) {
   return content
     .map((block) => (block.type === "text" ? block.text : ""))
@@ -361,6 +378,7 @@ export async function POST(request: Request) {
   let reply = FALLBACK[language];
   let fallback = true;
   let aiFailed = !apiKey;
+  let handoffCreated = false;
 
   if (!apiKey) {
     console.error("AI error: ANTHROPIC_API_KEY is not configured.");
@@ -394,49 +412,10 @@ export async function POST(request: Request) {
           conversationId,
           agentOnline ? reason : `${reason} (no agent was online)`,
         );
+        handoffCreated = true;
         status = "waiting_human";
-        const toolResult = agentOnline
-          ? "The request is queued for a team member. Tell the customer a team member will reply here as soon as possible."
-          : "No team member is online right now, but the request is queued. Tell the customer a team member will reply here when available.";
-
-        const assistantBlocks: Anthropic.ContentBlockParam[] = [];
-        for (const block of first.content) {
-          if (block.type === "text" && block.text.trim()) {
-            assistantBlocks.push({ type: "text", text: block.text });
-          } else if (block.type === "tool_use") {
-            assistantBlocks.push({
-              type: "tool_use",
-              id: block.id,
-              name: block.name,
-              input: block.input,
-            });
-          }
-        }
-
-        const followUp = await anthropic.messages.create({
-          model: MODEL,
-          max_tokens: 500,
-          system,
-          tools: TOOLS,
-          messages: [
-            ...turns,
-            { role: "assistant", content: assistantBlocks },
-            {
-              role: "user",
-              content: toolUses.map((toolUse) => ({
-                type: "tool_result" as const,
-                tool_use_id: toolUse.id,
-                content: toolResult,
-              })),
-            },
-          ],
-        });
-
-        finalText = extractText(followUp.content);
-
-        if (!finalText) {
-          finalText = AGENT_JOINING[language];
-        }
+        await markConversationWaitingForHuman(supabase, conversationId);
+        finalText = AGENT_JOINING[language];
       }
 
       if (!finalText) {
@@ -474,7 +453,11 @@ export async function POST(request: Request) {
 
   if (aiFailed) {
     try {
-      await createWorkspaceHandoff(conversationId, "AI unavailable, routed automatically");
+      if (!handoffCreated) {
+        await createWorkspaceHandoff(conversationId, "AI unavailable, routed automatically");
+        handoffCreated = true;
+      }
+      await markConversationWaitingForHuman(supabase, conversationId);
 
       const { error: noticeError } = await supabase.from("chat_messages").insert({
         conversation_id: conversationId,
