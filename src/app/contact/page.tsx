@@ -61,7 +61,9 @@ export default function ContactPage({ searchParams }: Props) {
 
             <dl className="mt-8 space-y-7">
               <div>
-                <dt className="text-sm font-medium text-ink-soft">Email</dt>
+                <dt className="text-sm font-medium text-ink-soft">
+                  General enquiries
+                </dt>
                 <dd className="mt-2 break-words font-semibold">
                   <a
                     href={`mailto:${SITE.email}`}
@@ -71,6 +73,22 @@ export default function ContactPage({ searchParams }: Props) {
                   </a>
                 </dd>
               </div>
+
+              {SITE.supportEmail && (
+                <div>
+                  <dt className="text-sm font-medium text-ink-soft">
+                    Customer support
+                  </dt>
+                  <dd className="mt-2 break-words font-semibold">
+                    <a
+                      href={`mailto:${SITE.supportEmail}`}
+                      className="text-brand hover:underline"
+                    >
+                      {SITE.supportEmail}
+                    </a>
+                  </dd>
+                </div>
+              )}
 
               {SITE.phone && (
                 <div>
