@@ -1,61 +1,53 @@
-import { scenarios } from "@/lib/data";
 import { wrap } from "@/lib/ui";
 import Reveal from "@/components/Reveal";
 import { ContactBand, PageHero } from "@/components/ui";
 import { createSeoMetadata } from "@/lib/seo";
 
 export const metadata = createSeoMetadata({
-  title: "Project Approaches",
+  title: "Project Approach",
   description:
-    "See illustrative examples of how Quozira plans customer care, business operations and service quality projects. These are not client case studies.",
+    "Learn how Quozira plans and runs customer care, business operations and service quality projects, from the first conversation to continuous improvement.",
   path: "/projects",
 });
+
+const steps = [
+  {
+    title: "Understand",
+    text: "We learn about your products, your customers, your tone of voice and the questions you receive most often.",
+  },
+  {
+    title: "Plan",
+    text: "We agree scope, channels, hours, quality standards and escalation rules in writing, so everyone knows what to expect.",
+  },
+  {
+    title: "Launch",
+    text: "We brief and train the team, start with a focused scope and check in often during the first weeks.",
+  },
+  {
+    title: "Improve",
+    text: "We report in plain language, review real interactions and make at least one concrete improvement in every cycle.",
+  },
+];
 
 export default function ProjectsPage() {
   return (
     <>
       <PageHero
         crumbs={[{ label: "Projects" }]}
-        title="How we approach typical projects."
-        text="As a young company we do not yet publish client results. These scenarios show how we would plan and run common engagements."
+        title="How we approach every project."
+        text="Every engagement starts with listening. This is how we plan and run customer care and operations work with you."
       />
 
       <section className={`${wrap} py-20 md:py-28`}>
-        <p className="max-w-3xl rounded-md border border-silver-300 bg-silver-50 p-5 leading-7 text-ink-soft">
-          <strong className="text-navy-900">Please note:</strong> these are
-          illustrative scenarios, not descriptions of real clients or results.
-          We will publish real case studies, with our clients&apos; permission, as
-          projects are completed.
-        </p>
-
-        <div className="mt-14 space-y-16">
-          {scenarios.map((s) => (
+        <div className="grid gap-10 sm:grid-cols-2">
+          {steps.map((s, i) => (
             <Reveal key={s.title}>
-              <article className="grid gap-10 border-t border-silver-200 pt-10 lg:grid-cols-[0.9fr_1.1fr]">
-                <div>
-                  <p className="text-sm font-semibold text-brand">{s.sector}</p>
-                  <h2 className="mt-3 font-serif text-2xl font-semibold leading-snug md:text-3xl">{s.title}</h2>
-                  <h3 className="mt-6 font-bold">The situation</h3>
-                  <p className="mt-2 leading-7 text-ink-soft">{s.challenge}</p>
-                </div>
-                <div className="grid gap-8 sm:grid-cols-2">
-                  <div>
-                    <h3 className="font-bold">Our approach</h3>
-                    <ul className="mt-3 space-y-3">
-                      {s.approach.map((a) => (
-                        <li key={a} className="border-l-2 border-brand pl-4 leading-7 text-ink-soft">{a}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h3 className="font-bold">What the client can expect</h3>
-                    <ul className="mt-3 space-y-3">
-                      {s.expect.map((e) => (
-                        <li key={e} className="border-l-2 border-silver-300 pl-4 leading-7 text-ink-soft">{e}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+              <article className="border-t border-silver-200 pt-8">
+                <p className="text-sm font-semibold text-brand">Step {i + 1}</p>
+                <h2 className="mt-3 font-serif text-2xl font-semibold leading-snug md:text-3xl">
+                  {s.title}
+                </h2>
+                <p className="mt-4 leading-7 text-ink-soft">{s.text}</p>
               </article>
             </Reveal>
           ))}

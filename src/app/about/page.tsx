@@ -1,4 +1,3 @@
-
 import { PHOTOS } from "@/lib/photos";
 import { wrap } from "@/lib/ui";
 import { createSeoMetadata } from "@/lib/seo";
@@ -83,7 +82,7 @@ export default function AboutPage() {
 
           <div className="mt-6 space-y-5 text-lg leading-8 text-ink-soft">
             <p>
-              Quozira is a new business services company. We started it with a
+              Quozira is a business services company. We started it with a
               clear purpose: to help businesses serve their customers well and
               manage essential operations with less strain.
             </p>
