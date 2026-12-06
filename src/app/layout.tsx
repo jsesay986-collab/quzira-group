@@ -7,7 +7,7 @@ import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import StructuredData from "@/components/StructuredData";
-import ChatwootWidget from "./ChatwootWidget";
+import ChatWidget from "./ChatWidget";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -110,7 +110,7 @@ export default function RootLayout({
 
         <Footer />
 
-        <ChatwootWidget />
+        <ChatWidget />
       </body>
     </html>
   );

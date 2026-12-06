@@ -7,11 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test scripts/indexnow-change-map.test.mjs"
+    "test": "node --test scripts/indexnow-change-map.test.mjs scripts/chat-faq.test.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.17.0",
-    "@supabase/supabase-js": "^2.120.0",
     "lucide-react": "^1.87.0",
     "next": "16.4.6",
     "react": "19.3.0",

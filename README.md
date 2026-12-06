@@ -28,31 +28,23 @@ To enable Google Analytics 4, copy `.env.example` to `.env.local` and set `NEXT_
 
 For Google Search Console's HTML verification method, set `GOOGLE_SITE_VERIFICATION` to the token Search Console provides. No token is included by default. Domain-property DNS verification must be completed with your DNS provider; this project does not modify DNS.
 
-## Workspace live-chat handoff
+## Quozira chatbot and email inquiries
 
-The website's `/api/chat` route stores visitor messages in the shared chat Supabase project. It sends a handoff to the Workspace when a visitor asks for a person or Ben cannot answer, including when `ANTHROPIC_API_KEY` is missing. The handoff creates or reuses a pending request and moves the conversation to `waiting_human`, so it appears in the Workspace Inbox. When a conversation is already `waiting_human` or `human_handling`, Ben stays silent and the customer message is still saved.
+The floating chatbot is Quozira-owned and uses the multilingual, keyword-matched FAQ in `src/lib/chat-faq.mjs`. It runs locally in the website and does not call an AI API or third-party chat widget. Update that FAQ module to add services, keywords, alternative phrasings and translated answers.
 
-The website's server-side handoff request is a `POST` to the configured URL ending in `/api/chat/handoff`. It sends `Authorization: Bearer <shared secret>` and `Content-Type: application/json`, with this JSON body:
+When the chatbot cannot answer, or a visitor asks for a quote or service details, it offers an inquiry form. `POST /api/chat/inquiry` validates submissions and uses Resend server-side to email the inquiry to `info@quozira.com` and send the customer a personalized receipt. The recipient is configured in the route's `INQUIRY_RECIPIENT` constant. The API key is never included in browser code. If either email cannot be sent, the form displays an error instead of a success message.
 
-```json
-{
-  "conversationId": "the chat_conversations row ID",
-  "reason": "A short reason for the handoff"
-}
-```
+### Configure Resend and Vercel
 
-The Workspace endpoint must return a successful HTTP status and JSON containing `{ "ok": true }`. The website waits up to 8 seconds for this request. The live widget sends visitor messages to the website's same-origin `POST /api/chat` route; it does not call the Workspace endpoint from the browser.
+1. In Resend, add and verify the `quozira.com` sending domain. Follow Resend's DNS instructions with your domain provider.
+2. Create a Resend API key with permission to send email. Keep it private.
+3. In the Quozira project on Vercel, open **Settings → Environment Variables** and add:
+   - `RESEND_API_KEY`: the private API key from Resend.
+   - `RESEND_FROM_EMAIL`: a verified sender on the Quozira domain, for example `Quozira <info@quozira.com>`.
+4. Select the environments where the chatbot should work (Production, Preview and/or Development), save both variables, and redeploy the project. Vercel applies changed environment variables to new deployments, not already-built deployments.
+5. Test the live chatbot by submitting an inquiry with an email address you can access. Confirm that `info@quozira.com` receives the inquiry and the visitor receives the confirmation email.
 
-Configure these server-side environment variables in the website's Vercel project under **Settings → Environment Variables**:
-
-- `WORKSPACE_CHAT_HANDOFF_URL`: the deployed Workspace URL ending in `/api/chat/handoff`.
-- `WEBSITE_SHARED_SECRET`: a private shared value. Set the exact same value in the Workspace Vercel project. Do not prefix it with `NEXT_PUBLIC_` or put it in source control.
-- `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`: the existing server-side credentials for the same Supabase project used by the Workspace chat inbox.
-- `ANTHROPIC_API_KEY`: the server-side key for Ben. If it is temporarily unavailable, the route queues the message for a human instead of rejecting the customer message before it is saved.
-
-In the Supabase project that contains the website's chat tables, run `supabase/chat_agent_presence_setup.sql` from the Workspace repository if `public.agent_presence` is missing. Online checks count only users who are active in `chat_agents` and whose presence check-in is recent. The Workspace's heartbeat keeps that timestamp current while the agent is online.
-
-After setting the variables, redeploy both Vercel projects. Test using the live website widget (not only the Workspace's built-in test widget): send a message, request a person, then confirm the conversation and pending handover appear in the Workspace Inbox. To test AI outage handling, temporarily disable the Anthropic key in a non-production environment; the visitor message should still be saved and queued. Never share environment-variable values or `.env.local` contents.
+For local development, put these variables in the root `.env.local` file. Never add real values to `.env.example`, commit `.env.local`, or prefix the Resend key with `NEXT_PUBLIC_`. Remove legacy chat credentials from the website's Vercel settings if no other website feature depends on them.
 
 ## IndexNow
 
