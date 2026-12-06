@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import Image from "next/image";
+import PhotoImage from "@/components/PhotoImage";
 
 type Props = {
   photo: { src: string; alt: string };
@@ -11,9 +11,7 @@ type Props = {
   fallback?: React.ReactNode;
 };
 
-/* Shows a photo from /public if the file exists.
-   If it does not: shows `fallback` when given, a grey helper box in
-   development, and nothing on the live site. */
+/* Shows a local photo when present, and falls back visibly if a remote image fails. */
 export default function Photo({
   photo,
   className = "",
@@ -23,7 +21,9 @@ export default function Photo({
   fallback,
 }: Props) {
   const isRemote = /^https:\/\//.test(photo.src);
-  const exists = isRemote || fs.existsSync(path.join(process.cwd(), "public", photo.src));
+  const exists =
+    isRemote ||
+    fs.existsSync(path.join(process.cwd(), "public", photo.src));
 
   if (!exists) {
     if (fallback) return <>{fallback}</>;
@@ -39,14 +39,14 @@ export default function Photo({
 
   return (
     <div className={`relative overflow-hidden bg-silver-200 ${className}`}>
-      <Image
+      <PhotoImage
+        key={photo.src}
         src={photo.src}
         alt={photo.alt}
-        fill
         sizes={sizes}
         loading={loading}
         fetchPriority={fetchPriority}
-        className="object-cover"
+        unoptimized={isRemote}
       />
     </div>
   );
