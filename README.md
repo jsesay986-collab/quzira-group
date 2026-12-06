@@ -30,22 +30,21 @@ For Google Search Console's HTML verification method, set `GOOGLE_SITE_VERIFICAT
 
 ## Quozira chatbot and email inquiries
 
-The floating chatbot is Quozira-owned and uses the multilingual, locally matched FAQ in `src/lib/chat-faq.mjs`. It recognizes exact phrases and relevant topic words, remembers the previous FAQ topic for follow-ups such as “tell me more,” and covers customer care, WhatsApp/social messaging, operations and other published services. It runs locally in the website and does not call an AI API or third-party chat widget. Update that FAQ module to add services, question phrasings and translated answers.
+The floating Quozira Assistant is implemented in `src/components/ChatWidget.tsx` and sends conversations to the server-side `POST /api/chat` route. The route calls Claude using the server-only `ANTHROPIC_API_KEY`; it does not expose the key to the browser or use a third-party chat widget. The assistant is instructed to answer only questions about Quozira. If a response cannot be generated, the visitor sees a friendly error message.
 
-When the chatbot cannot answer, or a visitor asks for a quote or service details, it offers an inquiry form. `POST /api/chat/inquiry` validates submissions and uses Resend server-side to email the inquiry to `info@quozira.com` by default and send the customer a personalized receipt. Set the server-only `CHAT_INQUIRY_TO_EMAIL` environment variable to change the destination. The API key is never included in browser code. If either email cannot be sent, the form displays an error instead of a success message.
+The separate `POST /api/chat/inquiry` endpoint validates inquiry submissions and uses Resend server-side to email the inquiry to `info@quozira.com` by default and send the customer a personalized receipt. Set the server-only `CHAT_INQUIRY_TO_EMAIL` environment variable to change the destination. Email credentials are never included in browser code.
 
-### Configure Resend and Vercel
+### Configure the chatbot and email inquiries in Vercel
 
-1. In Resend, add and verify the `quozira.com` sending domain. Follow Resend's DNS instructions with your domain provider.
-2. Create a Resend API key with permission to send email. Keep it private.
-3. In the Quozira project on Vercel, open **Settings → Environment Variables** and add:
+1. In the Quozira project on Vercel, open **Settings → Environment Variables** and add `ANTHROPIC_API_KEY` with your private Anthropic API key.
+2. To enable the separate email inquiry endpoint, in Resend add and verify the `quozira.com` sending domain, then create a private API key with permission to send email.
+3. Add the email variables if using that endpoint:
    - `RESEND_API_KEY`: the private API key from Resend.
    - `RESEND_FROM_EMAIL`: a verified sender on the Quozira domain, for example `Quozira <info@quozira.com>`.
    - `CHAT_INQUIRY_TO_EMAIL` (optional): the inquiry recipient; defaults to `info@quozira.com`.
-4. Select the environments where the chatbot should work (Production, Preview and/or Development), save the variables, and redeploy the project. Vercel applies changed environment variables to new deployments, not already-built deployments.
-5. Test the live chatbot by submitting an inquiry with an email address you can access. Confirm that the configured recipient (or `info@quozira.com` by default) receives the inquiry and the visitor receives the confirmation email.
+4. Select the environments where each feature should work (Production, Preview and/or Development), save the variables, and redeploy the project. Vercel applies changed environment variables to new deployments, not already-built deployments.
 
-For local development, put these variables in the root `.env.local` file. Never add real values to `.env.example`, commit `.env.local`, or prefix the Resend key with `NEXT_PUBLIC_`. Remove legacy chat credentials from the website's Vercel settings if no other website feature depends on them.
+For local development, put these variables in the root `.env.local` file. Never add real values to `.env.example`, commit `.env.local`, or prefix any secret with `NEXT_PUBLIC_`. Remove legacy chat credentials from the website's Vercel settings if no other website feature depends on them.
 
 ## IndexNow
 

@@ -6,8 +6,8 @@ import "./globals.css";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import ChatWidget from "@/components/ChatWidget";
 import StructuredData from "@/components/StructuredData";
-import ChatWidget from "./ChatWidget";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
