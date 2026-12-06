@@ -4,12 +4,14 @@ export type InquiryService =
   | "customer_care"
   | "business_operations"
   | "accounting_bookkeeping"
+  | "social_messaging"
   | "digital_solutions"
   | "other";
 export type FaqIntent =
   | "greeting"
   | "services"
   | "customer_care"
+  | "social_messaging"
   | "business_operations"
   | "accounting_bookkeeping"
   | "business_support"
@@ -31,5 +33,9 @@ export const INQUIRY_SERVICES: {
 }[];
 
 export function getWelcomeMessage(language: ChatLanguage): string;
-export function getFaqReply(input: string, language: ChatLanguage): FaqReply;
+export function getFaqReply(
+  input: string,
+  language: ChatLanguage,
+  previousContext?: { intent: FaqIntent; service: InquiryService },
+): FaqReply;
 export function isInquiryService(value: unknown): value is InquiryService;

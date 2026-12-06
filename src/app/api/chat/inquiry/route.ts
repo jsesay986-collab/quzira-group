@@ -5,7 +5,8 @@ import {
   type ChatLanguage,
 } from "@/lib/chat-faq.mjs";
 
-const INQUIRY_RECIPIENT = "info@quozira.com";
+const INQUIRY_RECIPIENT =
+  process.env.CHAT_INQUIRY_TO_EMAIL?.trim() || "info@quozira.com";
 const RESEND_URL = "https://api.resend.com/emails";
 const MAX_BODY_LENGTH = 10_000;
 const MAX_REQUESTS = 4;
@@ -224,7 +225,8 @@ export async function POST(request: Request) {
   if (
     !process.env.RESEND_API_KEY ||
     !from ||
-    !senderAddress?.toLowerCase().endsWith("@quozira.com")
+    !senderAddress?.toLowerCase().endsWith("@quozira.com") ||
+    !isValidEmail(INQUIRY_RECIPIENT)
   ) {
     console.error("Chatbot inquiry email configuration is incomplete.");
     return jsonError(copy.unavailable, 503);

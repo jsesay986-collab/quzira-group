@@ -30,9 +30,9 @@ For Google Search Console's HTML verification method, set `GOOGLE_SITE_VERIFICAT
 
 ## Quozira chatbot and email inquiries
 
-The floating chatbot is Quozira-owned and uses the multilingual, keyword-matched FAQ in `src/lib/chat-faq.mjs`. It runs locally in the website and does not call an AI API or third-party chat widget. Update that FAQ module to add services, keywords, alternative phrasings and translated answers.
+The floating chatbot is Quozira-owned and uses the multilingual, locally matched FAQ in `src/lib/chat-faq.mjs`. It recognizes exact phrases and relevant topic words, remembers the previous FAQ topic for follow-ups such as “tell me more,” and covers customer care, WhatsApp/social messaging, operations and other published services. It runs locally in the website and does not call an AI API or third-party chat widget. Update that FAQ module to add services, question phrasings and translated answers.
 
-When the chatbot cannot answer, or a visitor asks for a quote or service details, it offers an inquiry form. `POST /api/chat/inquiry` validates submissions and uses Resend server-side to email the inquiry to `info@quozira.com` and send the customer a personalized receipt. The recipient is configured in the route's `INQUIRY_RECIPIENT` constant. The API key is never included in browser code. If either email cannot be sent, the form displays an error instead of a success message.
+When the chatbot cannot answer, or a visitor asks for a quote or service details, it offers an inquiry form. `POST /api/chat/inquiry` validates submissions and uses Resend server-side to email the inquiry to `info@quozira.com` by default and send the customer a personalized receipt. Set the server-only `CHAT_INQUIRY_TO_EMAIL` environment variable to change the destination. The API key is never included in browser code. If either email cannot be sent, the form displays an error instead of a success message.
 
 ### Configure Resend and Vercel
 
@@ -41,8 +41,9 @@ When the chatbot cannot answer, or a visitor asks for a quote or service details
 3. In the Quozira project on Vercel, open **Settings → Environment Variables** and add:
    - `RESEND_API_KEY`: the private API key from Resend.
    - `RESEND_FROM_EMAIL`: a verified sender on the Quozira domain, for example `Quozira <info@quozira.com>`.
-4. Select the environments where the chatbot should work (Production, Preview and/or Development), save both variables, and redeploy the project. Vercel applies changed environment variables to new deployments, not already-built deployments.
-5. Test the live chatbot by submitting an inquiry with an email address you can access. Confirm that `info@quozira.com` receives the inquiry and the visitor receives the confirmation email.
+   - `CHAT_INQUIRY_TO_EMAIL` (optional): the inquiry recipient; defaults to `info@quozira.com`.
+4. Select the environments where the chatbot should work (Production, Preview and/or Development), save the variables, and redeploy the project. Vercel applies changed environment variables to new deployments, not already-built deployments.
+5. Test the live chatbot by submitting an inquiry with an email address you can access. Confirm that the configured recipient (or `info@quozira.com` by default) receives the inquiry and the visitor receives the confirmation email.
 
 For local development, put these variables in the root `.env.local` file. Never add real values to `.env.example`, commit `.env.local`, or prefix the Resend key with `NEXT_PUBLIC_`. Remove legacy chat credentials from the website's Vercel settings if no other website feature depends on them.
 

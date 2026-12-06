@@ -44,6 +44,7 @@ const COPY: Record<
     language: string;
     placeholder: string;
     send: string;
+    typing: string;
     suggestions: string[];
     inquiryButton: string;
     quoteButton: string;
@@ -73,9 +74,11 @@ const COPY: Record<
     language: "Chat language",
     placeholder: "Ask a question...",
     send: "Send",
+    typing: "Quozira is typing",
     suggestions: [
       "What services does Quozira offer?",
       "Tell me about customer care",
+      "Do you support WhatsApp?",
       "Do you offer bookkeeping support?",
       "Can I request a quote?",
     ],
@@ -107,9 +110,11 @@ const COPY: Record<
     language: "Langue du chat",
     placeholder: "Posez une question...",
     send: "Envoyer",
+    typing: "Quozira écrit",
     suggestions: [
       "Quels services Quozira propose-t-elle ?",
       "Parlez-moi du service client",
+      "Proposez-vous une assistance WhatsApp ?",
       "Proposez-vous un soutien comptable ?",
       "Puis-je demander un devis ?",
     ],
@@ -141,9 +146,11 @@ const COPY: Record<
     language: "Chatsprache",
     placeholder: "Stellen Sie eine Frage...",
     send: "Senden",
+    typing: "Quozira schreibt",
     suggestions: [
       "Welche Dienstleistungen bietet Quozira an?",
       "Erzählen Sie mir etwas über Kundenservice",
+      "Bieten Sie WhatsApp-Support an?",
       "Bieten Sie Buchhaltungsunterstützung an?",
       "Kann ich ein Angebot anfragen?",
     ],
@@ -175,9 +182,11 @@ const COPY: Record<
     language: "Idioma del chat",
     placeholder: "Escribe una pregunta...",
     send: "Enviar",
+    typing: "Quozira está escribiendo",
     suggestions: [
       "¿Qué servicios ofrece Quozira?",
       "Cuéntame sobre atención al cliente",
+      "¿Ofrecen atención por WhatsApp?",
       "¿Ofrecen apoyo contable?",
       "¿Puedo solicitar un presupuesto?",
     ],
@@ -217,6 +226,7 @@ export default function ChatWidget() {
   ]);
   const [input, setInput] = useState("");
   const [open, setOpen] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
   const [showGreeting, setShowGreeting] = useState(false);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [inquiryName, setInquiryName] = useState("");
@@ -229,6 +239,12 @@ export default function ChatWidget() {
   const [sending, setSending] = useState(false);
   const nextId = useRef(0);
   const bottomRef = useRef<HTMLDivElement | null>(null);
+  const typingTimerRef = useRef<number | null>(null);
+  const isTypingRef = useRef(false);
+  const lastContextRef = useRef<{
+    intent: FaqIntent;
+    service: InquiryService;
+  }>({ intent: "greeting", service: "general" });
   const copy = COPY[language];
 
   useEffect(() => {
@@ -250,7 +266,7 @@ export default function ChatWidget() {
 
   useEffect(() => {
     if (open) bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, inquiryOpen, open]);
+  }, [messages, inquiryOpen, isTyping, open]);
 
   useEffect(() => {
     if (!open) return;
@@ -261,6 +277,15 @@ export default function ChatWidget() {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [open]);
 
+  useEffect(
+    () => () => {
+      if (typingTimerRef.current !== null) {
+        window.clearTimeout(typingTimerRef.current);
+      }
+    },
+    [],
+  );
+
   function createMessage(message: Omit<ChatMessage, "id">): ChatMessage {
     nextId.current += 1;
     return { ...message, id: nextId.current };
@@ -268,8 +293,8 @@ export default function ChatWidget() {
 
   function sendQuestion(text: string) {
     const question = text.trim();
-    if (!question) return;
-    const reply = getFaqReply(question, language);
+    if (!question || isTypingRef.current) return;
+    const reply = getFaqReply(question, language, lastContextRef.current);
     const customerMessage = createMessage({
       role: "customer",
       text: question,
@@ -281,12 +306,21 @@ export default function ChatWidget() {
       service: reply.service,
       intent: reply.intent,
     });
-    setMessages((previous) => [
-      ...previous,
-      customerMessage,
-      assistantMessage,
-    ]);
+    setMessages((previous) => [...previous, customerMessage]);
     setInput("");
+    isTypingRef.current = true;
+    setIsTyping(true);
+    const delay = Math.min(1800, Math.max(850, 500 + reply.answer.length * 8));
+    typingTimerRef.current = window.setTimeout(() => {
+      lastContextRef.current = {
+        intent: reply.intent,
+        service: reply.service,
+      };
+      setMessages((previous) => [...previous, assistantMessage]);
+      isTypingRef.current = false;
+      setIsTyping(false);
+      typingTimerRef.current = null;
+    }, delay);
   }
 
   function openInquiry(service: InquiryService = "general", message = "") {
@@ -304,7 +338,7 @@ export default function ChatWidget() {
   }
 
   function onChatKeyDown(event: ReactKeyboardEvent<HTMLTextAreaElement>) {
-    if (event.key === "Enter" && !event.shiftKey) {
+    if (event.key === "Enter" && !event.shiftKey && !isTypingRef.current) {
       event.preventDefault();
       sendQuestion(input);
     }
@@ -470,6 +504,17 @@ export default function ChatWidget() {
               </div>
             ))}
 
+            {isTyping && (
+              <div className="qz-chat-message qz-chat-message-assistant qz-chat-typing" role="status">
+                <span className="qz-chat-typing-dots" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+                <span className="qz-chat-sr-only">{copy.typing}</span>
+              </div>
+            )}
+
             {messages.length === 1 && !inquiryOpen && (
               <div className="qz-chat-suggestions">
                 <p>
@@ -594,13 +639,14 @@ export default function ChatWidget() {
                 maxLength={1000}
                 value={input}
                 placeholder={copy.placeholder}
+                disabled={isTyping}
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={onChatKeyDown}
               />
               <button
                 type="submit"
                 aria-label={copy.send}
-                disabled={!input.trim()}
+                disabled={!input.trim() || isTyping}
               >
                 <svg
                   aria-hidden="true"
