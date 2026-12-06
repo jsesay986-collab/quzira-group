@@ -28,6 +28,7 @@ function Chevron({ open }: { open: boolean }) {
 }
 
 const plainLinks = [
+  { label: "Pricing", href: "/pricing" },
   { label: "Insights", href: "/insights" },
 ];
 

@@ -10,6 +10,7 @@ const company = [
   { label: "Management", href: "/management" },
   { label: "Why Quozira", href: "/why-quozira" },
   { label: "Projects", href: "/projects" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ];

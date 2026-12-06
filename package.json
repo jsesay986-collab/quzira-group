@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test scripts/indexnow-change-map.test.mjs scripts/chat-faq.test.mjs"
+    "test": "node --test scripts/indexnow-change-map.test.mjs scripts/chat-faq.test.mjs scripts/pricing.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

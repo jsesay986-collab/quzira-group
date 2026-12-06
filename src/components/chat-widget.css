@@ -211,6 +211,24 @@
   color: #fff;
 }
 
+.qz-assistant-quick-reply {
+  align-self: flex-start;
+  margin-left: 2px;
+  padding: 9px 13px;
+  border: 1px solid rgb(36 199 189 / 55%);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--assistant-navy);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.qz-assistant-quick-reply:hover {
+  border-color: var(--assistant-teal);
+  background: rgb(36 199 189 / 9%);
+}
+
 .qz-assistant-typing {
   min-width: 48px;
   color: var(--assistant-muted);

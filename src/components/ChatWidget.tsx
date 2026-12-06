@@ -19,6 +19,7 @@ const INITIAL_MESSAGE: ChatMessage = {
 };
 const UNAVAILABLE_MESSAGE =
   "Sorry, I'm unable to reply right now. Please try again shortly or email us.";
+const FREE_PILOT_QUICK_REPLY = "Ask about the free pilot";
 const GREETING_KEY = "quozira-chat-greeting-shown";
 const OPENED_KEY = "quozira-chat-opened";
 
@@ -84,9 +85,7 @@ export default function ChatWidget() {
     }
   }
 
-  async function sendMessage(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const content = input.trim();
+  async function submitMessage(content: string) {
     if (!content || pendingRef.current) return;
 
     const userMessage: ChatMessage = { role: "user", content };
@@ -127,6 +126,11 @@ export default function ChatWidget() {
       pendingRef.current = false;
       setIsTyping(false);
     }
+  }
+
+  function sendMessage(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void submitMessage(input.trim());
   }
 
   return (
@@ -176,6 +180,15 @@ export default function ChatWidget() {
                 {message.content}
               </div>
             ))}
+            {messages.length === 1 && !isTyping && (
+              <button
+                type="button"
+                className="qz-assistant-quick-reply"
+                onClick={() => void submitMessage(FREE_PILOT_QUICK_REPLY)}
+              >
+                {FREE_PILOT_QUICK_REPLY}
+              </button>
+            )}
             {isTyping && (
               <div
                 className="qz-assistant-message qz-assistant-message-assistant qz-assistant-typing"

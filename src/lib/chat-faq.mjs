@@ -116,7 +116,7 @@ const ANSWERS = {
     digital_solutions:
       "Quozira can help organisations set up practical CRM or ticketing tools, improve digital workflows and organise customer-service processes around the tools they already use.",
     pricing:
-      "Quozira does not publish fixed prices. A quote depends on the service scope, channels, hours, volumes and complexity. I can send your requirements to the team for a tailored response.",
+      "Quozira publishes indicative prices at /pricing. Final quotes depend on the service scope, channels, hours, volumes and complexity. The team can review your requirements and confirm a written quote.",
     contact:
       "I can help you send your question directly to the Quozira team. Use the inquiry form and the team will reply to your email address.",
     unknown:
@@ -140,7 +140,7 @@ const ANSWERS = {
     digital_solutions:
       "Quozira peut aider les organisations à configurer des outils CRM ou de gestion des demandes, à améliorer leurs processus numériques et à organiser le service client autour de leurs outils existants.",
     pricing:
-      "Quozira ne publie pas de tarifs fixes. Le devis dépend du périmètre, des canaux, des horaires, des volumes et de la complexité. Je peux transmettre vos besoins à l’équipe pour une réponse personnalisée.",
+      "Quozira publie des prix indicatifs sur /pricing. Le devis définitif dépend du périmètre, des canaux, des horaires, des volumes et de la complexité. L’équipe peut examiner vos besoins et confirmer un devis écrit.",
     contact:
       "Je peux transmettre votre question directement à l’équipe Quozira. Utilisez le formulaire de demande et l’équipe vous répondra par e-mail.",
     unknown:
@@ -164,7 +164,7 @@ const ANSWERS = {
     digital_solutions:
       "Quozira kann Unternehmen bei der Einrichtung praktischer CRM- oder Ticketsysteme, der Verbesserung digitaler Abläufe und der Organisation von Kundenserviceprozessen mit vorhandenen Tools unterstützen.",
     pricing:
-      "Quozira veröffentlicht keine Festpreise. Ein Angebot hängt von Leistungsumfang, Kanälen, Zeiten, Mengen und Komplexität ab. Ich kann Ihre Anforderungen an das Team für eine individuelle Rückmeldung senden.",
+      "Quozira veröffentlicht Richtpreise unter /pricing. Das endgültige Angebot hängt von Leistungsumfang, Kanälen, Zeiten, Mengen und Komplexität ab. Das Team kann Ihre Anforderungen prüfen und ein schriftliches Angebot bestätigen.",
     contact:
       "Ich kann Ihre Frage direkt an das Quozira-Team weiterleiten. Nutzen Sie das Anfrageformular; das Team antwortet Ihnen per E-Mail.",
     unknown:
@@ -188,7 +188,7 @@ const ANSWERS = {
     digital_solutions:
       "Quozira puede ayudar a las organizaciones a configurar herramientas prácticas de CRM o gestión de tickets, mejorar flujos digitales y organizar procesos de atención al cliente con las herramientas que ya utilizan.",
     pricing:
-      "Quozira no publica precios fijos. El presupuesto depende del alcance, los canales, los horarios, los volúmenes y la complejidad. Puedo enviar sus requisitos al equipo para recibir una respuesta personalizada.",
+      "Quozira publica precios orientativos en /pricing. El presupuesto definitivo depende del alcance, los canales, los horarios, los volúmenes y la complejidad. El equipo puede revisar tus requisitos y confirmar un presupuesto por escrito.",
     contact:
       "Puedo enviar su pregunta directamente al equipo de Quozira. Use el formulario de consulta y el equipo le responderá por correo electrónico.",
     unknown:

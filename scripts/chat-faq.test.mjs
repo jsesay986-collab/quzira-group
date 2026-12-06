@@ -8,7 +8,7 @@ test("matches quotation requests and retains their service context", () => {
   assert.equal(reply.intent, "pricing");
   assert.equal(reply.service, "customer_care");
   assert.equal(reply.offerInquiry, true);
-  assert.match(reply.answer, /does not publish fixed prices/i);
+  assert.match(reply.answer, /indicative prices at \/pricing/i);
 });
 
 test("matches translated accounting questions with accented keywords", () => {
@@ -16,7 +16,7 @@ test("matches translated accounting questions with accented keywords", () => {
 
   assert.equal(reply.intent, "pricing");
   assert.equal(reply.service, "accounting_bookkeeping");
-  assert.match(reply.answer, /no publica precios fijos/i);
+  assert.match(reply.answer, /precios orientativos en \/pricing/i);
 });
 
 test("supports alternative service phrasing in German", () => {
