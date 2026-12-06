@@ -11,7 +11,7 @@ declare global {
 }
 
 const BASE_URL = "https://app.chatwoot.com";
-const WEBSITE_TOKEN = "4Xqw67eyfhTXMPYVf4Vwqo2U";
+const WEBSITE_TOKEN = "zvkpEfZuuKQ9saDi5dtGBG9c";
 
 export default function ChatwootWidget() {
   return (
