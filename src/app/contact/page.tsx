@@ -20,7 +20,9 @@ type Props = {
 async function ContactFormSection({ searchParams }: Props) {
   const { type } = await searchParams;
   const defaultType =
-    type === "partnership" || type === "general" ? type : "client";
+    type === "partnership" || type === "careers" || type === "general"
+      ? type
+      : "client";
 
   return <ContactForm defaultType={defaultType} />;
 }
@@ -85,6 +87,38 @@ export default function ContactPage({ searchParams }: Props) {
                       className="text-brand hover:underline"
                     >
                       {SITE.supportEmail}
+                    </a>
+                  </dd>
+                </div>
+              )}
+
+              {SITE.businessEmail && (
+                <div>
+                  <dt className="text-sm font-medium text-ink-soft">
+                    Business &amp; partnerships
+                  </dt>
+                  <dd className="mt-2 break-words font-semibold">
+                    <a
+                      href={`mailto:${SITE.businessEmail}`}
+                      className="text-brand hover:underline"
+                    >
+                      {SITE.businessEmail}
+                    </a>
+                  </dd>
+                </div>
+              )}
+
+              {SITE.careersEmail && (
+                <div>
+                  <dt className="text-sm font-medium text-ink-soft">
+                    Careers
+                  </dt>
+                  <dd className="mt-2 break-words font-semibold">
+                    <a
+                      href={`mailto:${SITE.careersEmail}`}
+                      className="text-brand hover:underline"
+                    >
+                      {SITE.careersEmail}
                     </a>
                   </dd>
                 </div>

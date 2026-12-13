@@ -10,9 +10,21 @@ export default function ContactEmails() {
         </a>
       </p>
       <p>
-        Customer support:{" "}
+        Business &amp; partnerships:{" "}
+        <a href={`mailto:${SITE.businessEmail}`} className="text-brand underline">
+          {SITE.businessEmail}
+        </a>
+      </p>
+      <p>
+        Client support:{" "}
         <a href={`mailto:${SITE.supportEmail}`} className="text-brand underline">
           {SITE.supportEmail}
+        </a>
+      </p>
+      <p>
+        Careers:{" "}
+        <a href={`mailto:${SITE.careersEmail}`} className="text-brand underline">
+          {SITE.careersEmail}
         </a>
       </p>
     </div>

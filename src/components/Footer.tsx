@@ -101,6 +101,30 @@ export function Footer() {
                   {SITE.email}
                 </a>
               </li>
+              <li>
+                <a
+                  href={`mailto:${SITE.businessEmail}`}
+                  className={linkClass}
+                >
+                  {SITE.businessEmail}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${SITE.supportEmail}`}
+                  className={linkClass}
+                >
+                  {SITE.supportEmail}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${SITE.careersEmail}`}
+                  className={linkClass}
+                >
+                  {SITE.careersEmail}
+                </a>
+              </li>
 
               <li className="text-white/65">
                 Available 24 hours a day, 7 days a week

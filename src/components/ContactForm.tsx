@@ -6,6 +6,7 @@ import { SITE } from "@/lib/data";
 const TYPES = [
   { value: "client", label: "Client enquiry" },
   { value: "partnership", label: "Partnership" },
+  { value: "careers", label: "Careers" },
   { value: "general", label: "General question" },
 ];
 
@@ -19,6 +20,14 @@ export default function ContactForm({ defaultType }: { defaultType: string }) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const type = TYPES.find((t) => t.value === f.get("type"))?.label ?? "Enquiry";
+    const recipient =
+      f.get("type") === "client"
+        ? SITE.supportEmail
+        : f.get("type") === "partnership"
+          ? SITE.businessEmail
+          : f.get("type") === "careers"
+            ? SITE.careersEmail
+            : SITE.email;
     const subject = `${type}: ${f.get("company") || f.get("name")}`;
     const body = [
       `Name: ${f.get("name")}`,
@@ -28,7 +37,7 @@ export default function ContactForm({ defaultType }: { defaultType: string }) {
       `${f.get("message")}`,
     ].join("\n");
 
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(
+    window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(
       subject,
     )}&body=${encodeURIComponent(body)}`;
     setSent(true);

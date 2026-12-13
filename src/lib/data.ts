@@ -1,7 +1,9 @@
 export const SITE = {
   name: "Quozira",
   email: "info@quozira.com",
+  businessEmail: "business@quozira.com",
   supportEmail: "support@quozira.com",
+  careersEmail: "careers@quozira.com",
   phone: "",
   hours: "Available 24 hours a day, 7 days a week",
   location: "",
