@@ -106,7 +106,7 @@ const ANSWERS = {
     customer_care:
       "Quozira can support customer enquiries, requests, complaints and follow-ups across agreed channels such as telephone, email, live chat and messaging. Teams work to your service guidelines and escalation procedures.",
     social_messaging:
-      "Yes. Quozira can help businesses manage customer conversations on WhatsApp Business and agreed social channels. Our team can respond using approved information, organise requests and escalate complex questions. This describes a service for businesses, not a published Quozira WhatsApp number.",
+      "Yes. Quozira can help businesses manage customer conversations on WhatsApp Business and agreed social channels. Our team can respond using approved information, organise requests and escalate complex questions. This describes a service for businesses, not a public Quozira WhatsApp contact number.",
     business_operations:
       "Quozira helps organise day-to-day operations through workflow coordination, administrative support, documentation, task follow-up and management reporting.",
     accounting_bookkeeping:
@@ -518,6 +518,19 @@ export function getFaqReply(input, language, previousContext) {
     );
   const matched = rankedFaqs[0]?.faq;
   const followUp = matchesAnyPhrase(query, FOLLOW_UPS[language]);
+
+  if (
+    followUp &&
+    /\b(certificat|certifications|credential|credentials)\b/i.test(query) &&
+    previousContext
+  ) {
+    return {
+      intent: "unknown",
+      answer: FALLBACK[language],
+      service: "general",
+      offerInquiry: true,
+    };
+  }
 
   if (followUp) {
     const explicitTopic =

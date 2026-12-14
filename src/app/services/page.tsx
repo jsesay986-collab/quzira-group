@@ -7,9 +7,9 @@ import { capabilities, services } from "@/lib/data";
 import { createSeoMetadata } from "@/lib/seo";
 
 export const metadata = createSeoMetadata({
-  title: "Customer Care and Digital Business Support",
+  title: "Customer Experience and Business Operations Services",
   description:
-    "Explore Quozira's customer care, customer experience, business operations, quality reporting, workflow support and human-supervised AI-assisted service.",
+    "Explore Quozira service areas across customer support, business operations, quality reporting, administration and practical digital solutions.",
   path: "/services",
 });
 

@@ -28,8 +28,9 @@ function Chevron({ open }: { open: boolean }) {
 }
 
 const plainLinks = [
-  { label: "Pricing", href: "/pricing" },
-  { label: "Insights", href: "/insights" },
+  { label: "Why Quozira", href: "/why-quozira" },
+  { label: "About", href: "/about" },
+  { label: "Resources", href: "/insights" },
 ];
 
 export default function Header() {
@@ -78,7 +79,8 @@ export default function Header() {
     setMobileOpen(false);
   }
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
   const linkClass = (href: string) =>
     `py-2 transition-colors hover:text-brand ${
       isActive(href) ? "text-brand" : "text-navy-900"
@@ -105,8 +107,8 @@ export default function Header() {
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-4 text-sm font-semibold xl:gap-6">
             <li>
-              <Link href="/about" onClick={close} className={linkClass("/about")}>
-                About
+              <Link href="/" onClick={close} className={linkClass("/")}>
+                Home
               </Link>
             </li>
 
@@ -213,6 +215,12 @@ export default function Header() {
               </li>
             ))}
 
+            <li>
+              <Link href="/careers" onClick={close} className={linkClass("/careers")}>
+                Careers
+              </Link>
+            </li>
+
             {plainLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} onClick={close} className={linkClass(l.href)}>
@@ -224,11 +232,11 @@ export default function Header() {
         </nav>
 
         <Link
-          href="/contact"
+          href="/contact?type=client"
           onClick={close}
           className="hidden rounded-full bg-brand px-5 py-3 text-sm font-bold text-white shadow-lg shadow-brand/20 transition hover:-translate-y-0.5 hover:bg-brand-dark lg:inline-block"
         >
-          Contact us
+          Request a quote
         </Link>
 
         {/* Mobile menu button */}
@@ -251,8 +259,8 @@ export default function Header() {
         >
           <ul className={`${wrap} divide-y divide-silver-200 py-2`}>
             <li>
-              <Link href="/about" onClick={close} className="block py-4 font-medium">
-                About
+              <Link href="/" onClick={close} className="block py-4 font-medium">
+                Home
               </Link>
             </li>
 
@@ -306,15 +314,15 @@ export default function Header() {
 
             <li><Link href="/management" onClick={close} className="block py-4 font-medium">Management</Link></li>
             <li><Link href="/projects" onClick={close} className="block py-4 font-medium">Projects</Link></li>
-            <li><Link href="/why-quozira" onClick={close} className="block py-4 font-medium">Why Quozira</Link></li>
+            <li><Link href="/careers" onClick={close} className="block py-4 font-medium">Careers</Link></li>
 
             <li className="py-4">
               <Link
-                href="/contact"
+                href="/contact?type=client"
                 onClick={close}
                 className="block rounded-md bg-brand px-6 py-3 text-center font-semibold text-white"
               >
-                Contact us
+                Request a quote
               </Link>
             </li>
           </ul>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { SITE } from "@/lib/data";
 
 const TYPES = [
   { value: "client", label: "Client enquiry" },
@@ -14,37 +13,41 @@ const field =
   "mt-2 w-full rounded-md border border-silver-300 bg-white px-4 py-3 text-navy-900 placeholder:text-silver-500 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30";
 
 export default function ContactForm({ defaultType }: { defaultType: string }) {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "submitting" | "sent" | "error">("idle");
+  const [message, setMessage] = useState("");
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const type = TYPES.find((t) => t.value === f.get("type"))?.label ?? "Enquiry";
-    const recipient =
-      f.get("type") === "client"
-        ? SITE.supportEmail
-        : f.get("type") === "partnership"
-          ? SITE.businessEmail
-          : f.get("type") === "careers"
-            ? SITE.careersEmail
-            : SITE.email;
-    const subject = `${type}: ${f.get("company") || f.get("name")}`;
-    const body = [
-      `Name: ${f.get("name")}`,
-      `Company: ${f.get("company")}`,
-      `Email: ${f.get("email")}`,
-      "",
-      `${f.get("message")}`,
-    ].join("\n");
+    const form = e.currentTarget;
+    setStatus("submitting");
+    setMessage("");
 
-    window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const data = (await response.json()) as { message?: string };
+
+      if (!response.ok) {
+        setStatus("error");
+        setMessage(data.message || "We could not submit your enquiry. Please try again.");
+        return;
+      }
+
+      setStatus("sent");
+      setMessage(data.message || "Thank you. Your enquiry has been received.");
+      form.reset();
+    } catch {
+      setStatus("error");
+      setMessage("We could not submit your enquiry. Please try again.");
+    }
   }
 
   return (
     <form onSubmit={onSubmit} className="space-y-6">
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="font-semibold">
@@ -81,25 +84,70 @@ export default function ContactForm({ defaultType }: { defaultType: string }) {
         </div>
       </div>
 
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div>
+          <label htmlFor="phone" className="font-semibold">Phone number</label>
+          <input id="phone" name="phone" maxLength={40} autoComplete="tel" className={field} />
+        </div>
+        <div>
+          <label htmlFor="country" className="font-semibold">Country</label>
+          <input id="country" name="country" maxLength={100} autoComplete="country-name" className={field} />
+        </div>
+      </div>
+
+      {defaultType === "client" && (
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label htmlFor="service" className="font-semibold">Service required</label>
+            <select id="service" name="service" className={field} defaultValue="">
+              <option value="" disabled>Select a service</option>
+              <option>Customer support and customer experience</option>
+              <option>Business process outsourcing</option>
+              <option>Technical support and helpdesk</option>
+              <option>Virtual assistant services</option>
+              <option>Sales support</option>
+              <option>E-commerce operations</option>
+              <option>Finance and back-office support</option>
+              <option>Quality assurance</option>
+              <option>Digital solutions</option>
+            </select>
+          </div>
+          <div>
+            <label htmlFor="employees" className="font-semibold">Estimated agents or employees</label>
+            <input id="employees" name="employees" type="number" min="1" max="100000" className={field} />
+          </div>
+          <div>
+            <label htmlFor="startDate" className="font-semibold">Expected project start date</label>
+            <input id="startDate" name="startDate" type="date" className={field} />
+          </div>
+        </div>
+      )}
+
       <div>
-        <label htmlFor="message" className="font-semibold">
-          How can we help?
+        <label htmlFor="requirements" className="font-semibold">
+          Project requirements
         </label>
-        <textarea id="message" name="message" required rows={6} className={field} />
+        <textarea id="requirements" name="requirements" required minLength={20} maxLength={4000} rows={6} className={field} />
+      </div>
+
+      <div>
+        <label htmlFor="comments" className="font-semibold">Additional comments</label>
+        <textarea id="comments" name="comments" maxLength={2000} rows={4} className={field} />
       </div>
 
       <button
         type="submit"
-        className="rounded-md bg-brand px-8 py-3.5 font-semibold text-white transition-colors hover:bg-brand-dark"
+        disabled={status === "submitting"}
+        className="rounded-md bg-brand px-8 py-3.5 font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-70"
       >
-        Send message
+        {status === "submitting" ? "Submitting…" : defaultType === "client" ? "Request a quote" : "Send message"}
       </button>
 
-      <p className="text-sm leading-6 text-ink-soft" role="status">
-        {sent
-          ? "Your email app should now open with your message ready to send. If nothing happened, please write to us directly at the address shown on this page."
-          : "Sending opens your email app with your message ready to send."}
-      </p>
+      {message && (
+        <p role="status" className={status === "error" ? "text-sm font-semibold text-red-700" : "text-sm font-semibold text-brand"}>
+          {message}
+        </p>
+      )}
     </form>
   );
 }

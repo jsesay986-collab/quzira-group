@@ -12,6 +12,7 @@ const staticPaths = [
   "/pricing",
   "/why-quozira",
   "/insights",
+  "/careers",
   "/contact",
 ];
 

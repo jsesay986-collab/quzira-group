@@ -42,9 +42,14 @@ The separate `POST /api/chat/inquiry` endpoint validates inquiry submissions and
    - `RESEND_API_KEY`: the private API key from Resend.
    - `RESEND_FROM_EMAIL`: a verified sender on the Quozira domain, for example `Quozira <info@quozira.com>`.
    - `CHAT_INQUIRY_TO_EMAIL` (optional): the inquiry recipient; defaults to `info@quozira.com`.
+   - `CAREERS_TO_EMAIL` (optional): the careers application recipient; defaults to `careers@quozira.com`.
 4. Select the environments where each feature should work (Production, Preview and/or Development), save the variables, and redeploy the project. Vercel applies changed environment variables to new deployments, not already-built deployments.
 
 For local development, put these variables in the root `.env.local` file. Never add real values to `.env.example`, commit `.env.local`, or prefix any secret with `NEXT_PUBLIC_`. Remove legacy chat credentials from the website's Vercel settings if no other website feature depends on them.
+
+### Configure staff administration
+
+Set `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET` server-side. Generate the password hash locally with Node.js using the same `scrypt` parameters the application verifies. `ADMIN_SESSION_SECRET` must contain at least 32 random characters and must not be shared with browser code.
 
 ## IndexNow
 

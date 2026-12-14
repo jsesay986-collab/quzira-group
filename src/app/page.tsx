@@ -10,9 +10,9 @@ import { Arrow, TextLink } from "@/components/ui";
 import { createSeoMetadata } from "@/lib/seo";
 
 export const metadata = createSeoMetadata({
-  title: "Customer care and business operations",
+  title: "Customer Experience and Business Operations",
   description:
-    "Quozira helps organisations deliver thoughtful customer care, improve customer experience and manage dependable business operations.",
+    "Quozira provides customer experience, customer support and dependable business operations support for organisations seeking practical, people-led service.",
   path: "/",
 });
 
@@ -39,7 +39,7 @@ export default function Home() {
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/contact?type=client" className={`${btnPrimary} rounded-full px-7 py-3.5 shadow-lg shadow-brand/25`}>
-                Talk to our team <Arrow />
+                Request a quote <Arrow />
               </Link>
               <Link href="/services" className={`${btnOutlineHero}`}>
                 Explore our services

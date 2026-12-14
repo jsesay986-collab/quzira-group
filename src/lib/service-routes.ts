@@ -47,4 +47,40 @@ export const serviceRouteAliases: Record<string, ServiceRoute> = {
     summary:
       "Explore AI-assisted customer service workflows for routine enquiries, using approved information, human review and clear escalation.",
   },
+  "technical-support": {
+    catalogSlug: "digital-business-support",
+    title: "Technical Support and IT Helpdesk",
+    summary:
+      "Explore first-level technical support, user assistance and helpdesk coordination delivered to an agreed scope.",
+  },
+  "virtual-assistant-services": {
+    catalogSlug: "business-administration",
+    title: "Virtual Assistant Services",
+    summary:
+      "Discuss administrative assistance, email, calendar, document and data-entry support for agreed business workflows.",
+  },
+  "sales-support": {
+    catalogSlug: "operations-management",
+    title: "Sales Support and Lead Generation",
+    summary:
+      "Explore lead, appointment, follow-up and CRM administration support shaped around approved customer communications.",
+  },
+  "ecommerce-operations": {
+    catalogSlug: "operations-management",
+    title: "E-commerce Operations",
+    summary:
+      "Discuss order, tracking, returns, product-listing and e-commerce support processes with a clearly agreed scope.",
+  },
+  "multilingual-support": {
+    catalogSlug: "customer-care",
+    title: "Multilingual Customer Support",
+    summary:
+      "Explore customer communication in languages agreed with Quozira, subject to language capability and availability.",
+  },
+  "finance-back-office": {
+    catalogSlug: "accounting-bookkeeping",
+    title: "Finance and Back-office Support",
+    summary:
+      "Explore bookkeeping administration, invoice processing and financial record support with appropriately qualified review where required.",
+  },
 };

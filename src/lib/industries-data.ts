@@ -267,4 +267,190 @@ export const industries: Industry[] = [
       "Quality reviews against agreed service standards",
     ],
   },
+  {
+    slug: "logistics-transportation",
+    title: "Logistics and transportation",
+    description: "Customer communication and administrative support for transport and logistics organisations.",
+    image: {
+      src: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=85",
+      alt: "A logistics worker inspecting containers at a port",
+    },
+    introduction:
+      "Quozira can support logistics and transportation teams with shipment enquiries, administrative follow-up and clear communication across agreed channels.",
+    services: [
+      "Shipment and delivery enquiries",
+      "Customer service coordination",
+      "Document and booking administration",
+      "Exception and delay follow-up",
+      "Supplier and partner communication",
+      "Service reporting",
+    ],
+    challenges: [
+      "Time-sensitive customer questions",
+      "Delivery exceptions and delays",
+      "Keeping shipment information organised",
+      "Coordinating updates across teams",
+    ],
+    solutions: [
+      "Structured enquiry and exception workflows",
+      "Approved status updates",
+      "Clear internal escalation",
+      "Regular reporting on recurring issues",
+    ],
+  },
+  {
+    slug: "education",
+    title: "Education",
+    description: "Administrative and communication support for education organisations.",
+    image: {
+      src: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=85",
+      alt: "Students walking across a university campus",
+    },
+    introduction:
+      "Quozira can help education organisations coordinate enquiries, appointments and administrative information using clear and accessible communication.",
+    services: [
+      "Prospect and student enquiries",
+      "Appointment coordination",
+      "Application administration",
+      "Document and record organisation",
+      "Parent and stakeholder communication",
+      "Service quality reporting",
+    ],
+    challenges: [
+      "High volumes of seasonal enquiries",
+      "Keeping application information organised",
+      "Supporting multiple audiences",
+      "Maintaining consistent guidance",
+    ],
+    solutions: [
+      "Approved enquiry responses",
+      "Organised application follow-up",
+      "Clear escalation for specialist questions",
+      "Periodic performance summaries",
+    ],
+  },
+  {
+    slug: "hospitality",
+    title: "Hospitality",
+    description: "Customer communication and operational support for hospitality businesses.",
+    image: {
+      src: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85",
+      alt: "A welcoming hotel interior",
+    },
+    introduction:
+      "Quozira can support hospitality organisations with guest enquiries, reservations and customer follow-up where processes and access are agreed.",
+    services: [
+      "Reservation enquiries",
+      "Guest information support",
+      "Booking and change coordination",
+      "Customer feedback management",
+      "Complaint follow-up",
+      "Service reporting",
+    ],
+    challenges: [
+      "Managing high enquiry volumes",
+      "Handling booking changes quickly",
+      "Maintaining a welcoming guest experience",
+      "Sharing issues across teams",
+    ],
+    solutions: [
+      "Channel-based enquiry workflows",
+      "Approved guest communication",
+      "Clear exception escalation",
+      "Regular feedback and quality reviews",
+    ],
+  },
+  {
+    slug: "insurance",
+    title: "Insurance",
+    description: "Administrative communication and customer support for insurance organisations.",
+    image: {
+      src: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=85",
+      alt: "A professional reviewing insurance documents",
+    },
+    introduction:
+      "Quozira can support insurance teams with general enquiries, document coordination and policy administration tasks according to approved processes.",
+    services: [
+      "General customer enquiries",
+      "Policy document coordination",
+      "Claim process follow-up",
+      "Appointment and correspondence support",
+      "Complaint handling coordination",
+      "Quality and activity reporting",
+    ],
+    challenges: [
+      "Complex policy and claim questions",
+      "Sensitive document handling",
+      "High volumes of status enquiries",
+      "Clear escalation to authorised teams",
+    ],
+    solutions: [
+      "Approved information and scripts",
+      "Secure document workflows",
+      "Clear regulated-matter escalation",
+      "Structured request tracking",
+    ],
+  },
+  {
+    slug: "real-estate",
+    title: "Real estate",
+    description: "Enquiry management and administrative support for property organisations.",
+    image: {
+      src: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1000&q=85",
+      alt: "Modern residential buildings",
+    },
+    introduction:
+      "Quozira can help property businesses organise enquiries, appointment requests and follow-up across sales, rental and management activities.",
+    services: [
+      "Property enquiry handling",
+      "Viewing appointment coordination",
+      "Lead follow-up",
+      "Document and listing administration",
+      "Tenant or owner communication",
+      "CRM record support",
+    ],
+    challenges: [
+      "Responding quickly to property enquiries",
+      "Managing viewing schedules",
+      "Keeping listings and leads updated",
+      "Coordinating follow-up across teams",
+    ],
+    solutions: [
+      "Organised lead and appointment workflows",
+      "Approved property information",
+      "CRM activity tracking",
+      "Clear handover of qualified enquiries",
+    ],
+  },
+  {
+    slug: "manufacturing",
+    title: "Manufacturing",
+    description: "Operational, administrative and customer communication support for manufacturers.",
+    image: {
+      src: "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1000&q=85",
+      alt: "Workers operating machinery inside a manufacturing facility",
+    },
+    introduction:
+      "Quozira can support manufacturing organisations with customer enquiries, supplier coordination and routine operational administration.",
+    services: [
+      "Customer and distributor enquiries",
+      "Order status coordination",
+      "Supplier communication",
+      "Document and record organisation",
+      "Complaint and incident follow-up",
+      "Operational reporting",
+    ],
+    challenges: [
+      "Coordinating information across departments",
+      "Managing order and delivery questions",
+      "Handling supplier requests",
+      "Maintaining accurate operational records",
+    ],
+    solutions: [
+      "Clear enquiry ownership",
+      "Structured document workflows",
+      "Escalation to technical or operations teams",
+      "Regular activity and quality reporting",
+    ],
+  },
 ];

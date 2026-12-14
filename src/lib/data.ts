@@ -164,6 +164,120 @@ export const services: Service[] = [
       "Human attention for complex or sensitive customer needs",
     ],
   },
+  {
+    slug: "technical-support",
+    title: "Technical support and IT helpdesk",
+    capability: "engage",
+    summary: "First-level user assistance and helpdesk coordination for agreed products and processes.",
+    intro:
+      "Where scope is agreed, Quozira can coordinate first-level technical enquiries, collect useful information and route issues to the organisation responsible for resolution.",
+    offerings: [
+      "First-level user and account assistance",
+      "Ticket creation and status coordination",
+      "Common issue triage and approved guidance",
+      "Escalation to the client's technical team",
+    ],
+    benefits: [
+      "Organised handling of routine technical enquiries",
+      "Clearer ticket information for specialist teams",
+      "A defined route for issues outside agreed scope",
+    ],
+  },
+  {
+    slug: "virtual-assistant-services",
+    title: "Virtual assistant services",
+    capability: "operate",
+    summary: "Reliable administrative support for email, calendars, documents and recurring coordination.",
+    intro:
+      "Quozira can discuss practical virtual-assistant support for approved administrative tasks, with access and responsibilities confirmed before work begins.",
+    offerings: [
+      "Email and calendar management",
+      "Appointment coordination",
+      "Document preparation and data entry",
+      "Business research and follow-up",
+    ],
+    benefits: [
+      "Less administrative pressure on internal staff",
+      "More consistent follow-up",
+      "Clear records of completed work",
+    ],
+  },
+  {
+    slug: "sales-support",
+    title: "Sales support and lead generation",
+    capability: "operate",
+    summary: "Structured lead, appointment, follow-up and CRM administration within approved sales guidance.",
+    intro:
+      "Sales support can be shaped around approved target criteria, scripts and communication rules. Quozira does not imply a guaranteed pipeline or sales result.",
+    offerings: [
+      "Lead research and qualification",
+      "Appointment setting",
+      "Outbound follow-up",
+      "CRM record administration",
+    ],
+    benefits: [
+      "More organised sales activity",
+      "Consistent use of approved information",
+      "Clear follow-up records",
+    ],
+  },
+  {
+    slug: "ecommerce-operations",
+    title: "E-commerce operations",
+    capability: "operate",
+    summary: "Administrative support for orders, tracking, returns and agreed e-commerce workflows.",
+    intro:
+      "Quozira can help organise routine e-commerce administration according to client-approved processes and system access.",
+    offerings: [
+      "Order and shipment enquiry handling",
+      "Returns and refund coordination",
+      "Product listing administration",
+      "E-commerce customer communication",
+    ],
+    benefits: [
+      "More organised order enquiries",
+      "Consistent customer communication",
+      "Clear handover of exceptions",
+    ],
+  },
+  {
+    slug: "multilingual-support",
+    title: "Multilingual customer support",
+    capability: "engage",
+    summary: "Customer communication in languages agreed with Quozira, subject to availability and capability.",
+    intro:
+      "Language support will only be offered for languages and channels where appropriately capable resources are confirmed for the engagement.",
+    offerings: [
+      "English and French support subject to availability",
+      "Approved multichannel communication",
+      "International enquiry coordination",
+      "Translation escalation for specialist matters",
+    ],
+    benefits: [
+      "Consistent approved information across languages",
+      "Clear language expectations from the start",
+      "Human escalation for complex cases",
+    ],
+  },
+  {
+    slug: "finance-back-office",
+    title: "Finance and back-office support",
+    capability: "operate",
+    summary: "Administrative finance support for invoices, records and agreed bookkeeping workflows.",
+    intro:
+      "Quozira can support document organisation and administrative finance processes. Regulated accounting, tax and financial advice requires appropriately qualified professionals.",
+    offerings: [
+      "Invoice administration",
+      "Accounts payable and receivable coordination",
+      "Expense and financial record organisation",
+      "Bookkeeping assistance and financial data entry",
+    ],
+    benefits: [
+      "More organised financial information",
+      "Better tracking of administrative tasks",
+      "Clear handover to qualified reviewers",
+    ],
+  },
 ];
 
 /* ----------------------------- Scenarios -----------------------------
