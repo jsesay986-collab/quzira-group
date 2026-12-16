@@ -17,7 +17,7 @@ export const industries: Industry[] = [
     description:
       "Customer support and business operations for retail brands and online stores.",
     image: {
-      src: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85",
+      src: "/images/industries/retail-ecommerce.jpg",
       alt: "A welcoming, well-organised retail store",
     },
     introduction:
@@ -49,7 +49,7 @@ export const industries: Industry[] = [
     description:
       "Administrative and customer support solutions for financial organisations.",
     image: {
-      src: "https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?auto=format&fit=crop&w=1000&q=85",
+      src: "/images/industries/banking-finance.jpg",
       alt: "A professional working at a desk with financial information",
     },
     introduction:
@@ -81,7 +81,7 @@ export const industries: Industry[] = [
     description:
       "Customer communication and operational support for telecoms and media companies.",
     image: {
-      src: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85",
+      src: "/images/industries/telecoms-media.jpg",
       alt: "A person using a laptop for digital communication",
     },
     introduction:
@@ -113,8 +113,8 @@ export const industries: Industry[] = [
     description:
       "Customer assistance and administrative support for travel and tourism businesses.",
     image: {
-      src: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=85",
-      alt: "An aircraft flying above the clouds",
+      src: "/images/industries/travel-tourism.jpg",
+      alt: "An airplane wing above the clouds",
     },
     introduction:
       "Quozira supports travel and tourism organisations with customer enquiries, booking-related communication, information requests, and administrative coordination.",
@@ -145,7 +145,7 @@ export const industries: Industry[] = [
     description:
       "Customer support and digital operations for technology businesses.",
     image: {
-      src: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=85",
+      src: "/images/industries/technology.jpg",
       alt: "A technology team collaborating around computers",
     },
     introduction:
@@ -177,7 +177,7 @@ export const industries: Industry[] = [
     description:
       "Administrative and communication support for healthcare organisations.",
     image: {
-      src: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=85",
+      src: "/images/industries/healthcare.jpg",
       alt: "Healthcare professionals reviewing information on a tablet",
     },
     introduction:
@@ -209,7 +209,7 @@ export const industries: Industry[] = [
     description:
       "Customer communication and administrative support for energy, water and essential service providers.",
     image: {
-      src: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1000&q=85",
+      src: "/images/industries/utilities.jpg",
       alt: "Electricity pylons against an evening sky",
     },
     introduction:
@@ -241,7 +241,7 @@ export const industries: Industry[] = [
     description:
       "Accessible customer communication and administrative support for public service organisations.",
     image: {
-      src: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85",
+      src: "/images/industries/public-services.jpg",
       alt: "People gathered together in a community setting",
     },
     introduction:
@@ -272,7 +272,7 @@ export const industries: Industry[] = [
     title: "Logistics and transportation",
     description: "Customer communication and administrative support for transport and logistics organisations.",
     image: {
-      src: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=85",
+      src: "/images/industries/logistics-transportation.jpg",
       alt: "A logistics worker inspecting containers at a port",
     },
     introduction:
@@ -303,8 +303,8 @@ export const industries: Industry[] = [
     title: "Education",
     description: "Administrative and communication support for education organisations.",
     image: {
-      src: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=85",
-      alt: "Students walking across a university campus",
+      src: "/images/industries/education.jpg",
+      alt: "University graduates celebrating on campus",
     },
     introduction:
       "Quozira can help education organisations coordinate enquiries, appointments and administrative information using clear and accessible communication.",
@@ -334,7 +334,7 @@ export const industries: Industry[] = [
     title: "Hospitality",
     description: "Customer communication and operational support for hospitality businesses.",
     image: {
-      src: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85",
+      src: "/images/industries/hospitality.jpg",
       alt: "A welcoming hotel interior",
     },
     introduction:
@@ -365,7 +365,7 @@ export const industries: Industry[] = [
     title: "Insurance",
     description: "Administrative communication and customer support for insurance organisations.",
     image: {
-      src: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=85",
+      src: "/images/industries/insurance.jpg",
       alt: "A professional reviewing insurance documents",
     },
     introduction:
@@ -396,7 +396,7 @@ export const industries: Industry[] = [
     title: "Real estate",
     description: "Enquiry management and administrative support for property organisations.",
     image: {
-      src: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1000&q=85",
+      src: "/images/industries/real-estate.jpg",
       alt: "Modern residential buildings",
     },
     introduction:
@@ -427,7 +427,7 @@ export const industries: Industry[] = [
     title: "Manufacturing",
     description: "Operational, administrative and customer communication support for manufacturers.",
     image: {
-      src: "https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1000&q=85",
+      src: "/images/industries/manufacturing.jpg",
       alt: "Workers operating machinery inside a manufacturing facility",
     },
     introduction:

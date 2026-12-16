@@ -14,6 +14,8 @@ const staticPaths = [
   "/insights",
   "/careers",
   "/contact",
+  "/privacy",
+  "/terms",
 ];
 
 export const PUBLIC_PATHS = [

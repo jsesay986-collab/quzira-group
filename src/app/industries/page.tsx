@@ -22,7 +22,7 @@ export default function IndustriesPage() {
         eyebrow="Industry-aware support"
         title="Business support built around your industry."
         text="We learn the customers, operating rhythms and busy periods that shape your sector—then tailor our support to fit."
-        image={PHOTOS.band}
+        image={PHOTOS.collab}
       />
 
       <section className={`${wrap} py-16 md:py-24`}>

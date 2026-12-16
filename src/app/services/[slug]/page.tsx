@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { serviceCatalog } from "@/lib/services-catalog";
 import { serviceRouteAliases } from "@/lib/service-routes";
 import { PageHero } from "@/components/ui";
-import { PHOTOS } from "@/lib/photos";
+import { PHOTOS, SERVICE_IMAGES } from "@/lib/photos";
 import StructuredData from "@/components/StructuredData";
 import { createBreadcrumbSchema } from "@/lib/structured-data";
 import { absoluteSiteUrl, createSeoMetadata, SITE_URL } from "@/lib/seo";
@@ -77,7 +77,7 @@ export default async function ServiceDetailPage({
         eyebrow="Quozira services"
         title={route.title}
         text={route.summary}
-        image={PHOTOS.band}
+        image={SERVICE_IMAGES[slug] ?? PHOTOS.band}
       />
 
       <section className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:py-24 lg:grid-cols-[1.2fr_0.8fr]">
@@ -238,7 +238,7 @@ export default async function ServiceDetailPage({
             href="/contact?type=client"
             className="mt-8 inline-flex rounded-md bg-white px-6 py-3 font-semibold text-navy-950 hover:bg-silver-100"
           >
-            Request a quote
+            Request a consultation
           </Link>
         </div>
       </section>

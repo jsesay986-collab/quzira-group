@@ -140,7 +140,7 @@ export default function ContactForm({ defaultType }: { defaultType: string }) {
         disabled={status === "submitting"}
         className="rounded-md bg-brand px-8 py-3.5 font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-70"
       >
-        {status === "submitting" ? "Submitting…" : defaultType === "client" ? "Request a quote" : "Send message"}
+        {status === "submitting" ? "Submitting…" : defaultType === "client" ? "Request a consultation" : "Send message"}
       </button>
 
       {message && (

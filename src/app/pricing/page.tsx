@@ -287,7 +287,7 @@ export default function PricingPage() {
         >
           <div>
             <h2 className="font-serif text-2xl font-semibold text-navy-950 md:text-3xl">
-              Request a quote
+              Request a consultation
             </h2>
             <p className="mt-2 max-w-2xl leading-7 text-ink-soft">
               Prices are indicative. We confirm a written quote after a short
@@ -298,7 +298,7 @@ export default function PricingPage() {
             href="/contact"
             className="inline-flex shrink-0 items-center justify-center rounded-full bg-brand px-6 py-3 font-semibold text-white shadow-lg shadow-brand/20 transition hover:-translate-y-0.5 hover:bg-brand-dark"
           >
-            Request a quote
+            Request a consultation
           </Link>
         </div>
       </section>

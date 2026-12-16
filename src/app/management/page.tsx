@@ -76,7 +76,7 @@ export default function ManagementPage() {
         eyebrow="How we work"
         title="Clear responsibilities. Capable teams. Consistent quality."
         text="Reliable service starts with thoughtful organisation. These are the responsibilities and principles that guide how Quozira works."
-        image={PHOTOS.team}
+        image={PHOTOS.band}
       />
 
       <section className={`${wrap} py-16 md:py-24`}>

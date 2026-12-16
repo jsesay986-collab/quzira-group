@@ -74,7 +74,7 @@ export default async function IndustryDetailPage({ params }: Props) {
               <ul className="mt-5 space-y-3">
                 {industry.services.map((service) => (
                   <li key={service} className="flex gap-3 leading-7 text-ink-soft">
-                    <span aria-hidden="true" className="font-bold text-blue-700">
+                    <span aria-hidden="true" className="font-bold text-brand">
                       ✓
                     </span>
                     <span>{service}</span>

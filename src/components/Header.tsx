@@ -29,8 +29,9 @@ function Chevron({ open }: { open: boolean }) {
 
 const plainLinks = [
   { label: "Why Quozira", href: "/why-quozira" },
-  { label: "About", href: "/about" },
-  { label: "Resources", href: "/insights" },
+  { label: "Careers", href: "/careers" },
+  { label: "Insights", href: "/insights" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Header() {
@@ -105,10 +106,16 @@ export default function Header() {
 
         {/* Desktop navigation */}
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-4 text-sm font-semibold xl:gap-6">
+          <ul className="flex items-center gap-3 text-[13px] font-semibold xl:gap-5 xl:text-sm">
             <li>
               <Link href="/" onClick={close} className={linkClass("/")}>
                 Home
+              </Link>
+            </li>
+
+            <li>
+              <Link href="/about" onClick={close} className={linkClass("/about")}>
+                About Us
               </Link>
             </li>
 
@@ -215,28 +222,34 @@ export default function Header() {
               </li>
             ))}
 
-            <li>
-              <Link href="/careers" onClick={close} className={linkClass("/careers")}>
-                Careers
-              </Link>
-            </li>
-
             {plainLinks.map((l) => (
-              <li key={l.href}>
+              <li key={l.href} className={l.href === "/insights" ? "hidden xl:block" : undefined}>
                 <Link href={l.href} onClick={close} className={linkClass(l.href)}>
                   {l.label}
                 </Link>
               </li>
             ))}
+
+            <li className="hidden xl:block">
+              <Link href="/management" onClick={close} className={linkClass("/management")}>
+                Management
+              </Link>
+            </li>
+
+            <li className="hidden xl:block">
+              <Link href="/projects" onClick={close} className={linkClass("/projects")}>
+                Projects
+              </Link>
+            </li>
           </ul>
         </nav>
 
         <Link
           href="/contact?type=client"
           onClick={close}
-          className="hidden rounded-full bg-brand px-5 py-3 text-sm font-bold text-white shadow-lg shadow-brand/20 transition hover:-translate-y-0.5 hover:bg-brand-dark lg:inline-block"
+          className="hidden shrink-0 rounded-full bg-brand px-4 py-2.5 text-[13px] font-bold text-white shadow-lg shadow-brand/20 transition hover:-translate-y-0.5 hover:bg-brand-dark lg:inline-block xl:px-5 xl:text-sm"
         >
-          Request a quote
+          Request a consultation
         </Link>
 
         {/* Mobile menu button */}
@@ -261,6 +274,12 @@ export default function Header() {
             <li>
               <Link href="/" onClick={close} className="block py-4 font-medium">
                 Home
+              </Link>
+            </li>
+
+            <li>
+              <Link href="/about" onClick={close} className="block py-4 font-medium">
+                About Us
               </Link>
             </li>
 
@@ -312,17 +331,17 @@ export default function Header() {
               </li>
             ))}
 
+            <li><Link href="/careers" onClick={close} className="block py-4 font-medium">Careers</Link></li>
             <li><Link href="/management" onClick={close} className="block py-4 font-medium">Management</Link></li>
             <li><Link href="/projects" onClick={close} className="block py-4 font-medium">Projects</Link></li>
-            <li><Link href="/careers" onClick={close} className="block py-4 font-medium">Careers</Link></li>
 
             <li className="py-4">
               <Link
                 href="/contact?type=client"
                 onClick={close}
-                className="block rounded-md bg-brand px-6 py-3 text-center font-semibold text-white"
+                className="block rounded-full bg-brand px-6 py-3 text-center font-semibold text-white"
               >
-                Request a quote
+                Request a consultation
               </Link>
             </li>
           </ul>

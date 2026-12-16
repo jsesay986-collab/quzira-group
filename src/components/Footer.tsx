@@ -6,15 +6,17 @@ import { industries } from "@/lib/industries-data";
 import { wrap } from "@/lib/ui";
 
 const company = [
-  { label: "About", href: "/about" },
+  { label: "About Us", href: "/about" },
   { label: "Why Quozira", href: "/why-quozira" },
-  { label: "Resources", href: "/insights" },
-  { label: "Careers", href: "/careers" },
-  { label: "Contact", href: "/contact?type=general" },
-  { label: "Request a quote", href: "/contact?type=client" },
   { label: "Management", href: "/management" },
   { label: "Projects", href: "/projects" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Insights", href: "/insights" },
+  { label: "Careers", href: "/careers" },
+  { label: "Contact", href: "/contact?type=general" },
+  { label: "Request a consultation", href: "/contact?type=client" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms and Conditions", href: "/terms" },
 ];
 
 const linkClass = "transition-colors hover:text-white";

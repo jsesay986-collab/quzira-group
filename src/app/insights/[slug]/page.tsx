@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articles, getArticleBySlug } from "@/data/articles";
 import { ContactBand, PageHero } from "@/components/ui";
+import { PHOTOS } from "@/lib/photos";
 import { wrap } from "@/lib/ui";
 import StructuredData from "@/components/StructuredData";
 import { createBreadcrumbSchema } from "@/lib/structured-data";
@@ -51,6 +52,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         eyebrow={`${article.category} · ${article.date} · ${article.readTime}`}
         title={article.title}
         text={article.summary}
+        image={PHOTOS.editorial[articles.indexOf(article) % PHOTOS.editorial.length]}
       />
       <article className={`${wrap} max-w-4xl py-14 md:py-20`}>
         <Link href="/insights" className="group inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-dark">

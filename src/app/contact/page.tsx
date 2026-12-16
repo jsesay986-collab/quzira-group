@@ -35,7 +35,7 @@ export default function ContactPage({ searchParams }: Props) {
         eyebrow="We are ready to listen"
         title="Tell us what your team needs."
         text="Whether you are looking for customer support, operational assistance or a partnership, start a conversation with our team."
-        image={PHOTOS.band}
+        image={PHOTOS.contact}
       />
 
       <section className={`${wrap} py-16 md:py-24`}>
