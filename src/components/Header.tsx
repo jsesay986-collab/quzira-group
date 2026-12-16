@@ -38,8 +38,18 @@ export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState<MenuId | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    function handleScroll() {
+      setScrolled(window.scrollY > 20);
+    }
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -82,26 +92,39 @@ export default function Header() {
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
-  const linkClass = (href: string) =>
-    `py-2 transition-colors hover:text-brand ${
-      isActive(href) ? "text-brand" : "text-navy-900"
-    }`;
+
+  const isHome = pathname === "/";
+  const isTransparent = isHome && !scrolled;
+
+  const linkClass = (href: string) => {
+    const base = "py-2 transition-colors";
+    if (isTransparent) {
+      return `${base} hover:text-brand-light ${isActive(href) ? "text-brand-light" : "text-white"}`;
+    }
+    return `${base} hover:text-brand ${isActive(href) ? "text-brand" : "text-navy-900"}`;
+  };
+
+  const headerClass = isTransparent
+    ? "sticky top-0 z-50 border-b border-transparent bg-transparent"
+    : "sticky top-0 z-50 border-b border-silver-200/80 bg-white/95 shadow-[0_8px_30px_rgba(8,21,47,.04)] backdrop-blur-xl";
 
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 border-b border-silver-200/80 bg-white/95 shadow-[0_8px_30px_rgba(8,21,47,.04)] backdrop-blur-xl"
+      className={headerClass}
     >
       <div className={`${wrap} flex items-center justify-between py-3.5`}>
         <Link href="/" onClick={close} aria-label="Quozira home" className="inline-flex items-center">
-          <Image
-            src="/quozira-logo.png"
-            alt="Quozira"
-            width={2048}
-            height={768}
-            loading="eager"
-            className="h-12 w-auto sm:h-[3.25rem]"
-          />
+          <div className={`rounded-lg p-1.5 transition-colors ${isTransparent ? "bg-white/10 backdrop-blur-sm" : "bg-white"}`}>
+            <Image
+              src="/quozira-logo.png"
+              alt="Quozira"
+              width={2048}
+              height={768}
+              loading="eager"
+              className="h-12 w-auto sm:h-[3.25rem]"
+            />
+          </div>
         </Link>
 
         {/* Desktop navigation */}
@@ -130,8 +153,10 @@ export default function Header() {
                   aria-expanded={open === id}
                   aria-controls={`menu-${id}`}
                   onClick={() => setOpen(open === id ? null : id)}
-                  className={`inline-flex items-center gap-1.5 py-2 transition-colors hover:text-brand ${
-                    isActive(`/${id}`) || open === id ? "text-brand" : "text-navy-900"
+                  className={`inline-flex items-center gap-1.5 py-2 transition-colors ${
+                    isTransparent
+                      ? `hover:text-brand-light ${open === id ? "text-brand-light" : "text-white"}`
+                      : `hover:text-brand ${open === id ? "text-brand" : "text-navy-900"}`
                   }`}
                 >
                   {id === "services" ? "Services" : "Industries"}
@@ -247,7 +272,11 @@ export default function Header() {
         <Link
           href="/contact?type=client"
           onClick={close}
-          className="hidden shrink-0 rounded-full bg-brand px-4 py-2.5 text-[13px] font-bold text-white shadow-lg shadow-brand/20 transition hover:-translate-y-0.5 hover:bg-brand-dark lg:inline-block xl:px-5 xl:text-sm"
+          className={`hidden shrink-0 rounded-full px-4 py-2.5 text-[13px] font-bold shadow-lg transition hover:-translate-y-0.5 xl:px-5 xl:text-sm ${
+            isTransparent
+              ? "bg-white text-navy-950 shadow-white/20 hover:bg-silver-50"
+              : "bg-brand text-white shadow-brand/20 hover:bg-brand-dark"
+          }`}
         >
           Request a consultation
         </Link>
@@ -258,7 +287,11 @@ export default function Header() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="rounded-full border border-silver-300 bg-white px-4 py-2 text-sm font-bold text-navy-950 transition hover:border-brand hover:text-brand lg:hidden"
+          className={`rounded-full border px-4 py-2 text-sm font-bold transition lg:hidden ${
+            isTransparent
+              ? "border-white/30 bg-white/10 text-white backdrop-blur-sm hover:border-white/50 hover:bg-white/20"
+              : "border-silver-300 bg-white text-navy-950 hover:border-brand hover:text-brand"
+          }`}
         >
           {mobileOpen ? "Close" : "Menu"}
         </button>
