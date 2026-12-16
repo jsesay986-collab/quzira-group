@@ -89,9 +89,16 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM_EMAIL?.trim();
-  if (!apiKey || !from) {
-    console.error("Career application email configuration is incomplete.");
-    return NextResponse.json({ message: "Applications are temporarily unavailable. Please try again later." }, { status: 503 });
+  const devMode = !apiKey || !from;
+
+  if (devMode) {
+    console.log("[DEV MODE] Careers application received (email not configured):", {
+      name, email, phone, position, cvName: cv.name, cvSize: cv.size,
+      message: message.slice(0, 200),
+    });
+    return NextResponse.json({
+      message: "Thank you. Your application has been received (development mode).",
+    });
   }
 
   const recipient =

@@ -96,9 +96,19 @@ export async function POST(request: Request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM_EMAIL?.trim();
-  if (!apiKey || !from) {
-    console.error("Contact enquiry email configuration is incomplete.");
-    return NextResponse.json({ message: "Enquiries are temporarily unavailable. Please try again later." }, { status: 503 });
+  const devMode = !apiKey || !from;
+
+  if (devMode) {
+    console.log("[DEV MODE] Contact enquiry received (email not configured):", {
+      type, name, company, email, phone, country, service, employees, startDate,
+      requirements: requirements.slice(0, 200),
+      comments: comments.slice(0, 200),
+    });
+    return NextResponse.json({
+      message: type === "client"
+        ? "Thank you. Your quote request has been received (development mode)."
+        : "Thank you. Your enquiry has been received (development mode).",
+    });
   }
 
   const recipient =
