@@ -140,6 +140,41 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Founder's message */}
+      <section className={`${wrap} py-20 md:py-28`}>
+        <Reveal>
+          <p className="section-kicker">A message from the founder</p>
+          <h2 className="mt-4 font-serif text-3xl font-semibold leading-tight md:text-4xl">
+            Building a company around dependable service.
+          </h2>
+        </Reveal>
+        <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_1.5fr]">
+          <Reveal className="lg:order-2">
+            <div className="space-y-6 text-lg leading-8 text-ink-soft">
+              <p>
+                I started Quozira with a simple observation: businesses succeed when they can depend on the systems and people behind them. Yet too many organisations struggle with the operational work that keeps everything running smoothly.
+              </p>
+              <p>
+                Customer care, business operations, administrative support—these are the foundations that let companies focus on what they do best. When they work well, customers notice. When they do not, growth suffers.
+              </p>
+              <p>
+                My goal is to build Quozira into a trusted partner for organisations that want to be dependable for their own customers. That means hiring capable people, setting clear standards, and keeping communication honest.
+              </p>
+              <p>
+                We are at the beginning of this journey. The foundation is in place, and I look forward to working with clients who share our commitment to quality and continuous improvement.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal className="lg:order-1">
+            <Photo
+              photo={PHOTOS.team}
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="aspect-[4/3] w-full rounded-lg"
+            />
+          </Reveal>
+        </div>
+      </section>
+
       {/* Company values */}
       <section className={`${wrap} py-20 md:py-28`}>
         <Reveal>

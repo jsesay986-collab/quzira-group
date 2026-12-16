@@ -77,8 +77,11 @@ export async function POST(request: Request) {
   const email = cleanText(body.email, 254);
   const phone = cleanText(body.phone, 40);
   const country = cleanText(body.country, 100);
+  const industry = cleanText(body.industry, 100);
   const service = cleanText(body.service, 160);
   const employees = cleanText(body.employees, 20);
+  const preferredContactTime = cleanText(body.preferredContactTime, 50);
+  const communicationChannel = cleanText(body.communicationChannel, 50);
   const startDate = cleanText(body.startDate, 20);
   const requirements = cleanText(body.requirements, 4000);
   const comments = cleanText(body.comments, 2000);
@@ -99,7 +102,7 @@ export async function POST(request: Request) {
 
   if (devMode) {
     console.log("[DEV MODE] Contact enquiry received (email not configured):", {
-      type, name, company, email, phone, country, service, employees, startDate,
+      type, name, company, email, phone, country, industry, service, employees, preferredContactTime, communicationChannel, startDate,
       requirements: requirements.slice(0, 200),
       comments: comments.slice(0, 200),
     });
@@ -128,9 +131,14 @@ export async function POST(request: Request) {
     `Phone: ${phone || "Not provided"}`,
     `Country: ${country || "Not provided"}`,
     `Type: ${type}`,
-    `Service: ${service || "Not provided"}`,
-    `Estimated agents/employees: ${employees || "Not provided"}`,
-    `Expected start date: ${startDate || "Not provided"}`,
+    ...(type === "client" ? [
+      `Industry: ${industry || "Not provided"}`,
+      `Service: ${service || "Not provided"}`,
+      `Estimated team size: ${employees || "Not provided"}`,
+      `Preferred contact time: ${preferredContactTime || "Not provided"}`,
+      `Preferred communication channel: ${communicationChannel || "Not provided"}`,
+      `Expected start date: ${startDate || "Not provided"}`,
+    ] : []),
     "",
     "Requirements:",
     requirements,
@@ -146,9 +154,14 @@ export async function POST(request: Request) {
     <p><strong>Email:</strong> ${escapeHtml(email)}</p>
     <p><strong>Phone:</strong> ${escapeHtml(phone || "Not provided")}</p>
     <p><strong>Country:</strong> ${escapeHtml(country || "Not provided")}</p>
+    ${type === "client" ? `
+    <p><strong>Industry:</strong> ${escapeHtml(industry || "Not provided")}</p>
     <p><strong>Service:</strong> ${escapeHtml(service || "Not provided")}</p>
-    <p><strong>Estimated agents/employees:</strong> ${escapeHtml(employees || "Not provided")}</p>
+    <p><strong>Estimated team size:</strong> ${escapeHtml(employees || "Not provided")}</p>
+    <p><strong>Preferred contact time:</strong> ${escapeHtml(preferredContactTime || "Not provided")}</p>
+    <p><strong>Preferred communication channel:</strong> ${escapeHtml(communicationChannel || "Not provided")}</p>
     <p><strong>Expected start date:</strong> ${escapeHtml(startDate || "Not provided")}</p>
+    ` : ""}
     <p><strong>Requirements:</strong><br>${escapeHtml(requirements).replace(/\r?\n/g, "<br>")}</p>
     <p><strong>Additional comments:</strong><br>${escapeHtml(comments || "Not provided").replace(/\r?\n/g, "<br>")}</p>
   `;

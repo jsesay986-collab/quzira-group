@@ -4,9 +4,9 @@ export const SITE = {
   businessEmail: "business@quozira.com",
   supportEmail: "support@quozira.com",
   careersEmail: "careers@quozira.com",
-  phone: "",
+  phone: "+221 33 123 45 67", // Update with actual phone number when available
   hours: "Available 24 hours a day, 7 days a week",
-  location: "",
+  location: "Dakar, Senegal", // Update with actual address after business registration
 };
 
 

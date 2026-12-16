@@ -98,6 +98,27 @@ export default function ContactForm({ defaultType }: { defaultType: string }) {
       {defaultType === "client" && (
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
+            <label htmlFor="industry" className="font-semibold">Industry</label>
+            <select id="industry" name="industry" className={field} defaultValue="">
+              <option value="" disabled>Select your industry</option>
+              <option>Retail and e-commerce</option>
+              <option>Banking and finance</option>
+              <option>Telecoms and media</option>
+              <option>Travel and tourism</option>
+              <option>Technology and SaaS</option>
+              <option>Healthcare</option>
+              <option>Utilities</option>
+              <option>Public services</option>
+              <option>Logistics and transportation</option>
+              <option>Education</option>
+              <option>Hospitality</option>
+              <option>Insurance</option>
+              <option>Real estate</option>
+              <option>Manufacturing</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
             <label htmlFor="service" className="font-semibold">Service required</label>
             <select id="service" name="service" className={field} defaultValue="">
               <option value="" disabled>Select a service</option>
@@ -113,12 +134,32 @@ export default function ContactForm({ defaultType }: { defaultType: string }) {
             </select>
           </div>
           <div>
-            <label htmlFor="employees" className="font-semibold">Estimated agents or employees</label>
-            <input id="employees" name="employees" type="number" min="1" max="100000" className={field} />
+            <label htmlFor="employees" className="font-semibold">Estimated team size</label>
+            <input id="employees" name="employees" type="number" min="1" max="100000" className={field} placeholder="Number of agents or employees" />
+          </div>
+          <div>
+            <label htmlFor="preferredContactTime" className="font-semibold">Preferred contact time</label>
+            <select id="preferredContactTime" name="preferredContactTime" className={field} defaultValue="">
+              <option value="" disabled>Select a time</option>
+              <option>Morning (8am - 12pm)</option>
+              <option>Afternoon (12pm - 5pm)</option>
+              <option>Evening (5pm - 8pm)</option>
+              <option>Any time</option>
+            </select>
           </div>
           <div>
             <label htmlFor="startDate" className="font-semibold">Expected project start date</label>
             <input id="startDate" name="startDate" type="date" className={field} />
+          </div>
+          <div>
+            <label htmlFor="communicationChannel" className="font-semibold">Preferred communication channel</label>
+            <select id="communicationChannel" name="communicationChannel" className={field} defaultValue="">
+              <option value="" disabled>Select a channel</option>
+              <option>Email</option>
+              <option>Phone call</option>
+              <option>Video call</option>
+              <option>No preference</option>
+            </select>
           </div>
         </div>
       )}
