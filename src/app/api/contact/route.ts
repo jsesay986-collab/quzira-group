@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sendEmail, isEmailConfigured } from "@/lib/email";
 
 const MAX_BODY_LENGTH = 12_000;
 const MAX_REQUESTS = 5;
@@ -94,9 +95,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Too many enquiries have been submitted. Please try again later." }, { status: 429 });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM_EMAIL?.trim();
-  const devMode = !apiKey || !from;
+  const devMode = !isEmailConfigured();
 
   if (devMode) {
     console.log("[DEV MODE] Contact enquiry received (email not configured):", {
@@ -167,37 +166,23 @@ export async function POST(request: Request) {
   ].join("\n");
 
   try {
-    const [internalResponse] = await Promise.all([
-      fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from,
-          to: [recipient],
-          reply_to: email,
-          subject: type === "client" ? `Quote request: ${service}` : `Website enquiry: ${type}`,
-          text: internalText,
-          html: internalHtml,
-        }),
-        cache: "no-store",
-        signal: AbortSignal.timeout(10_000),
+    const [internalResult, customerResult] = await Promise.all([
+      sendEmail({
+        to: recipient,
+        replyTo: email,
+        subject: type === "client" ? `Quote request: ${service}` : `Website enquiry: ${type}`,
+        text: internalText,
+        html: internalHtml,
       }),
-      fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from,
-          to: [email],
-          subject: "We received your Quozira enquiry",
-          text: customerText,
-        }),
-        cache: "no-store",
-        signal: AbortSignal.timeout(10_000),
+      sendEmail({
+        to: email,
+        subject: "We received your Quozira enquiry",
+        text: customerText,
       }),
     ]);
 
-    if (!internalResponse.ok) {
-      console.error("Resend rejected a contact enquiry:", internalResponse.status);
+    if (!internalResult.success) {
+      console.error("Email delivery failed for internal notification:", internalResult.reason);
       return NextResponse.json({ message: "We could not submit your enquiry. Please try again." }, { status: 502 });
     }
   } catch (error) {

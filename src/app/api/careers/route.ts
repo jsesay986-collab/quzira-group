@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sendEmail, isEmailConfigured } from "@/lib/email";
 
 const MAX_BODY_BYTES = 5 * 1024 * 1024;
 const MAX_REQUESTS = 3;
@@ -87,9 +88,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: "Please attach a PDF, DOC or DOCX file smaller than 5 MB." }, { status: 400 });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM_EMAIL?.trim();
-  const devMode = !apiKey || !from;
+  const devMode = !isEmailConfigured();
 
   if (devMode) {
     console.log("[DEV MODE] Careers application received (email not configured):", {
@@ -128,35 +127,23 @@ export async function POST(request: Request) {
     <p><strong>Message:</strong><br>${escapeHtml(message).replace(/\r?\n/g, "<br>")}</p>
   `;
 
-  const payload = {
-    from,
-    to: [recipient],
-    reply_to: email,
-    subject: `Careers application: ${position}`,
-    text: internalText,
-    html: internalHtml,
-    attachments: [
-      {
-        filename: cv.name,
-        content: cvBytes.toString("base64"),
-      },
-    ],
-  };
-
   try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-      cache: "no-store",
-      signal: AbortSignal.timeout(10_000),
+    const result = await sendEmail({
+      to: recipient,
+      replyTo: email,
+      subject: `Careers application: ${position}`,
+      text: internalText,
+      html: internalHtml,
+      attachments: [
+        {
+          filename: cv.name,
+          content: cvBytes,
+        },
+      ],
     });
 
-    if (!response.ok) {
-      console.error("Resend rejected a career application:", response.status);
+    if (!result.success) {
+      console.error("Email delivery failed for career application:", result.reason);
       return NextResponse.json({ message: "We could not submit your application. Please try again." }, { status: 502 });
     }
   } catch (error) {
