@@ -1,35 +1,23 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { tryUseLanguage, languages, Language } from "@/contexts/LanguageContext";
+import { useLanguage, languages, Language } from "@/contexts/LanguageContext";
 
 export default function LanguageSelector() {
   const [isOpen, setIsOpen] = useState(false);
-  const [language, setLanguage] = useState<Language>("en");
   const [mounted, setMounted] = useState(false);
+  const langContext = useLanguage();
 
   useEffect(() => {
     setMounted(true);
-    const langContext = tryUseLanguage();
-    if (langContext) {
-      setLanguage(langContext.language);
-    } else {
-      const saved = localStorage.getItem("preferred-language") as Language;
-      if (saved && languages.find((l) => l.code === saved)) {
-        setLanguage(saved);
-      }
-    }
   }, []);
 
+  const language = langContext?.language || "en";
   const currentLanguage = languages.find((l) => l.code === language);
 
   const handleLanguageChange = (lang: Language) => {
-    setLanguage(lang);
-    const langContext = tryUseLanguage();
     if (langContext) {
       langContext.setLanguage(lang);
-    } else {
-      localStorage.setItem("preferred-language", lang);
     }
     setIsOpen(false);
   };
