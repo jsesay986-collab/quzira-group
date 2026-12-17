@@ -1,0 +1,184 @@
+{
+  "common": {
+    "loading": "加载中...",
+    "readMore": "阅读更多",
+    "learnMore": "了解更多",
+    "viewAll": "查看全部",
+    "contactUs": "联系我们",
+    "getStarted": "开始",
+    "requestConsultation": "请求咨询"
+  },
+  "nav": {
+    "home": "首页",
+    "about": "关于我们",
+    "services": "服务",
+    "industries": "行业",
+    "whyQuozira": "为什么选择 Quozira",
+    "careers": "职业",
+    "insights": "见解",
+    "contact": "联系",
+    "management": "管理",
+    "projects": "项目",
+    "pricing": "价格",
+    "menu": "菜单",
+    "close": "关闭"
+  },
+  "hero": {
+    "eyebrow": "客户服务和业务运营",
+    "title": "可靠的服务，以人为本",
+    "text": "为客户服务、客户体验和业务运营提供支持，帮助组织成为客户信赖的伙伴。",
+    "cta": "与我们的团队交谈"
+  },
+  "capabilities": {
+    "engage": {
+      "title": "吸引客户",
+      "text": "在所有渠道提供支持和建立关系。"
+    },
+    "operate": {
+      "title": "运营管理",
+      "text": "幕后可靠的日常工作。"
+    },
+    "assure": {
+      "title": "确保质量",
+      "text": "标准、测量和改进。"
+    },
+    "enable": {
+      "title": "技术赋能",
+      "text": "适合您工作流程的实用工具。"
+    }
+  },
+  "footer": {
+    "tagline": "为客户服务、客户体验和业务运营提供支持，帮助组织成为客户信赖的伙伴。",
+    "copyright": "© 2026 Quozira. 保留所有权利。",
+    "slogan": "周到的服务。以人为本。",
+    "hours": "每天24小时，每周7天可用"
+  },
+  "contact": {
+    "title": "联系",
+    "description": "联系 Quozira 讨论客户支持、客户体验、业务运营或合作咨询。",
+    "heroEyebrow": "我们准备倾听",
+    "heroTitle": "告诉我们您的团队需要什么。",
+    "heroText": "无论您是在寻找客户支持、运营协助还是合作伙伴关系，请与我们的团队开始对话。",
+    "getInTouch": "联系我们",
+    "sendMessage": "发送消息",
+    "formDescription": "填写下面的表格，告诉我们 Quozira 如何帮助您的组织。",
+    "contactDetails": "联系方式",
+    "contactDetailsText": "您也可以使用以下信息直接联系我们的团队。",
+    "generalEnquiries": "一般咨询",
+    "customerSupport": "客户支持",
+    "businessPartnerships": "业务与合作",
+    "careers": "职业",
+    "openingHours": "营业时间",
+    "location": "位置",
+    "footerText": "我们欢迎客户、企业和潜在合作伙伴的咨询。"
+  },
+  "privacy": {
+    "title": "隐私政策",
+    "description": "Quozira 如何在使用本网站或我们的服务时收集、使用和保护个人信息。",
+    "heroEyebrow": "法律",
+    "heroTitle": "隐私政策",
+    "heroText": "当您访问本网站或与 Quozira 合作时，我们如何处理个人信息。",
+    "lastUpdated": "最后更新：2026年12月",
+    "sections": {
+      "introduction": {
+        "heading": "简介",
+        "text": "本隐私政策解释了 Quozira 在您访问我们的网站、提交咨询、申请职位或使用我们的服务时如何收集、使用、存储和保护个人信息。我们致力于保护您的隐私并负责任地处理个人信息。"
+      },
+      "informationCollected": {
+        "heading": "我们收集的信息",
+        "text": "当您通过本网站联系我们时，我们会收集您提供的详细信息，例如姓名、电子邮件地址、公司、电话号码、国家和消息内容，以及浏览器发送的技术信息，例如您的 IP 地址和您访问的页面。"
+      },
+      "howWeUse": {
+        "heading": "我们如何使用信息",
+        "text": "我们使用您提供的信息来回复咨询、准备提案、提供约定的服务、改进本网站并评估求职申请。我们不出售个人信息。"
+      },
+      "legalBasis": {
+        "heading": "处理的法律依据 (GDPR)",
+        "text": "对于欧洲经济区的个人，我们在以下法律依据上处理个人信息：(1) 在您提交咨询或申请时获得您的同意；(2) 在您是客户时履行合同；(3) 为了我们的合法商业利益；(4) 遵守法律义务。"
+      },
+      "dataSharing": {
+        "heading": "数据共享和传输",
+        "text": "我们不会将您的个人信息出售给第三方。"
+      },
+      "cookies": {
+        "heading": "Cookie 和分析",
+        "text": "本网站可能使用尊重隐私的分析工具来了解网站的使用方式。"
+      },
+      "dataRetention": {
+        "heading": "数据保留",
+        "text": "我们仅在收集目的所需的时间内保留个人信息，除非法律要求更长时间的保留。"
+      },
+      "dataSecurity": {
+        "heading": "数据安全",
+        "text": "我们采取合理的技术和组织措施来保护我们持有的信息。"
+      },
+      "yourRights": {
+        "heading": "您的权利",
+        "text": "根据适用法律，您有权：(1) 访问我们持有的关于您的个人信息；(2) 请求更正不准确的信息；(3) 请求删除您的信息；(4) 反对或限制处理；(5) 请求数据可移植性；(6) 撤回同意。"
+      },
+      "changes": {
+        "heading": "本政策的变更",
+        "text": "我们可能会不时更新本政策。当前版本始终可在本页面上找到。"
+      }
+    },
+    "contactAboutPrivacy": {
+      "heading": "关于隐私联系我们",
+      "text": "有关此政策、访问或删除您的个人信息的请求或其他隐私相关咨询的问题可以发送至"
+    }
+  },
+  "cookies": {
+    "title": "Cookie 政策",
+    "description": "关于 Quozira 如何在本网站上使用 cookie 和类似技术的信息。",
+    "heroEyebrow": "法律",
+    "heroTitle": "Cookie 政策",
+    "heroText": "关于 Quozira 如何在本网站上使用 cookie 和类似技术的信息。",
+    "lastUpdated": "最后更新：2026年12月",
+    "sections": {
+      "introduction": {
+        "heading": "简介",
+        "text": "本 Cookie 政策解释了 Quozira 如何在本网站上使用 cookie 和类似技术。"
+      },
+      "whatAreCookies": {
+        "heading": "什么是 cookie？",
+        "text": "Cookie 是在您访问网站时存储在设备上的小文本文件。"
+      },
+      "typesOfCookies": {
+        "heading": "我们使用的 cookie 类型",
+        "text": "我们在本网站上使用以下类型的 cookie：(1) 必要 cookie；(2) 分析 cookie；(3) 功能 cookie。"
+      },
+      "howWeUseCookies": {
+        "heading": "我们如何使用 cookie",
+        "text": "我们使用 cookie 来改善您的浏览体验并分析我们网站的使用情况。"
+      },
+      "thirdPartyCookies": {
+        "heading": "第三方 cookie",
+        "text": "我们可能允许第三方服务提供商在我们的设备上放置 cookie。"
+      },
+      "managingCookies": {
+        "heading": "管理 cookie",
+        "text": "您可以通过多种方式控制和管理 cookie。"
+      },
+      "browserSettings": {
+        "heading": "浏览器设置",
+        "text": "要通过浏览器设置管理 cookie，您可以：阻止所有 cookie；仅接受第一方 cookie；删除现有 cookie。"
+      },
+      "cookieConsentBanner": {
+        "heading": "Cookie 同意横幅",
+        "text": "当您首次访问我们的网站时，您将看到一个 cookie 同意横幅，允许您选择同意的 cookie 类型。"
+      },
+      "updates": {
+        "heading": "本政策的更新",
+        "text": "我们可能会不时更新本 Cookie 政策。"
+      }
+    },
+    "contactAboutCookies": {
+      "heading": "关于 cookie 联系我们",
+      "text": "有关此政策或我们如何使用 cookie 的问题可以发送至"
+    }
+  },
+  "cookieConsent": {
+    "message": "我们使用 cookie 来改善您的体验并分析网站使用情况。继续浏览即表示您同意我们使用 cookie。",
+    "reject": "拒绝",
+    "acceptAll": "接受全部"
+  }
+}

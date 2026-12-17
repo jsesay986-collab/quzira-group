@@ -1,0 +1,184 @@
+{
+  "common": {
+    "loading": "Chargement...",
+    "readMore": "Lire la suite",
+    "learnMore": "En savoir plus",
+    "viewAll": "Voir tout",
+    "contactUs": "Contactez-nous",
+    "getStarted": "Commencer",
+    "requestConsultation": "Demander une consultation"
+  },
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "services": "Services",
+    "industries": "Industries",
+    "whyQuozira": "Pourquoi Quozira",
+    "careers": "Carrières",
+    "insights": "Perspectives",
+    "contact": "Contact",
+    "management": "Direction",
+    "projects": "Projets",
+    "pricing": "Tarifs",
+    "menu": "Menu",
+    "close": "Fermer"
+  },
+  "hero": {
+    "eyebrow": "Service client et opérations commerciales",
+    "title": "Service fiable, centré sur les personnes",
+    "text": "Service client, expérience client et support des opérations commerciales pour les organisations qui souhaitent être fiables pour leurs clients.",
+    "cta": "Parlez à notre équipe"
+  },
+  "capabilities": {
+    "engage": {
+      "title": "Engager les clients",
+      "text": "Support et relations sur tous les canaux."
+    },
+    "operate": {
+      "title": "Gérer les opérations",
+      "text": "Travail quotidien fiable en coulisses."
+    },
+    "assure": {
+      "title": "Assurer la qualité",
+      "text": "Normes, mesure et amélioration."
+    },
+    "enable": {
+      "title": "Activer avec la technologie",
+      "text": "Outils pratiques adaptés à votre flux de travail."
+    }
+  },
+  "footer": {
+    "tagline": "Service client, expérience client et support des opérations commerciales pour les organisations qui souhaitent être fiables pour leurs clients.",
+    "copyright": "© 2026 Quozira. Tous droits réservés.",
+    "slogan": "Service réfléchi. Construit autour des personnes.",
+    "hours": "Disponible 24 heures sur 24, 7 jours sur 7"
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Contactez Quozira pour discuter du support client, de l'expérience client, des opérations commerciales ou des partenariats.",
+    "heroEyebrow": "Nous sommes prêts à écouter",
+    "heroTitle": "Dites-nous ce dont votre équipe a besoin.",
+    "heroText": "Que vous cherchiez du support client, une assistance opérationnelle ou un partenariat, entamez une conversation avec notre équipe.",
+    "getInTouch": "Contactez-nous",
+    "sendMessage": "Envoyez-nous un message",
+    "formDescription": "Remplissez le formulaire ci-dessous et dites-nous comment Quozira peut aider votre organisation.",
+    "contactDetails": "Coordonnées",
+    "contactDetailsText": "Vous pouvez également contacter notre équipe directement en utilisant les informations ci-dessous.",
+    "generalEnquiries": "Demandes générales",
+    "customerSupport": "Support client",
+    "businessPartnerships": "Affaires et partenariats",
+    "careers": "Carrières",
+    "openingHours": "Heures d'ouverture",
+    "location": "Lieu",
+    "footerText": "Nous accueillons les demandes de clients, d'entreprises et de partenaires potentiels."
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "description": "Comment Quozira collecte, utilise et protège les informations personnelles lorsque vous utilisez ce site web ou nos services.",
+    "heroEyebrow": "Légal",
+    "heroTitle": "Politique de confidentialité",
+    "heroText": "Comment nous gérons les informations personnelles lorsque vous visitez ce site web ou travaillez avec Quozira.",
+    "lastUpdated": "Dernière mise à jour: Décembre 2026",
+    "sections": {
+      "introduction": {
+        "heading": "Introduction",
+        "text": "Cette politique de confidentialité explique comment Quozira collecte, utilise, stocke et protège les informations personnelles lorsque vous visitez notre site web, soumettez des demandes, postulez à des postes ou engagez nos services. Nous nous engageons à protéger votre vie privée et à gérer les informations personnelles de manière responsable."
+      },
+      "informationCollected": {
+        "heading": "Informations que nous collectons",
+        "text": "Lorsque vous nous contactez via ce site web, nous collectons les détails que vous fournissez — tels que votre nom, adresse e-mail, entreprise, numéro de téléphone, pays et contenu du message — ainsi que les informations techniques que votre navigateur envoie, telles que votre adresse IP et les pages que vous visitez. Lorsque vous soumettez une candidature, nous collectons votre CV, vos coordonnées et toutes informations supplémentaires que vous fournissez. Lorsque nous vous fournissons des services, nous pouvons également traiter les informations nécessaires pour fournir et vérifier la qualité de ce service, conformément aux termes de notre accord de service."
+      },
+      "howWeUse": {
+        "heading": "Comment nous utilisons les informations",
+        "text": "Nous utilisons les informations que vous nous donnez pour répondre aux demandes, préparer des propositions, fournir les services convenus, améliorer ce site web et évaluer les candidatures. Nous ne vendons pas d'informations personnelles. Nous ne partageons des informations que lorsque cela est nécessaire pour faire fonctionner nos services, respecter les obligations légales, ou avec votre consentement. Pour les clients, les informations personnelles sont traitées conformément aux termes de traitement des données de notre accord de service."
+      },
+      "legalBasis": {
+        "heading": "Base légale pour le traitement (RGPD)",
+        "text": "Pour les personnes dans l'Espace économique européen, nous traitons les informations personnelles sur les bases légales suivantes: (1) avec votre consentement lorsque vous soumettez une demande ou une candidature; (2) pour exécuter un contrat lorsque vous êtes un client; (3) pour nos intérêts commerciaux légitimes, tels que l'amélioration de nos services et la sécurité du site web; et (4) pour respecter les obligations légales. Vous pouvez retirer votre consentement à tout moment en nous contactant."
+      },
+      "dataSharing": {
+        "heading": "Partage et transfert de données",
+        "text": "Nous ne vendons pas vos informations personnelles à des tiers. Nous pouvons partager des informations avec des fournisseurs de services qui nous aident à exploiter notre entreprise (tels que les fournisseurs de messagerie, les services d'hébergement et les outils d'analyse), sous des accords de confidentialité stricts. Nous pouvons partager des informations si la loi l'exige ou pour protéger nos droits. Les transferts internationaux de données sont effectués avec des garanties appropriées."
+      },
+      "cookies": {
+        "heading": "Cookies et analyse",
+        "text": "Ce site web peut utiliser des outils d'analyse respectueux de la vie privée pour comprendre comment le site est utilisé. Ces outils nous aident à améliorer le contenu et les performances; ils ne vous identifient pas personnellement. Vous pouvez contrôler les cookies via les paramètres de votre navigateur. Une bannière de consentement aux cookies sera affichée si des cookies sont utilisés."
+      },
+      "dataRetention": {
+        "heading": "Conservation des données",
+        "text": "Nous conservons les informations personnelles aussi longtemps que nécessaire aux fins pour lesquelles elles ont été collectées, sauf si la loi exige une conservation plus longue. Les enregistrements de demandes sont généralement conservés jusqu'à 2 ans à partir du dernier contact. Les candidatures sont conservées jusqu'à 12 mois à compter de la date de réception, sauf si vous consentez à une conservation plus longue. Les données client sont conservées conformément aux termes de l'accord de service."
+      },
+      "dataSecurity": {
+        "heading": "Sécurité des données",
+        "text": "Nous appliquons des mesures techniques et organisationnelles raisonnables pour protéger les informations que nous détenons, y compris le chiffrement, les contrôles d'accès et les examens de sécurité réguliers. Aucune méthode de transmission ou de stockage n'est totalement sécurisée, et nous ne pouvons garantir une sécurité absolue. Nous vous informerons rapidement si nous prenons connaissance d'une violation de la sécurité des données affectant vos informations personnelles."
+      },
+      "yourRights": {
+        "heading": "Vos droits",
+        "text": "Sous réserve de la loi applicable, vous avez le droit de: (1) accéder aux informations personnelles que nous détenons sur vous; (2) demander la correction d'informations inexactes; (3) demander la suppression de vos informations; (4) vous opposer ou restreindre le traitement; (5) demander la portabilité des données; et (6) retirer votre consentement. Pour exercer ces droits, contactez-nous en utilisant les détails ci-dessous. Nous répondrons dans un délai raisonnable, généralement dans les 30 jours."
+      },
+      "changes": {
+        "heading": "Modifications de cette politique",
+        "text": "Nous pouvons mettre à jour cette politique de temps en temps. La version actuelle est toujours disponible sur cette page. Les modifications importantes seront communiquées via le site web ou par e-mail lorsque nous avons vos coordonnées. La date 'Dernière mise à jour' indique quand cette version a été publiée."
+      }
+    },
+    "contactAboutPrivacy": {
+      "heading": "Contactez-nous concernant la confidentialité",
+      "text": "Les questions concernant cette politique, les demandes d'accès ou de suppression de vos informations personnelles, ou autres demandes liées à la confidentialité peuvent être envoyées à"
+    }
+  },
+  "cookies": {
+    "title": "Politique de cookies",
+    "description": "Informations sur l'utilisation par Quozira des cookies et technologies similaires sur ce site web.",
+    "heroEyebrow": "Légal",
+    "heroTitle": "Politique de cookies",
+    "heroText": "Informations sur l'utilisation par Quozira des cookies et technologies similaires sur ce site web.",
+    "lastUpdated": "Dernière mise à jour: Décembre 2026",
+    "sections": {
+      "introduction": {
+        "heading": "Introduction",
+        "text": "Cette politique de cookies explique comment Quozira utilise les cookies et technologies similaires sur ce site web. Les cookies sont de petits fichiers texte stockés sur votre appareil lorsque vous visitez un site web. Ils nous aident à vous offrir une meilleure expérience en mémorisant vos préférences et en comprenant comment vous utilisez notre site."
+      },
+      "whatAreCookies": {
+        "heading": "Que sont les cookies?",
+        "text": "Les cookies sont de petits fichiers texte placés sur votre ordinateur ou appareil mobile lorsque vous visitez un site web. Ils sont largement utilisés pour rendre les sites web plus efficaces et fournir des informations aux propriétaires de sites web. Les cookies nous permettent de reconnaître votre appareil et de mémoriser certaines informations sur votre visite, telles que votre langue préférée et d'autres paramètres."
+      },
+      "typesOfCookies": {
+        "heading": "Types de cookies que nous utilisons",
+        "text": "Nous utilisons les types de cookies suivants sur ce site web: (1) Cookies essentiels — ceux-ci sont nécessaires au bon fonctionnement du site web, tels que la mémorisation de vos préférences de cookies; (2) Cookies d'analyse — ceux-ci nous aident à comprendre comment les visiteurs utilisent notre site web en collectant des informations anonymes sur les visites de pages et le comportement des utilisateurs; (3) Cookies fonctionnels — ceux-ci mémorisent vos choix, tels que la préférence de langue, pour fournir des fonctionnalités améliorées."
+      },
+      "howWeUseCookies": {
+        "heading": "Comment nous utilisons les cookies",
+        "text": "Nous utilisons des cookies pour: améliorer votre expérience de navigation en mémorisant vos préférences; analyser l'utilisation de notre site web pour nous aider à améliorer notre contenu et nos fonctionnalités; assurer la sécurité et l'intégrité de notre site web; et fournir du contenu personnalisé lorsque cela est approprié. Nous n'utilisons pas de cookies pour collecter des informations personnellement identifiables sans votre consentement."
+      },
+      "thirdPartyCookies": {
+        "heading": "Cookies tiers",
+        "text": "Nous pouvons autoriser des fournisseurs de services tiers à placer des cookies sur votre appareil aux fins décrites dans cette politique. Ces tiers peuvent inclure des fournisseurs d'analyse et d'autres fournisseurs de services qui nous aident à exploiter notre site web. Ces tiers ont accès à vos cookies uniquement pour effectuer ces tâches pour notre compte et ne sont pas autorisés à utiliser vos données à d'autres fins."
+      },
+      "managingCookies": {
+        "heading": "Gestion des cookies",
+        "text": "Vous pouvez contrôler et gérer les cookies de différentes manières. Veuillez noter que la suppression ou le blocage des cookies peut affecter votre expérience utilisateur et certaines parties de notre site web peuvent ne plus être entièrement accessibles. La plupart des navigateurs web vous permettent de contrôler les cookies via leurs paramètres. Vous pouvez également utiliser notre bannière de consentement aux cookies pour gérer vos préférences lors de votre première visite sur notre site."
+      },
+      "browserSettings": {
+        "heading": "Paramètres du navigateur",
+        "text": "Pour gérer les cookies via les paramètres de votre navigateur, vous pouvez: bloquer tous les cookies — cela empêchera tous les cookies d'être définis, y compris les cookies essentiels; accepter uniquement les cookies propriétaires — cela bloque les cookies tiers; supprimer les cookies existants — cela supprime les cookies déjà stockés sur votre appareil. Chaque navigateur a des instructions différentes pour gérer les cookies, qui peuvent généralement être trouvées dans la section d'aide ou les paramètres du navigateur."
+      },
+      "cookieConsentBanner": {
+        "heading": "Bannière de consentement aux cookies",
+        "text": "Lorsque vous visitez notre site web pour la première fois, vous verrez une bannière de consentement aux cookies qui vous permet de choisir les types de cookies auxquels vous consentez. Vous pouvez accepter tous les cookies, accepter uniquement les cookies essentiels, ou gérer vos préférences. Votre choix sera sauvegardé et respecté lors des visites futures. Vous pouvez modifier vos préférences de cookies à tout moment en utilisant l'option de paramètres dans la bannière de cookies ou en nous contactant."
+      },
+      "updates": {
+        "heading": "Mises à jour de cette politique",
+        "text": "Nous pouvons mettre à jour cette politique de cookies de temps en temps pour refléter les changements dans notre utilisation des cookies ou pour des raisons légales. Nous vous informerons de tout changement important en publiant la nouvelle politique sur ce site web et en mettant à jour la date 'Dernière mise à jour'. Nous vous encourageons à consulter régulièrement cette politique pour rester informé sur la façon dont nous utilisons les cookies."
+      }
+    },
+    "contactAboutCookies": {
+      "heading": "Contactez-nous concernant les cookies",
+      "text": "Les questions concernant cette politique ou notre utilisation des cookies peuvent être envoyées à"
+    }
+  },
+  "cookieConsent": {
+    "message": "Nous utilisons des cookies pour améliorer votre expérience et analyser l'utilisation du site. En continuant à naviguer, vous acceptez notre utilisation des cookies.",
+    "reject": "Refuser",
+    "acceptAll": "Tout accepter"
+  }
+}

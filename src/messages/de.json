@@ -1,0 +1,184 @@
+{
+  "common": {
+    "loading": "Laden...",
+    "readMore": "Mehr lesen",
+    "learnMore": "Mehr erfahren",
+    "viewAll": "Alle anzeigen",
+    "contactUs": "Kontaktieren Sie uns",
+    "getStarted": "Loslegen",
+    "requestConsultation": "Konsultation anfordern"
+  },
+  "nav": {
+    "home": "Startseite",
+    "about": "Über uns",
+    "services": "Dienstleistungen",
+    "industries": "Branchen",
+    "whyQuozira": "Warum Quozira",
+    "careers": "Karriere",
+    "insights": "Einblicke",
+    "contact": "Kontakt",
+    "management": "Management",
+    "projects": "Projekte",
+    "pricing": "Preise",
+    "menu": "Menü",
+    "close": "Schließen"
+  },
+  "hero": {
+    "eyebrow": "Kundenservice und Geschäftsbetrieb",
+    "title": "Zuverlässiger Service, menschenorientiert",
+    "text": "Kundenservice, Kundenerlebnis und Unterstützung für Geschäftsbetriebe für Organisationen, die für ihre Kunden zuverlässig sein möchten.",
+    "cta": "Sprechen Sie mit unserem Team"
+  },
+  "capabilities": {
+    "engage": {
+      "title": "Kunden einbinden",
+      "text": "Support und Beziehungen über alle Kanäle."
+    },
+    "operate": {
+      "title": "Operationen ausführen",
+      "text": "Zuverlässige tägliche Arbeit hinter den Kulissen."
+    },
+    "assure": {
+      "title": "Qualität sichern",
+      "text": "Standards, Messung und Verbesserung."
+    },
+    "enable": {
+      "title": "Mit Technologie ermöglichen",
+      "text": "Praktische Tools, die zu Ihrem Arbeitsablauf passen."
+    }
+  },
+  "footer": {
+    "tagline": "Kundenservice, Kundenerlebnis und Unterstützung für Geschäftsbetriebe für Organisationen, die für ihre Kunden zuverlässig sein möchten.",
+    "copyright": "© 2026 Quozira. Alle Rechte vorbehalten.",
+    "slogan": "Durchdachter Service. Rund um Menschen aufgebaut.",
+    "hours": "24 Stunden am Tag, 7 Tage die Woche verfügbar"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "description": "Kontaktieren Sie Quozira, um Kundensupport, Kundenerlebnis, Geschäftsbetrieb oder Partnerschaftsanfragen zu besprechen.",
+    "heroEyebrow": "Wir sind bereit zu hören",
+    "heroTitle": "Sagen Sie uns, was Ihr Team braucht.",
+    "heroText": "Egal ob Sie Kundensupport, operative Unterstützung oder eine Partnerschaft suchen, beginnen Sie ein Gespräch mit unserem Team.",
+    "getInTouch": "Kontaktieren Sie uns",
+    "sendMessage": "Senden Sie uns eine Nachricht",
+    "formDescription": "Füllen Sie das Formular unten aus und sagen Sie uns, wie Quozira Ihrer Organisation helfen kann.",
+    "contactDetails": "Kontaktdetails",
+    "contactDetailsText": "Sie können unser Team auch direkt über die untenstehenden Informationen erreichen.",
+    "generalEnquiries": "Allgemeine Anfragen",
+    "customerSupport": "Kundensupport",
+    "businessPartnerships": "Geschäft & Partnerschaften",
+    "careers": "Karriere",
+    "openingHours": "Öffnungszeiten",
+    "location": "Standort",
+    "footerText": "Wir begrüßen Anfragen von Kunden, Unternehmen und potenziellen Partnern."
+  },
+  "privacy": {
+    "title": "Datenschutzrichtlinie",
+    "description": "Wie Quozira personenbezogene Daten sammelt, verwendet und schützt, wenn Sie diese Website oder unsere Services nutzen.",
+    "heroEyebrow": "Rechtlich",
+    "heroTitle": "Datenschutzrichtlinie",
+    "heroText": "Wie wir mit personenbezogenen Daten umgehen, wenn Sie diese Website besuchen oder mit Quozira arbeiten.",
+    "lastUpdated": "Zuletzt aktualisiert: Dezember 2026",
+    "sections": {
+      "introduction": {
+        "heading": "Einführung",
+        "text": "Diese Datenschutzrichtlinie erklärt, wie Quozira personenbezogene Daten sammelt, verwendet, speichert und schützt, wenn Sie unsere Website besuchen, Anfragen senden, sich auf Positionen bewerben oder unsere Services in Anspruch nehmen. Wir sind bestrebt, Ihre Privatsphäre zu schützen und personenbezogene Daten verantwortungsvoll zu verarbeiten."
+      },
+      "informationCollected": {
+        "heading": "Informationen, die wir sammeln",
+        "text": "Wenn Sie uns über diese Website kontaktieren, sammeln wir die von Ihnen bereitgestellten Details wie Name, E-Mail-Adresse, Unternehmen, Telefonnummer, Land und Nachrichteninhalt zusammen mit technischen Informationen, die Ihr Browser sendet, wie Ihre IP-Adresse und die besuchten Seiten. Wenn Sie eine Bewerbung einreichen, sammeln wir Ihren Lebenslauf, Kontaktdaten und alle zusätzlichen Informationen, die Sie bereitstellen. Wenn wir Ihnen Services zur Verfügung stellen, verarbeiten wir möglicherweise auch Informationen, die zur Erbringung und Qualitätsprüfung des Services erforderlich sind, gemäß den Bedingungen unserer Servicevereinbarung."
+      },
+      "howWeUse": {
+        "heading": "Wie wir Informationen verwenden",
+        "text": "Wir verwenden die von Ihnen bereitgestellten Informationen, um auf Anfragen zu antworten, Vorschläge zu erstellen, vereinbarte Services zu erbringen, diese Website zu verbessern und Bewerbungen zu bewerten. Wir verkaufen keine personenbezogenen Daten. Wir teilen Informationen nur, wenn dies für den Betrieb unserer Services, die Einhaltung gesetzlicher Verpflichtungen oder mit Ihrer Zustimmung erforderlich ist. Für Kunden werden personenbezogene Daten gemäß den Datenverarbeitungsbedingungen unserer Servicevereinbarung verarbeitet."
+      },
+      "legalBasis": {
+        "heading": "Rechtsgrundlage für die Verarbeitung (DSGVO)",
+        "text": "Für Personen im Europäischen Wirtschaftsraum verarbeiten wir personenbezogene Daten auf folgenden Rechtsgrundlagen: (1) mit Ihrer Zustimmung, wenn Sie eine Anfrage oder Bewerbung senden; (2) zur Erfüllung eines Vertrags, wenn Sie ein Kunde sind; (3) für unsere berechtigten geschäftlichen Interessen, wie die Verbesserung unserer Services und der Websicherheit; und (4) zur Erfüllung gesetzlicher Verpflichtungen. Sie können Ihre Zustimmung jederzeit widerrufen, indem Sie uns kontaktieren."
+      },
+      "dataSharing": {
+        "heading": "Datenaustausch und -übertragung",
+        "text": "Wir verkaufen Ihre personenbezogenen Daten nicht an Dritte. Wir können Informationen mit Serviceanbietern teilen, die uns bei der Führung unseres Unternehmens helfen (wie E-Mail-Anbieter, Hosting-Services und Analyse-Tools), unter strengen Vertraulichkeitsvereinbarungen. Wir können Informationen weitergeben, wenn dies gesetzlich vorgeschrieben ist oder um unsere Rechte zu schützen. Internationale Datenübertragungen werden mit angemessenen Sicherheitsmaßnahmen durchgeführt."
+      },
+      "cookies": {
+        "heading": "Cookies und Analyse",
+        "text": "Diese Website kann Datenschutz-respektierende Analyse-Tools verwenden, um zu verstehen, wie die Website genutzt wird. Diese Tools helfen uns, Inhalte und Leistung zu verbessern; sie identifizieren Sie nicht persönlich. Sie können Cookies über die Browsereinstellungen steuern. Ein Cookie-Zustimmungs-Banner wird angezeigt, wenn Cookies verwendet werden."
+      },
+      "dataRetention": {
+        "heading": "Datenspeicherung",
+        "text": "Wir speichern personenbezogene Daten nur so lange, wie es für die Zwecke erforderlich ist, für die sie gesammelt wurden, es sei denn, das Gesetz schreibt eine längere Speicherung vor. Anfragedatensätze werden in der Regel bis zu 2 Jahre ab dem letzten Kontakt gespeichert. Bewerbungen werden bis zu 12 Monate ab dem Eingangsdatum gespeichert, es sei denn, Sie stimmen einer längeren Speicherung zu. Kundendaten werden gemäß den Bedingungen der Servicevereinbarung gespeichert."
+      },
+      "dataSecurity": {
+        "heading": "Datensicherheit",
+        "text": "Wir wenden angemessene technische und organisatorische Maßnahmen an, um die von uns gehaltenen Informationen zu schützen, einschließlich Verschlüsselung, Zugriffskontrollen und regelmäßige Sicherheitsüberprüfungen. Keine Übertragungs- oder Speichermethode ist vollständig sicher, und wir können keine absolute Sicherheit garantieren. Wir werden Sie umgehend benachrichtigen, wenn wir von einer Datenschutzverletzung erfahren, die Ihre personenbezogenen Daten betrifft."
+      },
+      "yourRights": {
+        "heading": "Ihre Rechte",
+        "text": "Vorbehaltlich der geltenden Gesetze haben Sie das Recht zu: (1) auf die von uns über Sie gespeicherten personenbezogenen Daten zuzugreifen; (2) die Korrektur ungenauer Informationen zu beantragen; (3) die Löschung Ihrer Informationen zu beantragen; (4) der Verarbeitung zu widersprechen oder sie einzuschränken; (5) Datenübertragbarkeit zu beantragen; und (6) Ihre Zustimmung zu widerrufen. Um diese Rechte auszuüben, kontaktieren Sie uns unter den untenstehenden Details. Wir werden innerhalb einer angemessenen Zeit antworten, in der Regel innerhalb von 30 Tagen."
+      },
+      "changes": {
+        "heading": "Änderungen an dieser Richtlinie",
+        "text": "Wir können diese Richtlinie von Zeit zu Zeit aktualisieren. Die aktuelle Version ist immer auf dieser Seite verfügbar. Wesentliche Änderungen werden über die Website oder per E-Mail mitgeteilt, wenn wir Ihre Kontaktdaten haben. Das Datum 'Zuletzt aktualisiert' gibt an, wann diese Version veröffentlicht wurde."
+      }
+    },
+    "contactAboutPrivacy": {
+      "heading": "Kontaktieren Sie uns zum Datenschutz",
+      "text": "Fragen zu dieser Richtlinie, Anträge auf Zugriff oder Löschung Ihrer personenbezogenen Daten oder andere datenschutzbezogene Anfragen können gesendet werden an"
+    }
+  },
+  "cookies": {
+    "title": "Cookie-Richtlinie",
+    "description": "Informationen darüber, wie Quozira Cookies und ähnliche Technologien auf dieser Website verwendet.",
+    "heroEyebrow": "Rechtlich",
+    "heroTitle": "Cookie-Richtlinie",
+    "heroText": "Informationen darüber, wie Quozira Cookies und ähnliche Technologien auf dieser Website verwendet.",
+    "lastUpdated": "Zuletzt aktualisiert: Dezember 2026",
+    "sections": {
+      "introduction": {
+        "heading": "Einführung",
+        "text": "Diese Cookie-Richtlinie erklärt, wie Quozira Cookies und ähnliche Technologien auf dieser Website verwendet. Cookies sind kleine Textdateien, die auf Ihrem Gerät gespeichert werden, wenn Sie eine Website besuchen. Sie helfen uns, Ihnen eine bessere Erfahrung zu bieten, indem sie Ihre Präferenzen speichern und verstehen, wie Sie unsere Website nutzen."
+      },
+      "whatAreCookies": {
+        "heading": "Was sind Cookies?",
+        "text": "Cookies sind kleine Textdateien, die auf Ihrem Computer oder Mobilgerät platziert werden, wenn Sie eine Website besuchen. Sie werden weit verbreitet verwendet, um Websites effizienter zu machen und Website-Besitzern Informationen bereitzustellen. Cookies ermöglichen es uns, Ihr Gerät zu erkennen und bestimmte Informationen über Ihren Besuch zu speichern, wie Ihre bevorzugte Sprache und andere Einstellungen."
+      },
+      "typesOfCookies": {
+        "heading": "Arten von Cookies, die wir verwenden",
+        "text": "Wir verwenden die folgenden Arten von Cookies auf dieser Website: (1) Wesentliche Cookies — diese sind für das ordnungsgemäße Funktionieren der Website erforderlich, wie das Speichern Ihrer Cookie-Präferenzen; (2) Analyse-Cookies — diese helfen uns zu verstehen, wie Besucher unsere Website nutzen, indem sie anonyme Informationen über Seitenbesuche und Benutzerverhalten sammeln; (3) Funktionale Cookies — diese speichern Ihre Auswahl, wie Sprachpräferenz, um verbesserte Funktionen bereitzustellen."
+      },
+      "howWeUseCookies": {
+        "heading": "Wie wir Cookies verwenden",
+        "text": "Wir verwenden Cookies, um: Ihr Browsing-Erlebnis zu verbessern, indem wir Ihre Präferenzen speichern; zu analysieren, wie unsere Website genutzt wird, um uns zu helfen, unsere Inhalte und Funktionalität zu verbessern; die Sicherheit und Integrität unserer Website zu gewährleisten; und personalisierte Inhalte bereitzustellen, wo angemessen. Wir verwenden keine Cookies, um persönlich identifizierbare Informationen ohne Ihre Zustimmung zu sammeln."
+      },
+      "thirdPartyCookies": {
+        "heading": "Drittanbieter-Cookies",
+        "text": "Wir können es Drittanbieter-Serviceanbietern ermöglichen, Cookies auf Ihrem Gerät für die in dieser Richtlinie beschriebenen Zwecke zu platzieren. Diese Drittanbieter können Analyseanbieter und andere Serviceanbieter umfassen, die uns beim Betrieb unserer Website helfen. Diese Drittanbieter haben nur Zugriff auf Ihre Cookies, um diese Aufgaben in unserem Namen auszuführen und dürfen Ihre Daten nicht für andere Zwecke verwenden."
+      },
+      "managingCookies": {
+        "heading": "Verwaltung von Cookies",
+        "text": "Sie können Cookies auf verschiedene Weise steuern und verwalten. Bitte beachten Sie, dass das Entfernen oder Blockieren von Cookies Ihre Benutzererfahrung beeinträchtigen kann und Teile unserer Website möglicherweise nicht mehr vollständig zugänglich sind. Die meisten Webbrowser ermöglichen es Ihnen, Cookies über ihre Einstellungen zu steuern. Sie können auch unser Cookie-Zustimmungs-Banner verwenden, um Ihre Präferenzen zu verwalten, wenn Sie unsere Website zum ersten Mal besuchen."
+      },
+      "browserSettings": {
+        "heading": "Browsereinstellungen",
+        "text": "Um Cookies über die Browsereinstellungen zu verwalten, können Sie: alle Cookies blockieren — dies verhindert, dass alle Cookies gesetzt werden, einschließlich wesentlicher Cookies; nur First-Party-Cookies akzeptieren — dies blockiert Cookies von Drittanbietern; vorhandene Cookies löschen — dies entfernt bereits auf Ihrem Gerät gespeicherte Cookies. Jeder Browser hat unterschiedliche Anweisungen zur Cookie-Verwaltung, die normalerweise im Hilfe- oder Einstellungsbereich des Browsers zu finden sind."
+      },
+      "cookieConsentBanner": {
+        "heading": "Cookie-Zustimmungs-Banner",
+        "text": "Wenn Sie unsere Website zum ersten Mal besuchen, sehen Sie ein Cookie-Zustimmungs-Banner, mit dem Sie auswählen können, welchen Arten von Cookies Sie zustimmen. Sie können alle Cookies akzeptieren, nur wesentliche Cookies akzeptieren oder Ihre Präferenzen verwalten. Ihre Auswahl wird gespeichert und bei zukünftigen Besuchen berücksichtigt. Sie können Ihre Cookie-Präferenzen jederzeit über die Einstellungsoption im Cookie-Banner ändern oder uns kontaktieren."
+      },
+      "updates": {
+        "heading": "Aktualisierungen dieser Richtlinie",
+        "text": "Wir können diese Cookie-Richtlinie von Zeit zu Zeit aktualisieren, um Änderungen in unserer Cookie-Nutzung oder aus rechtlichen Gründen widerzuspiegeln. Wir werden Sie über wesentliche Änderungen informieren, indem wir die neue Richtlinie auf dieser Website veröffentlichen und das Datum 'Zuletzt aktualisiert' aktualisieren. Wir ermutigen Sie, diese Richtlinie regelmäßig zu überprüfen, um über unsere Cookie-Nutzung informiert zu bleiben."
+      }
+    },
+    "contactAboutCookies": {
+      "heading": "Kontaktieren Sie uns zu Cookies",
+      "text": "Fragen zu dieser Richtlinie oder wie wir Cookies verwenden können gesendet werden an"
+    }
+  },
+  "cookieConsent": {
+    "message": "Wir verwenden Cookies, um Ihre Erfahrung zu verbessern und die Website-Nutzung zu analysieren. Wenn Sie weiter surfen, stimmen Sie unserer Verwendung von Cookies zu.",
+    "reject": "Ablehnen",
+    "acceptAll": "Alle akzeptieren"
+  }
+}

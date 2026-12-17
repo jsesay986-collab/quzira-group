@@ -1,0 +1,184 @@
+{
+  "common": {
+    "loading": "読み込み中...",
+    "readMore": "続きを読む",
+    "learnMore": "詳細を見る",
+    "viewAll": "すべて表示",
+    "contactUs": "お問い合わせ",
+    "getStarted": "始める",
+    "requestConsultation": "相談を依頼する"
+  },
+  "nav": {
+    "home": "ホーム",
+    "about": "私たちについて",
+    "services": "サービス",
+    "industries": "業界",
+    "whyQuozira": "Quoziraを選ぶ理由",
+    "careers": "採用情報",
+    "insights": "インサイト",
+    "contact": "お問い合わせ",
+    "management": "経営",
+    "projects": "プロジェクト",
+    "pricing": "料金",
+    "menu": "メニュー",
+    "close": "閉じる"
+  },
+  "hero": {
+    "eyebrow": "カスタマーサービスとビジネス運営",
+    "title": "信頼できるサービス、人を中心に",
+    "text": "顧客にとって信頼できる組織のためのカスタマーサービス、カスタマーエクスペリエンス、ビジネス運営サポート。",
+    "cta": "チームに話しかける"
+  },
+  "capabilities": {
+    "engage": {
+      "title": "顧客エンゲージメント",
+      "text": "すべてのチャネルでのサポートと関係構築。"
+    },
+    "operate": {
+      "title": "運営管理",
+      "text": "舞台裏での信頼できる日常業務。"
+    },
+    "assure": {
+      "title": "品質保証",
+      "text": "基準、測定、改善。"
+    },
+    "enable": {
+      "title": "テクノロジーによる可能化",
+      "text": "ワークフローに適した実用的なツール。"
+    }
+  },
+  "footer": {
+    "tagline": "顧客にとって信頼できる組織のためのカスタマーサービス、カスタマーエクスペリエンス、ビジネス運営サポート。",
+    "copyright": "© 2026 Quozira. 全著作権所有。",
+    "slogan": "思いやりのあるサービス。人を中心に構築。",
+    "hours": "24時間365日利用可能"
+  },
+  "contact": {
+    "title": "お問い合わせ",
+    "description": "カスタマーサポート、カスタマーエクスペリエンス、ビジネス運営、またはパートナーシップについてQuoziraにご相談ください。",
+    "heroEyebrow": "私たちは聞く準備ができています",
+    "heroTitle": "チームに必要なことを教えてください。",
+    "heroText": "カスタマーサポート、運営支援、パートナーシップのいずれをお探しの場合でも、私たちのチームと会話を始めてください。",
+    "getInTouch": "お問い合わせ",
+    "sendMessage": "メッセージを送信",
+    "formDescription": "以下のフォームに記入し、Quoziraが組織をどのように支援できるかをお知らせください。",
+    "contactDetails": "連絡先詳細",
+    "contactDetailsText": "以下の情報を使用して、チームに直接連絡することもできます。",
+    "generalEnquiries": "一般のお問い合わせ",
+    "customerSupport": "カスタマーサポート",
+    "businessPartnerships": "ビジネスとパートナーシップ",
+    "careers": "採用情報",
+    "openingHours": "営業時間",
+    "location": "場所",
+    "footerText": "クライアント、企業、潜在的なパートナーからのお問い合わせを歓迎します。"
+  },
+  "privacy": {
+    "title": "プライバシーポリシー",
+    "description": "Quoziraがこのウェブサイトまたはサービスを使用する際に個人情報を収集、使用、保護する方法。",
+    "heroEyebrow": "法的",
+    "heroTitle": "プライバシーポリシー",
+    "heroText": "このウェブサイトにアクセスする際やQuoziraと協力する際に個人情報をどのように扱うか。",
+    "lastUpdated": "最終更新: 2026年12月",
+    "sections": {
+      "introduction": {
+        "heading": "はじめに",
+        "text": "このプライバシーポリシーは、Quoziraがウェブサイトにアクセスする際、問い合わせを送信する際、職に応募する際、またはサービスを利用する際に個人情報を収集、使用、保存、保護する方法を説明しています。プライバシーを保護し、個人情報を責任を持って扱うことにコミットしています。"
+      },
+      "informationCollected": {
+        "heading": "収集する情報",
+        "text": "このウェブサイトを通じてお問い合わせいただく際、提供された詳細（名前、メールアドレス、会社、電話番号、国、メッセージ内容）と、ブラウザが送信する技術情報（IPアドレス、アクセスしたページ）を収集します。"
+      },
+      "howWeUse": {
+        "heading": "情報の使用方法",
+        "text": "提供された情報を使用して、問い合わせに回答し、提案を準備し、合意されたサービスを提供し、ウェブサイトを改善し、求人応募を評価します。個人情報は販売しません。"
+      },
+      "legalBasis": {
+        "heading": "処理の法的根拠 (GDPR)",
+        "text": "欧州経済領域の個人については、以下の法的根拠で個人情報を処理します：(1) 問い合わせや応募を送信する際の同意；(2) お客様である場合の契約履行；(3) サービスやウェブサイトのセキュリティの改善などの正当な事業利益；(4) 法的義務の遵守。"
+      },
+      "dataSharing": {
+        "heading": "データ共有と転送",
+        "text": "個人情報を第三者に販売することはありません。"
+      },
+      "cookies": {
+        "heading": "Cookieと分析",
+        "text": "このウェブサイトは、サイトの使用方法を理解するためにプライバシーを尊重する分析ツールを使用する場合があります。"
+      },
+      "dataRetention": {
+        "heading": "データ保持",
+        "text": "収集目的のために必要な期間のみ個人情報を保持します。"
+      },
+      "dataSecurity": {
+        "heading": "データセキュリティ",
+        "text": "保持する情報を保護するために、合理的な技術的および組織的措置を講じています。"
+      },
+      "yourRights": {
+        "heading": "あなたの権利",
+        "text": "適用法に基づき、以下の権利があります：(1) 保持している個人情報へのアクセス；(2) 不正確な情報の修正請求；(3) 情報の削除請求；(4) 処理への異議または制限；(5) データ移植性の請求；(6) 同意の撤回。"
+      },
+      "changes": {
+        "heading": "このポリシーの変更",
+        "text": "このポリシーを随時更新する場合があります。現在のバージョンは常にこのページで確認できます。"
+      }
+    },
+    "contactAboutPrivacy": {
+      "heading": "プライバシーについてお問い合わせ",
+      "text": "このポリシーに関する質問、個人情報へのアクセスまたは削除のリクエスト、その他のプライバシー関連のお問い合わせは以下へ送信できます"
+    }
+  },
+  "cookies": {
+    "title": "Cookieポリシー",
+    "description": "QuoziraがこのウェブサイトでCookieや類似のテクノロジーを使用する方法に関する情報。",
+    "heroEyebrow": "法的",
+    "heroTitle": "Cookieポリシー",
+    "heroText": "QuoziraがこのウェブサイトでCookieや類似のテクノロジーを使用する方法に関する情報。",
+    "lastUpdated": "最終更新: 2026年12月",
+    "sections": {
+      "introduction": {
+        "heading": "はじめに",
+        "text": "このCookieポリシーは、QuoziraがこのウェブサイトでCookieや類似のテクノロジーを使用する方法を説明しています。"
+      },
+      "whatAreCookies": {
+        "heading": "Cookieとは？",
+        "text": "Cookieは、ウェブサイトにアクセスした際にデバイスに保存される小さなテキストファイルです。"
+      },
+      "typesOfCookies": {
+        "heading": "使用するCookieの種類",
+        "text": "このウェブサイトでは以下の種類のCookieを使用しています：(1) 必須Cookie；(2) 分析Cookie；(3) 機能Cookie。"
+      },
+      "howWeUseCookies": {
+        "heading": "Cookieの使用方法",
+        "text": "Cookieを使用して、ブラウジング体験を改善し、ウェブサイトの使用状況を分析します。"
+      },
+      "thirdPartyCookies": {
+        "heading": "サードパーティCookie",
+        "text": "第三者サービスプロバイダーがデバイスにCookieを配置することを許可する場合があります。"
+      },
+      "managingCookies": {
+        "heading": "Cookieの管理",
+        "text": "Cookieを制御および管理する方法はいくつかあります。"
+      },
+      "browserSettings": {
+        "heading": "ブラウザ設定",
+        "text": "ブラウザ設定を通じてCookieを管理するには、次のことができます：すべてのCookieをブロックする；ファーストパーティCookieのみを受け入れる；既存のCookieを削除する。"
+      },
+      "cookieConsentBanner": {
+        "heading": "Cookie同意バナー",
+        "text": "ウェブサイトに初めてアクセスすると、同意するCookieの種類を選択できるCookie同意バナーが表示されます。"
+      },
+      "updates": {
+        "heading": "このポリシーの更新",
+        "text": "このCookieポリシーを随時更新する場合があります。"
+      }
+    },
+    "contactAboutCookies": {
+      "heading": "Cookieについてお問い合わせ",
+      "text": "このポリシーまたはCookieの使用方法に関する質問は以下へ送信できます"
+    }
+  },
+  "cookieConsent": {
+    "message": "体験を改善し、サイトの使用状況を分析するためにCookieを使用しています。閲覧を続けると、Cookieの使用に同意したものとみなされます。",
+    "reject": "拒否",
+    "acceptAll": "すべて受け入れる"
+  }
+}

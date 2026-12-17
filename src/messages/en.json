@@ -1,0 +1,184 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "readMore": "Read more",
+    "learnMore": "Learn more",
+    "viewAll": "View all",
+    "contactUs": "Contact us",
+    "getStarted": "Get started",
+    "requestConsultation": "Request a consultation"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "services": "Services",
+    "industries": "Industries",
+    "whyQuozira": "Why Quozira",
+    "careers": "Careers",
+    "insights": "Insights",
+    "contact": "Contact",
+    "management": "Management",
+    "projects": "Projects",
+    "pricing": "Pricing",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "hero": {
+    "eyebrow": "Customer care and business operations",
+    "title": "Dependable service, built around people",
+    "text": "Customer care, customer experience and business operations support for organisations that want to be dependable for their customers.",
+    "cta": "Talk to our team"
+  },
+  "capabilities": {
+    "engage": {
+      "title": "Engage customers",
+      "text": "Support and relationships across every channel."
+    },
+    "operate": {
+      "title": "Run operations",
+      "text": "Reliable everyday work behind the scenes."
+    },
+    "assure": {
+      "title": "Assure quality",
+      "text": "Standards, measurement and improvement."
+    },
+    "enable": {
+      "title": "Enable with technology",
+      "text": "Practical tools that fit your workflow."
+    }
+  },
+  "footer": {
+    "tagline": "Customer care, customer experience and business operations support for organisations that want to be dependable for their customers.",
+    "copyright": "© 2026 Quozira. All rights reserved.",
+    "slogan": "Thoughtful service. Built around people.",
+    "hours": "Available 24 hours a day, 7 days a week"
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Contact Quozira to discuss customer support, customer experience, business operations or partnership enquiries.",
+    "heroEyebrow": "We are ready to listen",
+    "heroTitle": "Tell us what your team needs.",
+    "heroText": "Whether you are looking for customer support, operational assistance or a partnership, start a conversation with our team.",
+    "getInTouch": "Get in touch",
+    "sendMessage": "Send us a message",
+    "formDescription": "Complete the form below and tell us how Quozira can help your organisation.",
+    "contactDetails": "Contact details",
+    "contactDetailsText": "You can also reach our team directly using the information below.",
+    "generalEnquiries": "General enquiries",
+    "customerSupport": "Customer support",
+    "businessPartnerships": "Business & partnerships",
+    "careers": "Careers",
+    "openingHours": "Opening hours",
+    "location": "Location",
+    "footerText": "We welcome enquiries from clients, businesses and potential partners."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "description": "How Quozira collects, uses and protects personal information when you use this website or our services.",
+    "heroEyebrow": "Legal",
+    "heroTitle": "Privacy Policy",
+    "heroText": "How we handle personal information when you visit this website or work with Quozira.",
+    "lastUpdated": "Last updated: December 2026",
+    "sections": {
+      "introduction": {
+        "heading": "Introduction",
+        "text": "This Privacy Policy explains how Quozira collects, uses, stores and protects personal information when you visit our website, submit enquiries, apply for positions, or engage our services. We are committed to protecting your privacy and handling personal information responsibly."
+      },
+      "informationCollected": {
+        "heading": "Information we collect",
+        "text": "When you contact us through this website, we collect the details you provide — such as your name, email address, company, phone number, country and message content — together with technical information your browser sends, such as your IP address and the pages you visit. When you submit a careers application, we collect your CV or resume, contact details and any additional information you provide. When we deliver services to you, we may also process information necessary to provide and quality-check that service, in accordance with the terms of our service agreement."
+      },
+      "howWeUse": {
+        "heading": "How we use information",
+        "text": "We use the information you give us to respond to enquiries, prepare proposals, deliver agreed services, improve this website and assess job applications. We do not sell personal information. We only share information where necessary to operate our services, comply with legal obligations, or with your consent. For clients, personal information is processed according to the data processing terms in our service agreement."
+      },
+      "legalBasis": {
+        "heading": "Legal basis for processing (GDPR)",
+        "text": "For individuals in the European Economic Area, we process personal information on the following legal bases: (1) with your consent when you submit an enquiry or application; (2) to perform a contract when you are a client; (3) for our legitimate business interests, such as improving our services and website security; and (4) to comply with legal obligations. You may withdraw consent at any time by contacting us."
+      },
+      "dataSharing": {
+        "heading": "Data sharing and transfers",
+        "text": "We do not sell your personal information to third parties. We may share information with service providers who help us operate our business (such as email providers, hosting services and analytics tools), under strict confidentiality agreements. We may share information if required by law or to protect our rights. International data transfers are conducted with appropriate safeguards."
+      },
+      "cookies": {
+        "heading": "Cookies and analytics",
+        "text": "This website may use privacy-respecting analytics tools to understand how the site is used. These tools help us improve content and performance; they do not identify you personally. You can control cookies through your browser settings. A cookie consent banner will be displayed if cookies are used."
+      },
+      "dataRetention": {
+        "heading": "Data retention",
+        "text": "We retain personal information only as long as necessary for the purposes for which it was collected, unless required by law to retain it longer. Enquiry records are typically retained for up to 2 years from the last contact. Careers applications are retained for up to 12 months from the date of receipt, unless you consent to longer retention. Client data is retained according to the terms of the service agreement."
+      },
+      "dataSecurity": {
+        "heading": "Data security",
+        "text": "We apply reasonable technical and organisational measures to protect the information we hold, including encryption, access controls and regular security reviews. No method of transmission or storage is completely secure, and we cannot guarantee absolute security. We will notify you promptly if we become aware of a data security breach that affects your personal information."
+      },
+      "yourRights": {
+        "heading": "Your rights",
+        "text": "Subject to applicable law, you have the right to: (1) access the personal information we hold about you; (2) request correction of inaccurate information; (3) request deletion of your information; (4) object to or restrict processing; (5) request data portability; and (6) withdraw consent. To exercise these rights, contact us using the details below. We will respond within a reasonable time, typically within 30 days."
+      },
+      "changes": {
+        "heading": "Changes to this policy",
+        "text": "We may update this policy from time to time. The current version is always available on this page. Material changes will be communicated through the website or by email where we have your contact details. The 'Last updated' date indicates when this version was published."
+      }
+    },
+    "contactAboutPrivacy": {
+      "heading": "Contact us about privacy",
+      "text": "Questions about this policy, requests to access or delete your personal information, or other privacy-related enquiries can be sent to"
+    }
+  },
+  "cookies": {
+    "title": "Cookies Policy",
+    "description": "Information about how Quozira uses cookies and similar technologies on this website.",
+    "heroEyebrow": "Legal",
+    "heroTitle": "Cookies Policy",
+    "heroText": "Information about how we use cookies and similar technologies on this website.",
+    "lastUpdated": "Last updated: December 2026",
+    "sections": {
+      "introduction": {
+        "heading": "Introduction",
+        "text": "This Cookies Policy explains how Quozira uses cookies and similar technologies on this website. Cookies are small text files that are stored on your device when you visit a website. They help us provide you with a better experience by remembering your preferences and understanding how you use our site."
+      },
+      "whatAreCookies": {
+        "heading": "What are cookies?",
+        "text": "Cookies are small text files that are placed on your computer or mobile device when you visit a website. They are widely used to make websites work more efficiently and to provide information to website owners. Cookies allow us to recognise your device and remember certain information about your visit, such as your preferred language and other settings."
+      },
+      "typesOfCookies": {
+        "heading": "Types of cookies we use",
+        "text": "We use the following types of cookies on this website: (1) Essential cookies — these are necessary for the website to function properly, such as remembering your cookie preferences; (2) Analytics cookies — these help us understand how visitors use our website by collecting anonymous information about page visits and user behaviour; (3) Functional cookies — these remember your choices, such as language preference, to provide enhanced features."
+      },
+      "howWeUseCookies": {
+        "heading": "How we use cookies",
+        "text": "We use cookies to: improve your browsing experience by remembering your preferences; analyse how our website is used to help us improve our content and functionality; ensure the security and integrity of our website; and provide personalised content where appropriate. We do not use cookies to collect personally identifiable information without your consent."
+      },
+      "thirdPartyCookies": {
+        "heading": "Third-party cookies",
+        "text": "We may allow third-party service providers to place cookies on your device for the purposes described in this policy. These third parties may include analytics providers and other service providers that help us operate our website. These third parties have access to your cookies only to perform these tasks on our behalf and are not permitted to use your data for any other purpose."
+      },
+      "managingCookies": {
+        "heading": "Managing cookies",
+        "text": "You can control and manage cookies in various ways. Please note that removing or blocking cookies may impact your user experience and parts of our website may no longer be fully accessible. Most web browsers allow you to control cookies through their settings. You can also use our cookie consent banner to manage your preferences when you first visit our site."
+      },
+      "browserSettings": {
+        "heading": "Browser settings",
+        "text": "To manage cookies through your browser settings, you can: block all cookies — this will prevent all cookies from being set, including essential cookies; accept only first-party cookies — this blocks cookies from third parties; delete existing cookies — this removes cookies already stored on your device. Each browser has different instructions for managing cookies, which can usually be found in the browser's help or settings section."
+      },
+      "cookieConsentBanner": {
+        "heading": "Cookie consent banner",
+        "text": "When you first visit our website, you will see a cookie consent banner that allows you to choose which types of cookies you consent to. You can accept all cookies, accept only essential cookies, or manage your preferences. Your choice will be saved and respected on future visits. You can change your cookie preferences at any time using the settings option in the cookie banner or by contacting us."
+      },
+      "updates": {
+        "heading": "Updates to this policy",
+        "text": "We may update this Cookies Policy from time to time to reflect changes in our use of cookies or for legal reasons. We will notify you of any material changes by posting the new policy on this website and updating the 'Last updated' date. We encourage you to review this policy regularly to stay informed about how we use cookies."
+      }
+    },
+    "contactAboutCookies": {
+      "heading": "Contact us about cookies",
+      "text": "Questions about this policy or how we use cookies can be sent to"
+    }
+  },
+  "cookieConsent": {
+    "message": "We use cookies to improve your experience and analyse site usage. By continuing to browse, you agree to our use of cookies.",
+    "reject": "Reject",
+    "acceptAll": "Accept All"
+  }
+}
