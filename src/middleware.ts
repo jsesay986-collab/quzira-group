@@ -8,5 +8,5 @@ export default createMiddleware({
 });
 
 export const config = {
-  matcher: ["/", "/(en|fr|es|de|pt|ar|zh|ja|ru|hi)/:path*"],
+  matcher: ["/((?!api|admin|_next|.*\\..*).*)"],
 };
