@@ -16,6 +16,7 @@ const company = [
   { label: "Contact", href: "/contact?type=general" },
   { label: "Request a consultation", href: "/contact?type=client" },
   { label: "Privacy Policy", href: "/privacy" },
+  { label: "Cookies Policy", href: "/cookies" },
   { label: "Terms and Conditions", href: "/terms" },
 ];
 

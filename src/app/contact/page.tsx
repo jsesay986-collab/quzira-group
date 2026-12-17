@@ -124,33 +124,12 @@ export default function ContactPage({ searchParams }: Props) {
                 </div>
               )}
 
-              {SITE.phone && (
-                <div>
-                  <dt className="text-sm font-medium text-ink-soft">Telephone</dt>
-                  <dd className="mt-2 font-semibold">
-                    <a
-                      href={`tel:${SITE.phone.replace(/\s/g, "")}`}
-                      className="text-brand hover:underline"
-                    >
-                      {SITE.phone}
-                    </a>
-                  </dd>
-                </div>
-              )}
-
               {SITE.hours && (
                 <div>
                   <dt className="text-sm font-medium text-ink-soft">
                     Opening hours
                   </dt>
                   <dd className="mt-2 font-semibold">{SITE.hours}</dd>
-                </div>
-              )}
-
-              {SITE.location && (
-                <div>
-                  <dt className="text-sm font-medium text-ink-soft">Location</dt>
-                  <dd className="mt-2 font-semibold">{SITE.location}</dd>
                 </div>
               )}
             </dl>

@@ -9,6 +9,8 @@ import { Footer } from "@/components/Footer";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import ChatWidget from "@/components/ChatWidget";
 import StructuredData from "@/components/StructuredData";
+import CookieConsent from "@/components/CookieConsent";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -81,49 +83,53 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
       <body className="font-sans antialiased">
-        <StructuredData
-          data={{
-            "@context": "https://schema.org",
-            "@graph": [
-              {
-                "@type": "Organization",
-                "@id": `${SITE_URL}/#organization`,
-                name: SITE_NAME,
-                url: absoluteSiteUrl("/"),
-                description: SITE_DESCRIPTION,
-                logo: {
-                  "@type": "ImageObject",
-                  url: absoluteSiteUrl("/quozira-logo.png"),
+        <LanguageProvider>
+          <StructuredData
+            data={{
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": `${SITE_URL}/#organization`,
+                  name: SITE_NAME,
+                  url: absoluteSiteUrl("/"),
+                  description: SITE_DESCRIPTION,
+                  logo: {
+                    "@type": "ImageObject",
+                    url: absoluteSiteUrl("/quozira-logo.png"),
+                  },
                 },
-              },
-              {
-                "@type": "WebSite",
-                "@id": `${SITE_URL}/#website`,
-                name: SITE_NAME,
-                url: absoluteSiteUrl("/"),
-                description: SITE_DESCRIPTION,
-                inLanguage: "en",
-                publisher: { "@id": `${SITE_URL}/#organization` },
-              },
-            ],
-          }}
-        />
-        <GoogleAnalytics />
+                {
+                  "@type": "WebSite",
+                  "@id": `${SITE_URL}/#website`,
+                  name: SITE_NAME,
+                  url: absoluteSiteUrl("/"),
+                  description: SITE_DESCRIPTION,
+                  inLanguage: "en",
+                  publisher: { "@id": `${SITE_URL}/#organization` },
+                },
+              ],
+            }}
+          />
+          <GoogleAnalytics />
 
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-navy-900 focus:shadow-lg"
-        >
-          Skip to main content
-        </a>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-navy-900 focus:shadow-lg"
+          >
+            Skip to main content
+          </a>
 
-        <Header />
+          <Header />
 
-        <main id="main">{children}</main>
+          <main id="main">{children}</main>
 
-        <Footer />
+          <Footer />
 
-        <ChatWidget />
+          <ChatWidget />
+
+          <CookieConsent />
+        </LanguageProvider>
       </body>
     </html>
   );

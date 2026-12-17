@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { capabilities, services } from "@/lib/data";
 import { industries } from "@/lib/industries-data";
 import { wrap } from "@/lib/ui";
+import LanguageSelector from "@/components/LanguageSelector";
 
 type MenuId = "services" | "industries";
 
@@ -281,20 +282,24 @@ export default function Header() {
           Request a consultation
         </Link>
 
-        {/* Mobile menu button */}
-        <button
-          type="button"
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className={`rounded-full border px-4 py-2 text-sm font-bold transition lg:hidden ${
-            isTransparent
-              ? "border-white/30 bg-white/10 text-white backdrop-blur-sm hover:border-white/50 hover:bg-white/20"
-              : "border-silver-300 bg-white text-navy-950 hover:border-brand hover:text-brand"
-          }`}
-        >
-          {mobileOpen ? "Close" : "Menu"}
-        </button>
+        <div className="flex items-center gap-2">
+          <LanguageSelector />
+
+          {/* Mobile menu button */}
+          <button
+            type="button"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className={`rounded-full border px-4 py-2 text-sm font-bold transition lg:hidden ${
+              isTransparent
+                ? "border-white/30 bg-white/10 text-white backdrop-blur-sm hover:border-white/50 hover:bg-white/20"
+                : "border-silver-300 bg-white text-navy-950 hover:border-brand hover:text-brand"
+            }`}
+          >
+            {mobileOpen ? "Close" : "Menu"}
+          </button>
+        </div>
       </div>
 
       {/* Mobile panel */}
