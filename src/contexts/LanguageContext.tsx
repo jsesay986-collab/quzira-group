@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, ReactNode, Suspense } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 
 export type Language = "en" | "fr" | "es" | "de" | "pt" | "ar" | "zh" | "ja" | "ru" | "hi";
@@ -70,7 +70,11 @@ function LanguageProviderInner({ children }: { children: ReactNode }) {
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  return <LanguageProviderInner>{children}</LanguageProviderInner>;
+  return (
+    <Suspense fallback={null}>
+      <LanguageProviderInner>{children}</LanguageProviderInner>
+    </Suspense>
+  );
 }
 
 export function useLanguage() {
