@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { articles } from "@/data/articles";
 import { capabilities, services } from "@/lib/data";
 import { industries } from "@/lib/industries-data";
@@ -17,13 +18,25 @@ export const metadata = createSeoMetadata({
   path: "/",
 });
 
-const steps = [
-  { number: "01", title: "We listen", text: "We learn how your business works, what your customers need and where support would make the biggest difference." },
-  { number: "02", title: "We make a clear plan", text: "Together we agree scope, channels, hours, ownership and how we will review the service." },
-  { number: "03", title: "We keep improving", text: "Our teams share updates, review what is working and adjust as your organisation changes." },
-];
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const [tHero, tHome, tCommon] = await Promise.all([
+    getTranslations({ locale, namespace: "hero" }),
+    getTranslations({ locale, namespace: "home" }),
+    getTranslations({ locale, namespace: "common" }),
+  ]);
 
-export default function Home() {
+  const steps = [
+    { number: tHome("step1"), title: tHome("step1Title"), text: tHome("step1Text") },
+    { number: tHome("step2"), title: tHome("step2Title"), text: tHome("step2Text") },
+    { number: tHome("step3"), title: tHome("step3Title"), text: tHome("step3Text") },
+  ];
+
   return (
     <>
       {/* Hero */}
@@ -44,21 +57,19 @@ export default function Home() {
         <div aria-hidden="true" className="editorial-grid absolute inset-0 opacity-40" />
         <div className={`${wrap} relative flex min-h-[620px] flex-col justify-center py-20 md:min-h-[720px] md:py-28`}>
           <div className="max-w-3xl">
-            <p className="section-kicker text-brand-light animate-rise">Customer experience · Business operations</p>
+            <p className="section-kicker text-brand-light animate-rise">{tHero("kicker")}</p>
             <h1 className="mt-7 font-sans text-[2.6rem] font-bold leading-[1.04] tracking-[-0.045em] sm:text-6xl lg:text-[4.4rem] animate-rise" style={{ "--d": "90ms" } as CSSProperties}>
-              Exceptional Customer Experiences.{" "}
-              <span className="text-brand-light">Smarter Business Operations.</span>
+              {tHero("title")}
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-white/80 md:text-xl md:leading-9 animate-rise" style={{ "--d": "180ms" } as CSSProperties}>
-              We help organisations deliver better customer experiences and
-              operate more efficiently through people, processes and technology.
+              {tHero("subtitle")}
             </p>
             <div className="mt-9 flex flex-wrap gap-3 animate-rise" style={{ "--d": "270ms" } as CSSProperties}>
               <Link href="/services" className={`${btnLight} rounded-full px-7 py-3.5 shadow-lg`}>
-                Explore Our Services <Arrow />
+                {tHero("exploreServices")} <Arrow />
               </Link>
               <Link href="/contact?type=client" className={`${btnPrimary} rounded-full px-7 py-3.5 shadow-lg shadow-brand/25`}>
-                Request a Business Consultation
+                {tHero("requestConsultation")}
               </Link>
             </div>
           </div>
@@ -69,9 +80,9 @@ export default function Home() {
       <section aria-label="Quozira service principles" className="border-b border-silver-200 bg-white">
         <div className={`${wrap} grid gap-5 py-7 sm:grid-cols-3 sm:gap-8 md:py-9`}>
           {[
-            ["Designed around your customers", "Support that reflects the way your customers prefer to connect."],
-            ["Clear from the beginning", "Agreed scope, responsibilities and expectations—written down."],
-            ["Built to keep getting better", "Regular communication and useful reviews keep the work on track."],
+            [tHome("principle1"), tHome("principle1Text")],
+            [tHome("principle2"), tHome("principle2Text")],
+            [tHome("principle3"), tHome("principle3Text")],
           ].map(([title, text]) => (
             <div key={title} className="border-l-2 border-brand pl-4 sm:pl-5">
               <h2 className="font-bold text-navy-950">{title}</h2>
@@ -85,11 +96,11 @@ export default function Home() {
       <section className={`${wrap} py-20 md:py-28`}>
         <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="section-kicker">What we do</p>
-            <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight text-navy-950 md:text-5xl">Four ways we help your organisation perform.</h2>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-ink-soft">From customer conversations to the processes behind them, our services are organised around the needs of your business.</p>
+            <p className="section-kicker">{tHome("whatWeDo")}</p>
+            <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight text-navy-950 md:text-5xl">{tHome("capabilitiesTitle")}</h2>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-ink-soft">{tHome("capabilitiesText")}</p>
           </div>
-          <TextLink href="/services">Explore all services</TextLink>
+          <TextLink href="/services">{tCommon("viewAllServices")}</TextLink>
         </Reveal>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -118,9 +129,9 @@ export default function Home() {
       <section className="bg-silver-50">
         <div className={`${wrap} py-16 md:py-24`}>
           <Reveal className="max-w-2xl">
-            <p className="section-kicker">Services overview</p>
-            <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight text-navy-950 md:text-4xl">Thirteen service areas. One accountable partner.</h2>
-            <p className="mt-4 text-lg leading-8 text-ink-soft">Every engagement is scoped, documented and reviewed with you — choose a service to see how we deliver it.</p>
+            <p className="section-kicker">{tHome("servicesOverview")}</p>
+            <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight text-navy-950 md:text-4xl">{tHome("servicesOverviewTitle")}</h2>
+            <p className="mt-4 text-lg leading-8 text-ink-soft">{tHome("servicesOverviewText")}</p>
           </Reveal>
           <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
@@ -153,17 +164,17 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal className="order-1 lg:order-2">
-            <p className="section-kicker">Why Quozira</p>
-            <h2 className="mt-4 max-w-xl font-sans text-3xl font-bold leading-tight tracking-tight text-navy-950 md:text-5xl">Support that feels like part of your team.</h2>
-            <p className="mt-5 text-lg leading-8 text-ink-soft">We take time to understand your customers, your standards and the details that make your organisation different. Then we build a practical service around them.</p>
+            <p className="section-kicker">{tHome("whyQuozira")}</p>
+            <h2 className="mt-4 max-w-xl font-sans text-3xl font-bold leading-tight tracking-tight text-navy-950 md:text-5xl">{tHome("whyQuoziraTitle")}</h2>
+            <p className="mt-5 text-lg leading-8 text-ink-soft">{tHome("whyQuoziraText")}</p>
             <ul className="mt-7 space-y-4">
               {[
-                "A named point of contact and clear ownership",
-                "A written plan for channels, hours and escalation",
-                "Regular reviews focused on quality and next steps",
+                tHome("benefit1"),
+                tHome("benefit2"),
+                tHome("benefit3"),
               ].map((item) => <li key={item} className="flex gap-3 leading-7 text-navy-900"><span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-pale text-xs font-black text-brand">✓</span>{item}</li>)}
             </ul>
-            <div className="mt-8"><TextLink href="/why-quozira">Why organisations choose Quozira</TextLink></div>
+            <div className="mt-8"><TextLink href="/why-quozira">{tHome("whyQuozira")}</TextLink></div>
           </Reveal>
         </div>
       </section>
@@ -173,11 +184,11 @@ export default function Home() {
         <div className={`${wrap} py-20 md:py-28`}>
           <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <p className="section-kicker">Industry-aware support</p>
-              <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight text-navy-950 md:text-5xl">Different sectors. Different needs. One thoughtful approach.</h2>
-              <p className="mt-5 max-w-xl text-lg leading-8 text-ink-soft">We learn the context, customer expectations and busy periods that shape your industry.</p>
+              <p className="section-kicker">{tHome("industryTitle")}</p>
+              <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight text-navy-950 md:text-5xl">{tHome("industrySubtitle")}</h2>
+              <p className="mt-5 max-w-xl text-lg leading-8 text-ink-soft">{tHome("industryText")}</p>
             </div>
-            <TextLink href="/industries">Explore industries</TextLink>
+            <TextLink href="/industries">{tCommon("viewAllIndustries")}</TextLink>
           </Reveal>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {industries.slice(0, 4).map((industry, index) => (
@@ -202,8 +213,8 @@ export default function Home() {
         <div aria-hidden="true" className="editorial-grid absolute inset-0 opacity-50" />
         <div className={`${wrap} relative py-20 md:py-24`}>
           <Reveal>
-            <p className="section-kicker text-brand-light">Our approach</p>
-            <h2 className="mt-4 max-w-2xl font-sans text-3xl font-bold leading-tight tracking-tight md:text-5xl">A good partnership is built one clear step at a time.</h2>
+            <p className="section-kicker text-brand-light">{tHome("approachTitle")}</p>
+            <h2 className="mt-4 max-w-2xl font-sans text-3xl font-bold leading-tight tracking-tight md:text-5xl">{tHome("approachSubtitle")}</h2>
           </Reveal>
           <ol className="mt-12 grid gap-4 md:grid-cols-3">
             {steps.map((step, index) => (
@@ -221,14 +232,14 @@ export default function Home() {
       <section className={`${wrap} py-20 md:py-28`}>
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
-            <p className="section-kicker">Technology and innovation</p>
-            <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight text-navy-950 md:text-4xl">Practical technology, with people at the centre.</h2>
-            <p className="mt-5 text-lg leading-8 text-ink-soft">We help you choose, set up and introduce tools that fit your size and workflow — including carefully scoped AI assistance for routine work, always with human review and clear escalation.</p>
+            <p className="section-kicker">{tHome("techTitle")}</p>
+            <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight text-navy-950 md:text-4xl">{tHome("techSubtitle")}</h2>
+            <p className="mt-5 text-lg leading-8 text-ink-soft">{tHome("techText")}</p>
             <ul className="mt-6 space-y-3">
               {[
-                "CRM and workflow set-up that fits how you already work",
-                "Automation limited to routine tasks, with people handling the rest",
-                "Careful introduction so teams and customers stay comfortable",
+                tHome("techBenefit1"),
+                tHome("techBenefit2"),
+                tHome("techBenefit3"),
               ].map((item) => (
                 <li key={item} className="flex gap-3 leading-7 text-navy-900">
                   <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-pale text-xs font-black text-brand">✓</span>
@@ -253,10 +264,10 @@ export default function Home() {
         <div className={`${wrap} py-20 md:py-28`}>
           <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="section-kicker">Latest insights</p>
-              <h2 className="mt-4 font-sans text-3xl font-bold tracking-tight text-navy-950 md:text-5xl">Practical insights, worth your time.</h2>
+              <p className="section-kicker">{tHome("insightsTitle")}</p>
+              <h2 className="mt-4 font-sans text-3xl font-bold tracking-tight text-navy-950 md:text-5xl">{tHome("insightsSubtitle")}</h2>
             </div>
-            <TextLink href="/insights">Visit the insights hub</TextLink>
+            <TextLink href="/insights">{tHome("visitInsights")}</TextLink>
           </Reveal>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {articles.slice(0, 3).map((article, index) => (
@@ -281,11 +292,11 @@ export default function Home() {
         <div aria-hidden="true" className="editorial-grid absolute inset-0 opacity-30" />
         <div className={`${wrap} relative flex flex-col items-start justify-between gap-8 py-16 md:flex-row md:items-center md:py-20`}>
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/70">Let&apos;s make service simpler</p>
-            <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight md:text-4xl">Tell us where your team could use a little more support.</h2>
-            <p className="mt-4 max-w-xl leading-7 text-white/80">We will listen, ask the right questions and help you explore a practical next step.</p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/70">{tHome("ctaTitle")}</p>
+            <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight md:text-4xl">{tHome("ctaSubtitle")}</h2>
+            <p className="mt-4 max-w-xl leading-7 text-white/80">{tHome("ctaText")}</p>
           </div>
-          <Link href="/contact?type=client" className={`${btnLight} shrink-0 rounded-full px-7 py-3.5 shadow-xl`}>Request a Business Consultation <Arrow /></Link>
+          <Link href="/contact?type=client" className={`${btnLight} shrink-0 rounded-full px-7 py-3.5 shadow-xl`}>{tHero("requestConsultation")} <Arrow /></Link>
         </div>
       </section>
     </>

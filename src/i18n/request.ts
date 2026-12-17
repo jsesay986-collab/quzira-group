@@ -2,8 +2,9 @@ import { getRequestConfig } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { locales } from "./config";
 
-export default getRequestConfig(async ({ locale }) => {
-  if (!locale || !locales.includes(locale as any)) notFound();
+export default getRequestConfig(async ({ requestLocale }) => {
+  const locale = await requestLocale;
+  if (!locale || !locales.some((supportedLocale) => supportedLocale === locale)) notFound();
 
   return {
     locale,

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { capabilities, services } from "@/lib/data";
 import { industries } from "@/lib/industries-data";
 import { wrap } from "@/lib/ui";
@@ -29,13 +30,15 @@ function Chevron({ open }: { open: boolean }) {
 }
 
 const plainLinks = [
-  { label: "Why Quozira", href: "/why-quozira" },
-  { label: "Careers", href: "/careers" },
-  { label: "Insights", href: "/insights" },
-  { label: "Contact", href: "/contact" },
-];
+  { label: "whyQuozira", href: "/why-quozira" },
+  { label: "careers", href: "/careers" },
+  { label: "insights", href: "/insights" },
+  { label: "contact", href: "/contact" },
+] as const;
 
 export default function Header() {
+  const tCommon = useTranslations("common");
+  const tNav = useTranslations("nav");
   const pathname = usePathname();
   const [open, setOpen] = useState<MenuId | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -133,13 +136,13 @@ export default function Header() {
           <ul className="flex items-center gap-3 text-[13px] font-semibold xl:gap-5 xl:text-sm">
             <li>
               <Link href="/" onClick={close} className={linkClass("/")}>
-                Home
+                {tCommon("home")}
               </Link>
             </li>
 
             <li>
               <Link href="/about" onClick={close} className={linkClass("/about")}>
-                About Us
+                {tCommon("about")}
               </Link>
             </li>
 
@@ -160,7 +163,7 @@ export default function Header() {
                       : `hover:text-brand ${open === id ? "text-brand" : "text-navy-900"}`
                   }`}
                 >
-                  {id === "services" ? "Services" : "Industries"}
+                  {id === "services" ? tCommon("services") : tCommon("industries")}
                   <Chevron open={open === id} />
                 </button>
 
@@ -207,7 +210,7 @@ export default function Header() {
                               onClick={close}
                               className="text-sm font-semibold text-brand hover:text-brand-dark"
                             >
-                              View all services →
+                              {tCommon("viewAllServices")} →
                             </Link>
                           </div>
                         </div>
@@ -237,7 +240,7 @@ export default function Header() {
                               onClick={close}
                               className="text-sm font-semibold text-brand hover:text-brand-dark"
                             >
-                              View all industries →
+                              {tCommon("viewAllIndustries")} →
                             </Link>
                           </div>
                         </div>
@@ -251,20 +254,20 @@ export default function Header() {
             {plainLinks.map((l) => (
               <li key={l.href} className={l.href === "/insights" ? "hidden xl:block" : undefined}>
                 <Link href={l.href} onClick={close} className={linkClass(l.href)}>
-                  {l.label}
+                  {tCommon(l.label)}
                 </Link>
               </li>
             ))}
 
             <li className="hidden xl:block">
               <Link href="/management" onClick={close} className={linkClass("/management")}>
-                Management
+                {tCommon("management")}
               </Link>
             </li>
 
             <li className="hidden xl:block">
               <Link href="/projects" onClick={close} className={linkClass("/projects")}>
-                Projects
+                {tCommon("projects")}
               </Link>
             </li>
           </ul>
@@ -279,7 +282,7 @@ export default function Header() {
               : "bg-brand text-white shadow-brand/20 hover:bg-brand-dark"
           }`}
         >
-          Request a consultation
+          {tCommon("requestConsultation")}
         </Link>
 
         <div className="flex items-center gap-2">
@@ -297,7 +300,7 @@ export default function Header() {
                 : "border-silver-300 bg-white text-navy-950 hover:border-brand hover:text-brand"
             }`}
           >
-            {mobileOpen ? "Close" : "Menu"}
+            {mobileOpen ? tNav("close") : tNav("menu")}
           </button>
         </div>
       </div>
@@ -311,19 +314,19 @@ export default function Header() {
           <ul className={`${wrap} divide-y divide-silver-200 py-2`}>
             <li>
               <Link href="/" onClick={close} className="block py-4 font-medium">
-                Home
+                {tCommon("home")}
               </Link>
             </li>
 
             <li>
               <Link href="/about" onClick={close} className="block py-4 font-medium">
-                About Us
+                {tCommon("about")}
               </Link>
             </li>
 
             <li>
               <details>
-                <summary className="cursor-pointer list-none py-4 font-semibold">Services</summary>
+                <summary className="cursor-pointer list-none py-4 font-semibold">{tCommon("services")}</summary>
                 <ul className="space-y-3 pb-4 pl-4">
                   {services.map((s) => (
                     <li key={s.slug}>
@@ -334,7 +337,7 @@ export default function Header() {
                   ))}
                   <li>
                     <Link href="/services" onClick={close} className="font-semibold text-brand">
-                      View all services
+                      {tCommon("viewAllServices")}
                     </Link>
                   </li>
                 </ul>
@@ -343,7 +346,7 @@ export default function Header() {
 
             <li>
               <details>
-                <summary className="cursor-pointer list-none py-4 font-semibold">Industries</summary>
+                <summary className="cursor-pointer list-none py-4 font-semibold">{tCommon("industries")}</summary>
                 <ul className="space-y-3 pb-4 pl-4">
                   {industries.map((i) => (
                     <li key={i.slug}>
@@ -354,7 +357,7 @@ export default function Header() {
                   ))}
                   <li>
                     <Link href="/industries" onClick={close} className="font-semibold text-brand">
-                      View all industries
+                      {tCommon("viewAllIndustries")}
                     </Link>
                   </li>
                 </ul>
@@ -364,14 +367,14 @@ export default function Header() {
             {plainLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} onClick={close} className="block py-4 font-medium">
-                  {l.label}
+                  {tCommon(l.label)}
                 </Link>
               </li>
             ))}
 
             <li><Link href="/careers" onClick={close} className="block py-4 font-medium">Careers</Link></li>
-            <li><Link href="/management" onClick={close} className="block py-4 font-medium">Management</Link></li>
-            <li><Link href="/projects" onClick={close} className="block py-4 font-medium">Projects</Link></li>
+            <li><Link href="/management" onClick={close} className="block py-4 font-medium">{tCommon("management")}</Link></li>
+            <li><Link href="/projects" onClick={close} className="block py-4 font-medium">{tCommon("projects")}</Link></li>
 
             <li className="py-4">
               <Link
@@ -379,7 +382,7 @@ export default function Header() {
                 onClick={close}
                 className="block rounded-full bg-brand px-6 py-3 text-center font-semibold text-white"
               >
-                Request a consultation
+                {tCommon("requestConsultation")}
               </Link>
             </li>
           </ul>
