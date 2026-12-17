@@ -1,6 +1,8 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import { createContext, useContext, ReactNode } from "react";
+import { useLocale } from "next-intl";
+import { useRouter, usePathname } from "next/navigation";
 
 export type Language = "en" | "fr" | "es" | "de" | "pt" | "ar" | "zh" | "ja" | "ru" | "hi";
 
@@ -25,26 +27,22 @@ type LanguageContextType = {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>("en");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const saved = localStorage.getItem("preferred-language") as Language;
-    if (saved && languages.find((l) => l.code === saved)) {
-      setLanguageState(saved);
-      document.documentElement.lang = saved;
-    }
-  }, []);
+  const locale = useLocale() as Language;
+  const router = useRouter();
+  const pathname = usePathname();
 
   const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
     localStorage.setItem("preferred-language", lang);
-    document.documentElement.lang = lang;
+    
+    const segments = pathname.split("/");
+    segments[1] = lang;
+    const newPath = segments.join("/");
+    
+    router.push(newPath);
   };
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage }}>
+    <LanguageContext.Provider value={{ language: locale, setLanguage }}>
       {children}
     </LanguageContext.Provider>
   );
