@@ -41,8 +41,8 @@ export function Footer() {
               <Image
                 src="/quozira-logo.png"
                 alt="Quozira"
-                width={2048}
-                height={768}
+                width={1775}
+                height={596}
                 className="h-12 w-auto"
               />
             </Link>

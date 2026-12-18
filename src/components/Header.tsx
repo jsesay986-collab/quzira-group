@@ -123,8 +123,8 @@ export default function Header() {
             <Image
               src="/quozira-logo.png"
               alt="Quozira"
-              width={2048}
-              height={768}
+              width={1775}
+              height={596}
               loading="eager"
               className="h-12 w-auto sm:h-[3.25rem]"
             />
