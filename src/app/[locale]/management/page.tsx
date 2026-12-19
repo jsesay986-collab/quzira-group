@@ -13,7 +13,7 @@ export async function generateMetadata({
   return createSeoMetadata({
     title: "Management",
     description:
-      "Learn how Quozira organises responsibilities, supports service teams and maintains consistent delivery standards.",
+      "See how Quozira organises customer service outsourcing, BPO operations, quality assurance and team responsibilities for organisations in Senegal and across Africa.",
     path: "/management",
     locale,
   });
@@ -23,17 +23,17 @@ const departments = [
   {
     title: "Leadership",
     description:
-      "Sets the company's direction and priorities and takes responsibility for overall performance.",
+      "Sets service direction and priorities, and takes responsibility for overall performance.",
   },
   {
     title: "Customer experience",
     description:
-      "Supports service delivery, client relationships and a positive customer experience.",
+      "Coordinates customer care, client relationships and agreed support channels.",
   },
   {
     title: "Business operations",
     description:
-      "Coordinates day-to-day activities, operational processes and service delivery.",
+      "Runs scoped back-office and BPO processes to documented procedures and service standards.",
   },
   {
     title: "People and workforce",
@@ -43,7 +43,7 @@ const departments = [
   {
     title: "Quality assurance",
     description:
-      "Maintains service standards, reviews customer interactions and identifies improvements.",
+      "Reviews interactions and operational outcomes against agreed service standards, then identifies improvements.",
   },
   {
     title: "Technology",
@@ -82,19 +82,20 @@ export default function ManagementPage() {
       <PageHero
         crumbs={[{ label: "Management" }]}
         eyebrow="How we work"
-        title="Clear responsibilities. Capable teams. Consistent quality."
-        text="Reliable service starts with thoughtful organisation. These are the responsibilities and principles that guide how Quozira works."
+        title="Clear accountability for customer service and BPO."
+        text="Reliable customer service and business process outsourcing start with defined ownership. Quozira connects leadership, service teams, back-office operations and quality review through agreed responsibilities."
         image={PHOTOS.band}
       />
 
       <section className={`${wrap} py-16 md:py-24`}>
         <div className="max-w-2xl">
           <h2 className="font-sans text-3xl font-bold tracking-tight text-navy-950 md:text-4xl">
-            The teams behind our service
+            The people and functions behind service delivery
           </h2>
           <p className="mt-5 text-lg leading-8 text-ink-soft">
-            Each area has a clear role in supporting our clients, our people
-            and the quality of the work we deliver.
+            Each function supports a clear part of the customer service and
+            BPO lifecycle, from onboarding and day-to-day operations to quality
+            review and continuous improvement.
           </p>
         </div>
 
@@ -139,8 +140,7 @@ export default function ManagementPage() {
         >
           <div className="max-w-xl">
             <h2 className="font-serif text-2xl font-semibold leading-snug text-navy-950 md:text-3xl">
-              Good service comes from people, systems and processes working
-              together.
+              People, systems and processes keep service dependable.
             </h2>
             <Link
               href="/why-quozira"
@@ -153,7 +153,7 @@ export default function ManagementPage() {
             href="/contact"
             className="rounded-md bg-brand px-7 py-3.5 font-semibold text-white transition hover:bg-brand-dark"
           >
-            Talk to our team
+            Discuss BPO or customer service
           </Link>
         </div>
       </section>

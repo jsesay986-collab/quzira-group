@@ -2,14 +2,14 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { articles } from "@/data/articles";
-import { capabilities, services } from "@/lib/data";
+import { capabilities, services, SITE } from "@/lib/data";
 import { industries } from "@/lib/industries-data";
 import { CAPABILITY_IMAGES, PHOTOS, SERVICE_IMAGES } from "@/lib/photos";
 import { btnLight, btnPrimary, wrap } from "@/lib/ui";
 import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
 import { Arrow, TextLink } from "@/components/ui";
-import { createSeoMetadata } from "@/lib/seo";
+import { createSeoMetadata, localizedSitePath } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -18,9 +18,9 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   return createSeoMetadata({
-    title: "Customer Experience and BPO Services in Africa",
+    title: "Customer Service Outsourcing and BPO in Africa",
     description:
-      "Quozira provides business process outsourcing, customer care and back-office support for organisations in Senegal and across Africa.",
+      "QUOZIRA provides customer service outsourcing, call centre services and back-office BPO for organisations in Senegal and across Africa.",
     path: "/",
     locale,
   });
@@ -33,6 +33,7 @@ export default async function Home({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const route = (path: string) => localizedSitePath(locale, path);
   const [tHero, tHome, tCommon] = await Promise.all([
     getTranslations({ locale, namespace: "hero" }),
     getTranslations({ locale, namespace: "home" }),
@@ -73,13 +74,22 @@ export default async function Home({
               {tHero("subtitle")}
             </p>
             <div className="mt-9 flex flex-wrap gap-3 animate-rise" style={{ "--d": "270ms" } as CSSProperties}>
-              <Link href="/services" className={`${btnLight} rounded-full px-7 py-3.5 shadow-lg`}>
+              <Link href={route("/services/business-process-outsourcing")} className={`${btnLight} rounded-full px-7 py-3.5 shadow-lg`}>
                 {tHero("exploreServices")} <Arrow />
               </Link>
-              <Link href="/contact?type=client" className={`${btnPrimary} rounded-full px-7 py-3.5 shadow-lg shadow-brand/25`}>
+              <Link href={route("/contact?type=client")} className={`${btnPrimary} rounded-full px-7 py-3.5 shadow-lg shadow-brand/25`}>
                 {tHero("requestConsultation")}
               </Link>
             </div>
+            <p className="mt-5 text-sm text-white/75">
+              {tCommon("contact")}:{" "}
+              <a
+                href={`mailto:${SITE.businessEmail}`}
+                className="font-semibold text-white underline underline-offset-4 transition hover:text-brand-light"
+              >
+                {SITE.businessEmail}
+              </a>
+            </p>
           </div>
         </div>
       </section>
@@ -108,7 +118,7 @@ export default async function Home({
             <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight text-navy-950 md:text-5xl">{tHome("capabilitiesTitle")}</h2>
             <p className="mt-5 max-w-xl text-lg leading-8 text-ink-soft">{tHome("capabilitiesText")}</p>
           </div>
-          <TextLink href="/services">{tCommon("viewAllServices")}</TextLink>
+          <TextLink href={route("/services")}>{tCommon("viewAllServices")}</TextLink>
         </Reveal>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -123,7 +133,7 @@ export default async function Home({
                   <p className="mt-3 flex-1 text-sm leading-6 text-ink-soft">{capability.text}</p>
                   <ul className="mt-5 space-y-2 border-t border-silver-200 pt-4">
                     {capabilityServices.slice(0, 3).map((service) => (
-                      <li key={service.slug}><Link className="group/link inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-brand-dark" href={`/services/${service.slug}`}>{service.title}<Arrow className="h-3.5 w-3.5" /></Link></li>
+                      <li key={service.slug}><Link className="group/link inline-flex items-center gap-2 text-sm font-semibold text-brand hover:text-brand-dark" href={route(`/services/${service.slug}`)}>{service.title}<Arrow className="h-3.5 w-3.5" /></Link></li>
                     ))}
                   </ul>
                 </div>
@@ -144,7 +154,7 @@ export default async function Home({
           <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <Reveal key={service.slug}>
-                <Link href={`/services/${service.slug}`} className="group flex items-start gap-4">
+                <Link href={route(`/services/${service.slug}`)} className="group flex items-start gap-4">
                   <Photo photo={SERVICE_IMAGES[service.slug] ?? PHOTOS.band} sizes="96px" className="h-16 w-16 shrink-0 rounded-xl" />
                   <span>
                     <span className="flex items-center gap-2 font-bold text-navy-950 transition-colors group-hover:text-brand">
@@ -182,7 +192,11 @@ export default async function Home({
                 tHome("benefit3"),
               ].map((item) => <li key={item} className="flex gap-3 leading-7 text-navy-900"><span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-pale text-xs font-black text-brand">✓</span>{item}</li>)}
             </ul>
-            <div className="mt-8"><TextLink href="/why-quozira">{tHome("whyQuozira")}</TextLink></div>
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+              <TextLink href={route("/why-quozira")}>{tHome("whyQuozira")}</TextLink>
+              <TextLink href={route("/about")}>{tCommon("about")}</TextLink>
+              <TextLink href={route("/management")}>{tCommon("management")}</TextLink>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -196,13 +210,13 @@ export default async function Home({
               <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight text-navy-950 md:text-5xl">{tHome("industrySubtitle")}</h2>
               <p className="mt-5 max-w-xl text-lg leading-8 text-ink-soft">{tHome("industryText")}</p>
             </div>
-            <TextLink href="/industries">{tCommon("viewAllIndustries")}</TextLink>
+            <TextLink href={route("/industries")}>{tCommon("viewAllIndustries")}</TextLink>
           </Reveal>
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {industries.slice(0, 4).map((industry, index) => (
               <li key={industry.slug}>
                 <Reveal delay={index * 60}>
-                  <Link href={`/industries/${industry.slug}`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-silver-200 bg-white transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_20px_50px_rgba(8,21,47,.1)]">
+                  <Link href={route(`/industries/${industry.slug}`)} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-silver-200 bg-white transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_20px_50px_rgba(8,21,47,.1)]">
                     <Photo photo={industry.image} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 100vw" className="aspect-[16/10] w-full transition-transform duration-500 group-hover:scale-[1.03]" />
                     <div className="flex flex-1 flex-col p-5">
                       <span className="text-xs font-bold tracking-[0.16em] text-brand">0{index + 1}</span>
@@ -256,8 +270,8 @@ export default async function Home({
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-6">
-              <TextLink href="/services/digital-solutions">Digital solutions</TextLink>
-              <TextLink href="/services/ai-assisted-customer-service">AI-assisted customer service</TextLink>
+              <TextLink href={route("/services/digital-solutions")}>Digital solutions</TextLink>
+              <TextLink href={route("/services/ai-assisted-customer-service")}>AI-assisted customer service</TextLink>
             </div>
           </Reveal>
           <Reveal className="grid gap-4 sm:grid-cols-2">
@@ -275,12 +289,12 @@ export default async function Home({
               <p className="section-kicker">{tHome("insightsTitle")}</p>
               <h2 className="mt-4 font-sans text-3xl font-bold tracking-tight text-navy-950 md:text-5xl">{tHome("insightsSubtitle")}</h2>
             </div>
-            <TextLink href="/insights">{tHome("visitInsights")}</TextLink>
+            <TextLink href={route("/insights")}>{tHome("visitInsights")}</TextLink>
           </Reveal>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {articles.slice(0, 3).map((article, index) => (
               <Reveal key={article.slug} delay={index * 70}>
-                <Link href={`/insights/${article.slug}`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-silver-200 bg-white transition hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(8,21,47,.1)]">
+                <Link href={route(`/insights/${article.slug}`)} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-silver-200 bg-white transition hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(8,21,47,.1)]">
                   <Photo photo={PHOTOS.editorial[index]} sizes="(min-width: 768px) 30vw, 100vw" className="aspect-[16/9] w-full transition duration-500 group-hover:scale-[1.02]" />
                   <div className="flex flex-1 flex-col p-6 md:p-7">
                     <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand">{article.category}<span className="mx-2 text-silver-500">·</span><span className="text-ink-soft">{article.date}</span></p>
@@ -304,7 +318,7 @@ export default async function Home({
             <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight md:text-4xl">{tHome("ctaSubtitle")}</h2>
             <p className="mt-4 max-w-xl leading-7 text-white/80">{tHome("ctaText")}</p>
           </div>
-          <Link href="/contact?type=client" className={`${btnLight} shrink-0 rounded-full px-7 py-3.5 shadow-xl`}>{tHero("requestConsultation")} <Arrow /></Link>
+          <Link href={route("/contact?type=client")} className={`${btnLight} shrink-0 rounded-full px-7 py-3.5 shadow-xl`}>{tHero("requestConsultation")} <Arrow /></Link>
         </div>
       </section>
     </>

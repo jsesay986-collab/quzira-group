@@ -1,5 +1,5 @@
 export const SITE = {
-  name: "Quozira",
+  name: "QUOZIRA",
   email: "info@quozira.com",
   businessEmail: "business@quozira.com",
   supportEmail: "support@quozira.com",
@@ -48,25 +48,6 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "customer-experience",
-    title: "Customer experience management",
-    capability: "engage",
-    summary: "Understand how customers experience your service and improve it step by step.",
-    intro:
-      "Good service is more than answering questions quickly. We look at the whole journey, from first contact to resolution, and help you find the points where customers lose patience or trust.",
-    offerings: [
-      "Customer engagement and relationship support",
-      "Customer satisfaction monitoring",
-      "Complaint resolution and escalation",
-      "Feedback collection and retention support",
-    ],
-    benefits: [
-      "A clearer picture of where customers get stuck",
-      "Practical recommendations, prioritised by impact",
-      "Feedback that reaches the people who can act on it",
-    ],
-  },
-  {
     slug: "business-process-outsourcing",
     title: "Business Process Outsourcing (BPO)",
     capability: "operate",
@@ -83,6 +64,25 @@ export const services: Service[] = [
       "Processes delivered to agreed quality standards",
       "Support capacity reviewed as your workload changes",
       "Clear escalation routes and service reporting",
+    ],
+  },
+  {
+    slug: "customer-experience",
+    title: "Customer experience management",
+    capability: "engage",
+    summary: "Understand how customers experience your service and improve it step by step.",
+    intro:
+      "Good service is more than answering questions quickly. We look at the whole journey, from first contact to resolution, and help you find the points where customers lose patience or trust.",
+    offerings: [
+      "Customer engagement and relationship support",
+      "Customer satisfaction monitoring",
+      "Complaint resolution and escalation",
+      "Feedback collection and retention support",
+    ],
+    benefits: [
+      "A clearer picture of where customers get stuck",
+      "Practical recommendations, prioritised by impact",
+      "Feedback that reaches the people who can act on it",
     ],
   },
   {

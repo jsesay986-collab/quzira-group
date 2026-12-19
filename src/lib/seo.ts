@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { defaultLocale, locales } from "@/i18n/config";
 
 export const SITE_URL = "https://www.quozira.com";
-export const SITE_NAME = "Quozira";
+export const SITE_NAME = "QUOZIRA";
 export const SITE_DESCRIPTION =
-  "Quozira provides business process outsourcing, customer service and back-office support for organisations in Senegal and across Africa.";
+  "QUOZIRA provides customer service outsourcing, call centre services and back-office business process outsourcing (BPO) for organisations in Senegal and across Africa.";
 export const SOCIAL_IMAGE = "/quozira-social.jpg";
 
 export function absoluteSiteUrl(path: string): string {

@@ -35,12 +35,12 @@ export function Footer() {
           <div className="max-w-sm">
             <Link
               href="/"
-              aria-label="Quozira home"
+              aria-label="QUOZIRA home"
               className="inline-flex items-center rounded-lg bg-white p-1.5"
             >
               <Image
                 src="/quozira-logo.png"
-                alt="Quozira"
+                alt="QUOZIRA"
                 width={1775}
                 height={596}
                 className="h-12 w-auto"

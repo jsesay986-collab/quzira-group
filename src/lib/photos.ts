@@ -5,8 +5,8 @@ export type SitePhoto = { src: string; alt: string };
 
 export const PHOTOS = {
   hero: {
-    src: "/images/hero/contact-centre.jpg",
-    alt: "Customer support agents wearing headsets in a modern contact centre",
+    src: "/images/services/business-process-outsourcing.jpg",
+    alt: "Black African business professional reviewing back-office documents at work",
   },
   team: {
     src: "/images/about/team-meeting.jpg",
@@ -52,8 +52,8 @@ export const SERVICE_IMAGES: Record<string, SitePhoto> = {
     alt: "A customer support professional handling an enquiry by phone",
   },
   "business-process-outsourcing": {
-    src: "/images/services/business-process-outsourcing.jpg",
-    alt: "A back-office professional processing documents and data at a desk",
+    src: "/images/hero/contact-centre.jpg",
+    alt: "Customer support agents working together in a modern contact centre",
   },
   "workforce-operations": {
     src: "/images/services/workforce-operations.jpg",

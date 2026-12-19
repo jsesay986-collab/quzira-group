@@ -18,7 +18,7 @@ The production canonical origin is `https://www.quozira.com`. Page metadata, can
 
 To enable Google Analytics 4, copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_GA_ID` to your actual GA4 Measurement ID. Leave it empty to keep Analytics disabled. Configure the same variable in your hosting provider when deploying, and confirm any required user-consent setup before collecting analytics.
 
-For Google Search Console's HTML verification method, set `GOOGLE_SITE_VERIFICATION` to the token Search Console provides. No token is included by default. Domain-property DNS verification must be completed with your DNS provider; this project does not modify DNS.
+For Google Search Console's HTML verification method, set `GOOGLE_SITE_VERIFICATION` to the token Search Console provides. For Microsoft Bing Webmaster Tools, set `BING_SITE_VERIFICATION` to the value from its HTML meta-tag verification method; the app renders it as `msvalidate.01`. No verification tokens are included by default. Domain-property DNS verification must be completed with your DNS provider; this project does not modify DNS. Submit `https://www.quozira.com/sitemap.xml` in both search-console dashboards after deployment.
 
 ## Quozira chatbot and email inquiries
 

@@ -4,8 +4,8 @@ import { SITE_DESCRIPTION, localizedSitePath } from "@/lib/seo";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Quozira",
-    short_name: "Quozira",
+    name: "QUOZIRA",
+    short_name: "QUOZIRA",
     description: SITE_DESCRIPTION,
     start_url: localizedSitePath(defaultLocale, "/"),
     scope: "/",

@@ -36,6 +36,15 @@ const manrope = Manrope({
   display: "swap",
 });
 
+const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+const bingSiteVerification = process.env.BING_SITE_VERIFICATION?.trim();
+const siteVerification: NonNullable<Metadata["verification"]> = {
+  ...(googleSiteVerification ? { google: googleSiteVerification } : {}),
+  ...(bingSiteVerification
+    ? { other: { "msvalidate.01": bingSiteVerification } }
+    : {}),
+};
+
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
@@ -44,11 +53,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Business Process Outsourcing and Customer Support in Africa",
-    template: "%s | Quozira",
+    template: "%s | QUOZIRA",
   },
   description: SITE_DESCRIPTION,
   openGraph: {
-    title: "Business Process Outsourcing and Customer Support in Africa | Quozira",
+    title: "Business Process Outsourcing and Customer Support in Africa | QUOZIRA",
     description: SITE_DESCRIPTION,
     url: absoluteSiteUrl(localizedSitePath(defaultLocale, "/")),
     siteName: SITE_NAME,
@@ -64,7 +73,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Business Process Outsourcing and Customer Support in Africa | Quozira",
+    title: "Business Process Outsourcing and Customer Support in Africa | QUOZIRA",
     description: SITE_DESCRIPTION,
     images: [SOCIAL_IMAGE],
   },
@@ -79,9 +88,7 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  ...(process.env.GOOGLE_SITE_VERIFICATION
-    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
-    : {}),
+  ...(Object.keys(siteVerification).length ? { verification: siteVerification } : {}),
 };
 
 export default async function LocaleLayout({
@@ -114,8 +121,8 @@ export default async function LocaleLayout({
                     "@type": "Organization",
                     "@id": `${SITE_URL}/#organization`,
                     name: SITE_NAME,
-                    alternateName: "QUOZIRA",
-                    url: absoluteSiteUrl(localizedSitePath(defaultLocale, "/")),
+                    alternateName: "Quozira",
+                    url: SITE_URL,
                     description: SITE_DESCRIPTION,
                     slogan: "Building a Better Tomorrow Together",
                     areaServed: [

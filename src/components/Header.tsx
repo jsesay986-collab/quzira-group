@@ -41,6 +41,14 @@ export default function Header() {
   const tCommon = useTranslations("common");
   const tNav = useTranslations("nav");
   const pathname = usePathname();
+  const localePrefix = `/${locale}`;
+  const localizedPathname =
+    pathname === localePrefix
+      ? "/"
+      : pathname.startsWith(`${localePrefix}/`)
+        ? pathname.slice(localePrefix.length)
+        : pathname;
+  const route = (href: string) => `/${locale}${href === "/" ? "" : href}`;
   const [open, setOpen] = useState<MenuId | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -96,9 +104,11 @@ export default function Header() {
   }
 
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+    href === "/"
+      ? localizedPathname === "/"
+      : localizedPathname === href || localizedPathname.startsWith(`${href}/`);
 
-  const isHome = pathname === "/";
+  const isHome = localizedPathname === "/";
   const isTransparent = isHome && !scrolled;
 
   const linkClass = (href: string) => {
@@ -119,11 +129,11 @@ export default function Header() {
       className={headerClass}
     >
       <div className={`${wrap} flex items-center justify-between py-3.5`}>
-        <Link href="/" onClick={close} aria-label="Quozira home" className="inline-flex items-center">
+        <Link href={route("/")} onClick={close} aria-label="QUOZIRA home" className="inline-flex items-center">
           <div className={`rounded-lg p-1.5 transition-colors ${isTransparent ? "bg-white/10 backdrop-blur-sm" : "bg-white"}`}>
             <Image
               src="/quozira-logo.png"
-              alt="Quozira"
+              alt="QUOZIRA"
               width={1775}
               height={596}
               loading="eager"
@@ -136,13 +146,13 @@ export default function Header() {
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-3 text-[13px] font-semibold xl:gap-5 xl:text-sm">
             <li>
-              <Link href="/" onClick={close} className={linkClass("/")}>
+              <Link href={route("/")} onClick={close} className={linkClass("/")}>
                 {tCommon("home")}
               </Link>
             </li>
 
             <li>
-              <Link href="/about" onClick={close} className={linkClass("/about")}>
+              <Link href={route("/about")} onClick={close} className={linkClass("/about")}>
                 {tCommon("about")}
               </Link>
             </li>
@@ -179,7 +189,7 @@ export default function Header() {
                           {capabilities.map((c) => (
                             <div key={c.id}>
                               <Link
-                                href={`/services#${c.id}`}
+                                href={route(`/services#${c.id}`)}
                                 onClick={close}
                                 className="font-semibold hover:text-brand"
                               >
@@ -222,7 +232,7 @@ export default function Header() {
                           {industries.map((i) => (
                             <li key={i.slug}>
                               <Link
-                                href={`/industries/${i.slug}`}
+                                href={route(`/industries/${i.slug}`)}
                                 onClick={close}
                                 className="block rounded-md p-2 hover:bg-mist"
                               >
@@ -237,7 +247,7 @@ export default function Header() {
                         <div className="border-t border-silver-200 bg-silver-50">
                           <div className={`${wrap} py-4`}>
                             <Link
-                              href="/industries"
+                              href={route("/industries")}
                               onClick={close}
                               className="text-sm font-semibold text-brand hover:text-brand-dark"
                             >
@@ -254,20 +264,20 @@ export default function Header() {
 
             {plainLinks.map((l) => (
               <li key={l.href} className={l.href === "/insights" ? "hidden xl:block" : undefined}>
-                <Link href={l.href} onClick={close} className={linkClass(l.href)}>
+                <Link href={route(l.href)} onClick={close} className={linkClass(l.href)}>
                   {tCommon(l.label)}
                 </Link>
               </li>
             ))}
 
             <li className="hidden xl:block">
-              <Link href="/management" onClick={close} className={linkClass("/management")}>
+              <Link href={route("/management")} onClick={close} className={linkClass("/management")}>
                 {tCommon("management")}
               </Link>
             </li>
 
             <li className="hidden xl:block">
-              <Link href="/projects" onClick={close} className={linkClass("/projects")}>
+              <Link href={route("/projects")} onClick={close} className={linkClass("/projects")}>
                 {tCommon("projects")}
               </Link>
             </li>
@@ -275,7 +285,7 @@ export default function Header() {
         </nav>
 
         <Link
-          href="/contact?type=client"
+          href={route("/contact?type=client")}
           onClick={close}
           className={`hidden shrink-0 rounded-full px-4 py-2.5 text-[13px] font-bold shadow-lg transition hover:-translate-y-0.5 xl:px-5 xl:text-sm ${
             isTransparent
@@ -314,13 +324,13 @@ export default function Header() {
         >
           <ul className={`${wrap} divide-y divide-silver-200 py-2`}>
             <li>
-              <Link href="/" onClick={close} className="block py-4 font-medium">
+              <Link href={route("/")} onClick={close} className="block py-4 font-medium">
                 {tCommon("home")}
               </Link>
             </li>
 
             <li>
-              <Link href="/about" onClick={close} className="block py-4 font-medium">
+              <Link href={route("/about")} onClick={close} className="block py-4 font-medium">
                 {tCommon("about")}
               </Link>
             </li>
@@ -331,13 +341,13 @@ export default function Header() {
                 <ul className="space-y-3 pb-4 pl-4">
                   {services.map((s) => (
                     <li key={s.slug}>
-                      <Link href={`/${locale}/services/${s.slug}`} onClick={close} className="text-ink-soft">
+                      <Link href={route(`/services/${s.slug}`)} onClick={close} className="text-ink-soft">
                         {s.title}
                       </Link>
                     </li>
                   ))}
                   <li>
-                    <Link href={`/${locale}/services`} onClick={close} className="font-semibold text-brand">
+                    <Link href={route("/services")} onClick={close} className="font-semibold text-brand">
                       {tCommon("viewAllServices")}
                     </Link>
                   </li>
@@ -351,13 +361,13 @@ export default function Header() {
                 <ul className="space-y-3 pb-4 pl-4">
                   {industries.map((i) => (
                     <li key={i.slug}>
-                      <Link href={`/industries/${i.slug}`} onClick={close} className="text-ink-soft">
+                      <Link href={route(`/industries/${i.slug}`)} onClick={close} className="text-ink-soft">
                         {i.title}
                       </Link>
                     </li>
                   ))}
                   <li>
-                    <Link href="/industries" onClick={close} className="font-semibold text-brand">
+                    <Link href={route("/industries")} onClick={close} className="font-semibold text-brand">
                       {tCommon("viewAllIndustries")}
                     </Link>
                   </li>
@@ -367,19 +377,19 @@ export default function Header() {
 
             {plainLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} onClick={close} className="block py-4 font-medium">
+                <Link href={route(l.href)} onClick={close} className="block py-4 font-medium">
                   {tCommon(l.label)}
                 </Link>
               </li>
             ))}
 
-            <li><Link href="/careers" onClick={close} className="block py-4 font-medium">Careers</Link></li>
-            <li><Link href="/management" onClick={close} className="block py-4 font-medium">{tCommon("management")}</Link></li>
-            <li><Link href="/projects" onClick={close} className="block py-4 font-medium">{tCommon("projects")}</Link></li>
+            <li><Link href={route("/careers")} onClick={close} className="block py-4 font-medium">Careers</Link></li>
+            <li><Link href={route("/management")} onClick={close} className="block py-4 font-medium">{tCommon("management")}</Link></li>
+            <li><Link href={route("/projects")} onClick={close} className="block py-4 font-medium">{tCommon("projects")}</Link></li>
 
             <li className="py-4">
               <Link
-                href="/contact?type=client"
+                href={route("/contact?type=client")}
                 onClick={close}
                 className="block rounded-full bg-brand px-6 py-3 text-center font-semibold text-white"
               >

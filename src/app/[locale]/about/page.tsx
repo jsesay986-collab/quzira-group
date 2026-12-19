@@ -1,6 +1,6 @@
 import { PHOTOS } from "@/lib/photos";
 import { wrap } from "@/lib/ui";
-import { createSeoMetadata } from "@/lib/seo";
+import { createSeoMetadata, localizedSitePath } from "@/lib/seo";
 import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
 import { ContactBand, PageHero, TextLink } from "@/components/ui";
@@ -14,7 +14,7 @@ export async function generateMetadata({
   return createSeoMetadata({
     title: "About",
     description:
-      "Learn how Quozira approaches customer care, customer experience and reliable business operations with thoughtful, people-led support.",
+      "Learn how Quozira supports customer service outsourcing, BPO and back-office operations for organisations in Senegal and across Africa.",
     path: "/about",
     locale,
   });
@@ -70,14 +70,19 @@ const functions = [
   ],
 ];
 
-export default function AboutPage() {
+export default async function AboutPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
   return (
     <>
       <PageHero
         crumbs={[{ label: "About" }]}
         eyebrow="Who we are"
-        title="Built around dependable service."
-        text="Quozira helps organisations serve customers well and manage essential operations with care, clarity and a willingness to keep improving."
+        title="A people-led BPO partner for Africa."
+        text="Quozira supports organisations in Senegal and across Africa with customer service outsourcing, call centre services and back-office operations, delivered through clear processes and accountable teams."
       />
       {/* Who we are */}
       <section
@@ -90,16 +95,18 @@ export default function AboutPage() {
 
           <div className="mt-6 space-y-5 text-lg leading-8 text-ink-soft">
             <p>
-              Quozira is a business services company. We started it with a
-              clear purpose: to help businesses serve their customers well and
-              manage essential operations with less strain.
+              Quozira is a business services company serving organisations in
+              Senegal and across Africa. Our purpose is to help businesses
+              serve their customers well and manage essential operations with
+              less strain.
             </p>
 
             <p>
-              We begin with customer care, customer experience and business
-              operations. Over time, we plan to add practical technology to our
-              services, always to support our people and never to replace the
-              human attention customers expect.
+              Our work focuses on customer care, customer experience and
+              business process outsourcing. We define scope, service standards
+              and escalation paths before delivery begins, and use practical
+              technology to support—not replace—the human attention customers
+              expect.
             </p>
 
             <p>
@@ -129,7 +136,7 @@ export default function AboutPage() {
 
             <p className="mt-5 max-w-md text-lg leading-8 text-white/80">
               To support organisations with professional customer care,
-              dependable business operations and practical solutions that
+              business process outsourcing and dependable operations that
               improve the customer experience.
             </p>
           </Reveal>
@@ -141,8 +148,8 @@ export default function AboutPage() {
 
             <p className="mt-5 max-w-md text-lg leading-8 text-white/80">
               To build Quozira into a trusted business services company,
-              bringing together customer experience, practical operations and
-              technology while maintaining the quality of our service.
+              bringing together customer service, BPO, practical operations
+              and technology while maintaining the quality of our service.
             </p>
           </Reveal>
         </div>
@@ -163,7 +170,7 @@ export default function AboutPage() {
                 I started Quozira with a simple observation: businesses succeed when they can depend on the systems and people behind them. Yet too many organisations struggle with the operational work that keeps everything running smoothly.
               </p>
               <p>
-                Customer care, business operations, administrative support—these are the foundations that let companies focus on what they do best. When they work well, customers notice. When they do not, growth suffers.
+                Customer care, business process outsourcing and administrative support—these are the foundations that let companies focus on what they do best. When they work well, customers notice. When they do not, growth suffers.
               </p>
               <p>
                 My goal is to build Quozira into a trusted partner for organisations that want to be dependable for their own customers. That means hiring capable people, setting clear standards, and keeping communication honest.
@@ -171,11 +178,14 @@ export default function AboutPage() {
               <p>
                 We are at the beginning of this journey. The foundation is in place, and I look forward to working with clients who share our commitment to quality and continuous improvement.
               </p>
+              <TextLink href={localizedSitePath(locale, "/management")}>
+                Explore our leadership and service teams
+              </TextLink>
             </div>
           </Reveal>
           <Reveal className="lg:order-1">
             <Photo
-              photo={PHOTOS.team}
+              photo={PHOTOS.contact}
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="aspect-[4/3] w-full rounded-lg"
             />
@@ -215,16 +225,24 @@ export default function AboutPage() {
         >
           <Reveal>
             <h2 className="font-serif text-3xl font-semibold leading-tight md:text-4xl">
-              How we are organised
+              Leadership and accountability
             </h2>
 
             <p className="mt-5 max-w-md text-lg leading-8 text-ink-soft">
-              These are the areas of responsibility within the company. As
-              Quozira grows, the structure will grow with it.
+              Our leadership model defines responsibility for customer service,
+              BPO operations, people, quality and technology. The Management
+              page outlines these roles and the principles that guide delivery.
             </p>
 
             <div className="mt-6">
-              <TextLink href="/why-quozira">Why Quozira</TextLink>
+              <div className="flex flex-wrap gap-x-6 gap-y-3">
+                <TextLink href={localizedSitePath(locale, "/management")}>
+                  Explore management
+                </TextLink>
+                <TextLink href={localizedSitePath(locale, "/why-quozira")}>
+                  Why Quozira
+                </TextLink>
+              </div>
             </div>
           </Reveal>
 
