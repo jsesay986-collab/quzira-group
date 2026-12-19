@@ -6,12 +6,20 @@ import { PHOTOS } from "@/lib/photos";
 import { wrap } from "@/lib/ui";
 import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata = createSeoMetadata({
-  title: "Customer Service and Operations Insights",
-  description:
-    "Practical guidance from Quozira on customer care, service quality, customer experience and dependable business operations.",
-  path: "/insights",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return createSeoMetadata({
+    title: "Customer Service and Operations Insights",
+    description:
+      "Practical guidance from Quozira on customer care, service quality, customer experience and dependable business operations.",
+    path: "/insights",
+    locale,
+  });
+}
 
 export default function InsightsPage() {
   return (

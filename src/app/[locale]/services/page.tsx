@@ -6,12 +6,20 @@ import { wrap } from "@/lib/ui";
 import { capabilities, services } from "@/lib/data";
 import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata = createSeoMetadata({
-  title: "Customer Experience and Business Operations Services",
-  description:
-    "Explore Quozira service areas across customer support, business operations, quality reporting, administration and practical digital solutions.",
-  path: "/services",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return createSeoMetadata({
+    title: "Customer Experience and Business Operations Services",
+    description:
+      "Explore Quozira service areas across customer support, business operations, quality reporting, administration and practical digital solutions.",
+    path: "/services",
+    locale,
+  });
+}
 
 export default function ServicesPage() {
   return (

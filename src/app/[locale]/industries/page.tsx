@@ -7,12 +7,20 @@ import { PageHero } from "@/components/ui";
 import { wrap } from "@/lib/ui";
 import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata = createSeoMetadata({
-  title: "Industries We Support",
-  description:
-    "Explore customer care and business operations support for retail, finance, telecoms, travel, technology, healthcare and other sectors.",
-  path: "/industries",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return createSeoMetadata({
+    title: "Industries We Support",
+    description:
+      "Explore customer care and business operations support for retail, finance, telecoms, travel, technology, healthcare and other sectors.",
+    path: "/industries",
+    locale,
+  });
+}
 
 export default function IndustriesPage() {
   return (

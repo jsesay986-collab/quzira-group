@@ -1,19 +1,25 @@
 import type { Metadata } from "next";
+import { defaultLocale, locales } from "@/i18n/config";
 
 export const SITE_URL = "https://www.quozira.com";
 export const SITE_NAME = "Quozira";
 export const SITE_DESCRIPTION =
-  "Quozira provides customer care, customer experience support, business operations and practical digital support for organisations.";
+  "Quozira provides business process outsourcing, customer service and back-office support for organisations in Senegal and across Africa.";
 export const SOCIAL_IMAGE = "/quozira-social.jpg";
 
 export function absoluteSiteUrl(path: string): string {
   return path === "/" ? SITE_URL : new URL(path, SITE_URL).toString();
 }
 
+export function localizedSitePath(locale: string, path: string): string {
+  return `/${locale}${path === "/" ? "" : path}`;
+}
+
 type SeoMetadataInput = {
   title: string;
   description: string;
   path: string;
+  locale: string;
   type?: "website" | "article";
 };
 
@@ -21,17 +27,29 @@ export function createSeoMetadata({
   title,
   description,
   path,
+  locale,
   type = "website",
 }: SeoMetadataInput): Metadata {
-  const url = absoluteSiteUrl(path);
+  const url = absoluteSiteUrl(localizedSitePath(locale, path));
   const image = absoluteSiteUrl(SOCIAL_IMAGE);
   const brandedTitle = `${title} | ${SITE_NAME}`;
+  const languages = Object.fromEntries([
+    ...locales.map((supportedLocale) => [
+      supportedLocale,
+      absoluteSiteUrl(localizedSitePath(supportedLocale, path)),
+    ]),
+    [
+      "x-default",
+      absoluteSiteUrl(localizedSitePath(defaultLocale, path)),
+    ],
+  ]);
 
   return {
-    title,
+    title: { absolute: brandedTitle },
     description,
     alternates: {
       canonical: url,
+      languages,
     },
     openGraph: {
       title: brandedTitle,
@@ -44,7 +62,7 @@ export function createSeoMetadata({
           url: image,
           width: 1200,
           height: 630,
-          alt: "Quozira",
+          alt: "Official QUOZIRA logo and brand tagline",
         },
       ],
     },

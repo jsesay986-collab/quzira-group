@@ -9,7 +9,7 @@ import { createBreadcrumbSchema } from "@/lib/structured-data";
 import { createSeoMetadata } from "@/lib/seo";
 
 interface ArticlePageProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }
 
 export function generateStaticParams() {
@@ -17,7 +17,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: ArticlePageProps) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const article = getArticleBySlug(slug);
 
   if (!article) {
@@ -28,12 +28,13 @@ export async function generateMetadata({ params }: ArticlePageProps) {
     title: article.title,
     description: article.summary,
     path: `/insights/${slug}`,
+    locale,
     type: "article",
   });
 }
 
 export default async function ArticleDetailPage({ params }: ArticlePageProps) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const article = getArticleBySlug(slug);
 
   if (!article) notFound();
@@ -45,7 +46,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
           { name: "Home", path: "/" },
           { name: "Insights", path: "/insights" },
           { name: article.title, path: `/insights/${slug}` },
-        ])}
+        ], locale)}
       />
       <PageHero
         crumbs={[{ label: "Insights", href: "/insights" }, { label: article.category }]}

@@ -3,12 +3,20 @@ import Reveal from "@/components/Reveal";
 import { ContactBand, PageHero } from "@/components/ui";
 import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata = createSeoMetadata({
-  title: "Project Approach",
-  description:
-    "Learn how Quozira plans and runs customer care, business operations and service quality projects, from the first conversation to continuous improvement.",
-  path: "/projects",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return createSeoMetadata({
+    title: "Project Approach",
+    description:
+      "Learn how Quozira plans and runs customer care, business operations and service quality projects, from the first conversation to continuous improvement.",
+    path: "/projects",
+    locale,
+  });
+}
 
 const steps = [
   {

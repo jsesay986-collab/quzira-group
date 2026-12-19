@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { capabilities, services } from "@/lib/data";
 import { industries } from "@/lib/industries-data";
 import { wrap } from "@/lib/ui";
@@ -37,6 +37,7 @@ const plainLinks = [
 ] as const;
 
 export default function Header() {
+  const locale = useLocale();
   const tCommon = useTranslations("common");
   const tNav = useTranslations("nav");
   const pathname = usePathname();
@@ -191,7 +192,7 @@ export default function Header() {
                                   .map((s) => (
                                     <li key={s.slug}>
                                       <Link
-                                        href={`/services/${s.slug}`}
+                                        href={`/${locale}/services/${s.slug}`}
                                         onClick={close}
                                         className="text-sm hover:text-brand"
                                       >
@@ -206,7 +207,7 @@ export default function Header() {
                         <div className="border-t border-silver-200 bg-silver-50">
                           <div className={`${wrap} py-4`}>
                             <Link
-                              href="/services"
+                              href={`/${locale}/services`}
                               onClick={close}
                               className="text-sm font-semibold text-brand hover:text-brand-dark"
                             >
@@ -330,13 +331,13 @@ export default function Header() {
                 <ul className="space-y-3 pb-4 pl-4">
                   {services.map((s) => (
                     <li key={s.slug}>
-                      <Link href={`/services/${s.slug}`} onClick={close} className="text-ink-soft">
+                      <Link href={`/${locale}/services/${s.slug}`} onClick={close} className="text-ink-soft">
                         {s.title}
                       </Link>
                     </li>
                   ))}
                   <li>
-                    <Link href="/services" onClick={close} className="font-semibold text-brand">
+                    <Link href={`/${locale}/services`} onClick={close} className="font-semibold text-brand">
                       {tCommon("viewAllServices")}
                     </Link>
                   </li>

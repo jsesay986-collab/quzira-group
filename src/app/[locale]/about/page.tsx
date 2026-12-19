@@ -5,12 +5,20 @@ import Photo from "@/components/Photo";
 import Reveal from "@/components/Reveal";
 import { ContactBand, PageHero, TextLink } from "@/components/ui";
 
-export const metadata = createSeoMetadata({
-  title: "About",
-  description:
-    "Learn how Quozira approaches customer care, customer experience and reliable business operations with thoughtful, people-led support.",
-  path: "/about",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return createSeoMetadata({
+    title: "About",
+    description:
+      "Learn how Quozira approaches customer care, customer experience and reliable business operations with thoughtful, people-led support.",
+    path: "/about",
+    locale,
+  });
+}
 
 const values = [
   {

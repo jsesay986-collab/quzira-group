@@ -53,7 +53,7 @@ export const SERVICE_IMAGES: Record<string, SitePhoto> = {
   },
   "business-process-outsourcing": {
     src: "/images/services/business-process-outsourcing.jpg",
-    alt: "A professional processing documents and data at a desk",
+    alt: "A back-office professional processing documents and data at a desk",
   },
   "workforce-operations": {
     src: "/images/services/workforce-operations.jpg",

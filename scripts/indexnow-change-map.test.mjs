@@ -57,8 +57,45 @@ test("maps page and content edits only to affected public routes", () => {
     ]
   );
   assert.deepEqual(
-    getChangedPublicPaths(["src/app/services/[slug]/page.tsx"], currentPaths),
+    getChangedPublicPaths(
+      ["src/app/[locale]/services/[slug]/page.tsx"],
+      currentPaths
+    ),
     ["/services", "/services/customer-care"]
+  );
+});
+
+test("maps edits to every localized route in the current sitemap", () => {
+  const localizedPaths = [
+    "/en",
+    "/en/about",
+    "/en/services",
+    "/en/services/customer-care",
+    "/fr",
+    "/fr/about",
+    "/fr/services",
+    "/fr/services/customer-care",
+  ];
+
+  assert.deepEqual(
+    getChangedPublicPaths(
+      ["src/app/[locale]/services/[slug]/page.tsx"],
+      localizedPaths
+    ),
+    [
+      "/en/services",
+      "/en/services/customer-care",
+      "/fr/services",
+      "/fr/services/customer-care",
+    ]
+  );
+  assert.deepEqual(
+    getChangedPublicPaths(["src/app/[locale]/about/page.tsx"], localizedPaths),
+    ["/en/about", "/fr/about"]
+  );
+  assert.deepEqual(
+    getChangedPublicPaths(["src/app/[locale]/page.tsx"], localizedPaths),
+    ["/en", "/fr"]
   );
 });
 

@@ -1,4 +1,5 @@
 import { articles } from "@/data/articles";
+import { locales } from "@/i18n/config";
 import { industries } from "@/lib/industries-data";
 import { serviceRouteAliases } from "@/lib/service-routes";
 
@@ -14,6 +15,7 @@ const staticPaths = [
   "/insights",
   "/careers",
   "/contact",
+  "/cookies",
   "/privacy",
   "/terms",
 ];
@@ -27,15 +29,29 @@ export const PUBLIC_PATHS = [
 
 const currentPublicPaths = new Set(PUBLIC_PATHS);
 const previousStaticPaths = new Set(staticPaths);
+const supportedLocales = new Set<string>(locales);
 const dynamicRouteSections = new Set(["services", "industries", "insights"]);
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+function unlocalizedPath(path: string): string {
+  const segments = path.slice(1).split("/");
+  if (!supportedLocales.has(segments[0])) {
+    return path;
+  }
+
+  return segments.length === 1 ? "/" : `/${segments.slice(1).join("/")}`;
+}
+
 export function isCurrentPublicPath(path: string): boolean {
-  return currentPublicPaths.has(path);
+  return (
+    currentPublicPaths.has(path) ||
+    currentPublicPaths.has(unlocalizedPath(path))
+  );
 }
 
 export function isSitemapPath(path: string): boolean {
-  if (currentPublicPaths.has(path) || previousStaticPaths.has(path)) {
+  const basePath = unlocalizedPath(path);
+  if (currentPublicPaths.has(basePath) || previousStaticPaths.has(basePath)) {
     return true;
   }
 
@@ -50,7 +66,7 @@ export function isSitemapPath(path: string): boolean {
     return false;
   }
 
-  const segments = path.slice(1).split("/");
+  const segments = basePath.slice(1).split("/");
   return (
     segments.length === 2 &&
     dynamicRouteSections.has(segments[0]) &&

@@ -18,10 +18,10 @@ export const serviceRouteAliases: Record<string, ServiceRoute> = {
       "Improve customer satisfaction through communication standards, feedback, follow-up and service quality.",
   },
   "business-process-outsourcing": {
-    catalogSlug: "business-administration",
-    title: "Business Process Outsourcing",
+    catalogSlug: "business-process-outsourcing",
+    title: "Business Process Outsourcing (BPO) Services in Africa",
     summary:
-      "Outsource selected administrative, customer service and operational tasks to a dependable support team.",
+      "BPO services in Senegal and across Africa, including customer service outsourcing, call centre services and back-office operations.",
   },
   "workforce-operations": {
     catalogSlug: "operations-management",

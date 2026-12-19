@@ -6,12 +6,20 @@ import { PHOTOS } from "@/lib/photos";
 import { wrap } from "@/lib/ui";
 import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata = createSeoMetadata({
-  title: "Contact",
-  description:
-    "Contact Quozira to discuss customer support, customer experience, business operations or partnership enquiries.",
-  path: "/contact",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return createSeoMetadata({
+    title: "Contact",
+    description:
+      "Contact Quozira to discuss customer support, customer experience, business operations or partnership enquiries.",
+    path: "/contact",
+    locale,
+  });
+}
 
 type Props = {
   searchParams: Promise<{ type?: string }>;

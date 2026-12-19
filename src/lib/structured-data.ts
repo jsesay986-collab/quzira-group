@@ -1,4 +1,4 @@
-import { absoluteSiteUrl } from "@/lib/seo";
+import { absoluteSiteUrl, localizedSitePath } from "@/lib/seo";
 
 type BreadcrumbItem = {
   name: string;
@@ -7,6 +7,7 @@ type BreadcrumbItem = {
 
 export function createBreadcrumbSchema(
   items: BreadcrumbItem[],
+  locale: string,
 ): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
@@ -15,7 +16,7 @@ export function createBreadcrumbSchema(
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: absoluteSiteUrl(item.path),
+      item: absoluteSiteUrl(localizedSitePath(locale, item.path)),
     })),
   };
 }

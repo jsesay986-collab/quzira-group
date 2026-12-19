@@ -10,12 +10,20 @@ import {
 import { createSeoMetadata } from "@/lib/seo";
 import { wrap } from "@/lib/ui";
 
-export const metadata = createSeoMetadata({
-  title: "Quozira Price List",
-  description:
-    "Quozira's clear price list for customer care and business operations support. All prices are in US dollars (USD).",
-  path: "/pricing",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return createSeoMetadata({
+    title: "Quozira Price List",
+    description:
+      "Quozira's clear price list for customer care and business operations support. All prices are in US dollars (USD).",
+    path: "/pricing",
+    locale,
+  });
+}
 
 export default function PricingPage() {
   return (

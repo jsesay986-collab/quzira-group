@@ -4,12 +4,20 @@ import { PageHero } from "@/components/ui";
 import { PHOTOS } from "@/lib/photos";
 import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata = createSeoMetadata({
-  title: "Management",
-  description:
-    "Learn how Quozira organises responsibilities, supports service teams and maintains consistent delivery standards.",
-  path: "/management",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return createSeoMetadata({
+    title: "Management",
+    description:
+      "Learn how Quozira organises responsibilities, supports service teams and maintains consistent delivery standards.",
+    path: "/management",
+    locale,
+  });
+}
 
 const departments = [
   {

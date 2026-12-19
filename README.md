@@ -1,24 +1,16 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QUOZIRA Website
 
-## Getting Started
+The multilingual website for QUOZIRA, featuring the official company logo, customer experience services and business process outsourcing for organisations in Senegal and across Africa.
 
-First, run the development server:
+## Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the site.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses Next.js with TypeScript and the App Router. System font stacks avoid a build-time dependency on an external font service.
+The project uses Next.js, TypeScript, the App Router and `next-intl`.
 
 ## SEO and analytics
 
@@ -53,16 +45,16 @@ Set `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET` server-si
 
 ## IndexNow
 
-The public routes in `src/lib/public-routes.ts` are shared by the generated sitemap and the IndexNow deployment callback. The callback is `POST /api/indexnow`; it is server-only and requires a bearer token in `INDEXNOW_DEPLOY_SECRET`. It accepts a JSON body containing:
+The public route templates in `src/lib/public-routes.ts` are localized in the generated sitemap for all supported languages. The IndexNow deployment callback is `POST /api/indexnow`; it is server-only and requires a bearer token in `INDEXNOW_DEPLOY_SECRET`. It accepts a JSON body containing:
 
 ```json
 {
-  "previousPaths": ["/", "/about"],
-  "changedPaths": ["/about"]
+  "previousPaths": ["/en", "/en/about"],
+  "changedPaths": ["/en/about"]
 }
 ```
 
-Provide the route paths from the sitemap published by the preceding deployment in `previousPaths`. The callback submits newly listed routes, explicitly changed routes, and routes removed from the previous sitemap in one IndexNow batch (up to 10,000 URLs). Removed sitemap entries are treated as deliberate deletions. `changedPaths` must be current public routes; private, unknown, and non-canonical paths are rejected. Send `{"previousPaths":[],"changedPaths":[],"initialSync":true}` only for a one-time initial submission. An empty change set returns `204` without contacting IndexNow.
+Provide the locale-prefixed paths from the sitemap published by the preceding deployment in `previousPaths`. The callback submits newly listed routes, explicitly changed routes, and routes removed from the previous sitemap in one IndexNow batch (up to 10,000 URLs). Removed sitemap entries are treated as deliberate deletions. `changedPaths` must be current public routes; private, unknown, and non-canonical paths are rejected. Send `{"previousPaths":[],"changedPaths":[],"initialSync":true}` only for a one-time initial submission. An empty change set returns `204` without contacting IndexNow.
 
 Configure these server-side environment variables in Vercel under **Project Settings → Environment Variables**, with the **Production** environment selected. Never prefix them with `NEXT_PUBLIC_`:
 
@@ -86,18 +78,3 @@ After adding both settings above, push this workflow to `main`. Vercel will buil
 Set verified phone, opening-hours and location values in `src/lib/data.ts` before publishing them. Blank optional contact fields are omitted from the site.
 
 The implemented service pages reflect the services currently described in the project, including AI-assisted customer service with human review. Software development is not advertised because the current service content does not establish that Quozira provides it.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

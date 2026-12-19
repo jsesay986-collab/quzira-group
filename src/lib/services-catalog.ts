@@ -215,6 +215,44 @@ export const serviceCatalog: Service[] = [
     ],
   },
   {
+    slug: "business-process-outsourcing",
+    title: "Business Process Outsourcing (BPO)",
+    category: "Business Operations",
+    summary:
+      "Business process outsourcing for customer service, call centre support and back-office operations in Senegal and across Africa.",
+    description:
+      "Quozira helps organisations in Senegal and across Africa outsource defined business processes. Services can include customer service outsourcing, call centre enquiry handling, back-office administration, document processing and operational coordination. We agree the scope, access, service hours, quality standards and escalation process before work begins.",
+    process: [
+      "Review the processes, customer needs, expected volumes and intended outcomes.",
+      "Agree the work scope, systems access, service hours and data-handling requirements.",
+      "Document procedures, approved customer information and escalation routes.",
+      "Confirm quality checks, reporting measures and points of contact.",
+      "Brief the assigned team on the agreed procedures before service launch.",
+      "Handle the in-scope customer requests and operational tasks.",
+      "Review quality and report service activity at agreed intervals.",
+    ],
+    features: [
+      "Customer service outsourcing through agreed communication channels",
+      "Call centre enquiry handling and customer follow-up",
+      "Back-office administration and document processing",
+      "Order, request and records management",
+      "Data entry and workflow coordination",
+      "Quality checks, escalation and service reporting",
+    ],
+    benefits: [
+      "Reduce recurring workload for in-house teams",
+      "Handle customer enquiries against agreed service standards",
+      "Use documented processes with clear ownership and escalation",
+      "Review service scope and capacity as business needs change",
+    ],
+    deliverables: [
+      "Agreed BPO scope and service plan",
+      "Documented workflows and escalation procedures",
+      "Task and customer-enquiry tracking",
+      "Quality and performance reports",
+    ],
+  },
+  {
     slug: "business-administration",
     title: "Business Administration and Management Support",
     category: "Business Operations",

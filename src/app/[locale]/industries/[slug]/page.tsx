@@ -8,7 +8,7 @@ import { createBreadcrumbSchema } from "@/lib/structured-data";
 import { createSeoMetadata } from "@/lib/seo";
 
 type Props = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 };
 
 export function generateStaticParams() {
@@ -16,7 +16,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const industry = industries.find((item) => item.slug === slug);
 
   if (!industry) {
@@ -27,11 +27,12 @@ export async function generateMetadata({ params }: Props) {
     title: industry.title,
     description: industry.description,
     path: `/industries/${slug}`,
+    locale,
   });
 }
 
 export default async function IndustryDetailPage({ params }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const industry = industries.find((item) => item.slug === slug);
 
   if (!industry) {
@@ -45,7 +46,7 @@ export default async function IndustryDetailPage({ params }: Props) {
           { name: "Home", path: "/" },
           { name: "Industries", path: "/industries" },
           { name: industry.title, path: `/industries/${slug}` },
-        ])}
+        ], locale)}
       />
       <PageHero
         crumbs={[{ label: "Industries", href: "/industries" }, { label: industry.title }]}

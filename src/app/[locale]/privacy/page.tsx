@@ -3,12 +3,20 @@ import { PageHero } from "@/components/ui";
 import { wrap } from "@/lib/ui";
 import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata = createSeoMetadata({
-  title: "Privacy Policy",
-  description:
-    "How Quozira collects, uses and protects personal information when you use this website or our services.",
-  path: "/privacy",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return createSeoMetadata({
+    title: "Privacy Policy",
+    description:
+      "How Quozira collects, uses and protects personal information when you use this website or our services.",
+    path: "/privacy",
+    locale,
+  });
+}
 
 const sections = [
   {

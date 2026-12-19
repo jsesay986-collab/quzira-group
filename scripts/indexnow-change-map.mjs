@@ -1,4 +1,16 @@
 const CANONICAL_ORIGIN = "https://www.quozira.com";
+const SUPPORTED_LOCALES = [
+  "en",
+  "fr",
+  "es",
+  "de",
+  "pt",
+  "ar",
+  "zh",
+  "ja",
+  "ru",
+  "hi",
+];
 
 function decodeXmlText(value) {
   return value
@@ -55,10 +67,23 @@ export function getChangedPublicPaths(changedFiles, currentPaths) {
   const changed = new Set();
   const add = (path) => {
     if (current.has(path)) changed.add(path);
+    const localizedSuffix = path === "/" ? "" : path;
+    for (const locale of SUPPORTED_LOCALES) {
+      const localizedPath = `/${locale}${localizedSuffix}`;
+      if (current.has(localizedPath)) changed.add(localizedPath);
+    }
   };
   const addSection = (section) => {
     for (const path of current) {
-      if (path === `/${section}` || path.startsWith(`/${section}/`)) {
+      if (
+        path === `/${section}` ||
+        path.startsWith(`/${section}/`) ||
+        SUPPORTED_LOCALES.some(
+          (locale) =>
+            path === `/${locale}/${section}` ||
+            path.startsWith(`/${locale}/${section}/`)
+        )
+      ) {
         changed.add(path);
       }
     }
@@ -123,7 +148,10 @@ export function getChangedPublicPaths(changedFiles, currentPaths) {
 
     const page = file.match(/^src\/app\/(.+\/)?page\.tsx$/);
     if (page) {
-      const segments = (page[1] ?? "").split("/").filter(Boolean);
+      const sourceSegments = (page[1] ?? "").split("/").filter(Boolean);
+      const localeIndex = sourceSegments.indexOf("[locale]");
+      const segments =
+        localeIndex >= 0 ? sourceSegments.slice(localeIndex + 1) : sourceSegments;
       const dynamicIndex = segments.findIndex((segment) =>
         /^\[.+\]$/.test(segment)
       );

@@ -11,12 +11,20 @@ import Reveal from "@/components/Reveal";
 import { Arrow, TextLink } from "@/components/ui";
 import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata = createSeoMetadata({
-  title: "Customer Experience and Business Operations",
-  description:
-    "Quozira provides customer experience, customer support and dependable business operations support for organisations seeking practical, people-led service.",
-  path: "/",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return createSeoMetadata({
+    title: "Customer Experience and BPO Services in Africa",
+    description:
+      "Quozira provides business process outsourcing, customer care and back-office support for organisations in Senegal and across Africa.",
+    path: "/",
+    locale,
+  });
+}
 
 export default async function Home({
   params,

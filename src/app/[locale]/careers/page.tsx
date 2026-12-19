@@ -4,12 +4,20 @@ import { PHOTOS } from "@/lib/photos";
 import { createSeoMetadata } from "@/lib/seo";
 import { wrap } from "@/lib/ui";
 
-export const metadata = createSeoMetadata({
-  title: "Careers",
-  description:
-    "Explore work with Quozira and submit an application for customer service, operations or other agreed opportunities.",
-  path: "/careers",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return createSeoMetadata({
+    title: "Careers",
+    description:
+      "Explore work with Quozira and submit an application for customer service, operations or other agreed opportunities.",
+    path: "/careers",
+    locale,
+  });
+}
 
 const jobCategories = [
   {

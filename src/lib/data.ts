@@ -68,21 +68,21 @@ export const services: Service[] = [
   },
   {
     slug: "business-process-outsourcing",
-    title: "Business process outsourcing",
+    title: "Business Process Outsourcing (BPO)",
     capability: "operate",
-    summary: "Back-office and administrative work handled reliably, so your team can focus.",
+    summary: "Customer service, call centre and back-office support for organisations in Senegal and across Africa.",
     intro:
-      "Routine operational work takes time that your team could spend on growth. We take on well-defined processes and run them to agreed quality standards, with a named contact for day-to-day questions.",
+      "Quozira helps organisations in Senegal and across Africa outsource defined customer service and back-office processes. We agree the scope, service standards, working arrangements and escalation routes before delivery begins.",
     offerings: [
-      "Back-office and administrative support",
-      "Data entry and document processing",
-      "Order and request processing",
-      "Workflow and operational coordination",
+      "Customer service outsourcing and call centre support",
+      "Back-office administration and document processing",
+      "Order, request and records processing",
+      "Workflow coordination and quality reporting",
     ],
     benefits: [
-      "Defined processes with agreed quality checks",
-      "Capacity that can be adjusted as your workload changes",
-      "A single point of contact for day-to-day questions",
+      "Processes delivered to agreed quality standards",
+      "Support capacity reviewed as your workload changes",
+      "Clear escalation routes and service reporting",
     ],
   },
   {

@@ -7,7 +7,12 @@ import { PageHero } from "@/components/ui";
 import { PHOTOS, SERVICE_IMAGES } from "@/lib/photos";
 import StructuredData from "@/components/StructuredData";
 import { createBreadcrumbSchema } from "@/lib/structured-data";
-import { absoluteSiteUrl, createSeoMetadata, SITE_URL } from "@/lib/seo";
+import {
+  absoluteSiteUrl,
+  createSeoMetadata,
+  localizedSitePath,
+  SITE_URL,
+} from "@/lib/seo";
 
 export function generateStaticParams() {
   return Object.keys(serviceRouteAliases).map((slug) => ({
@@ -16,11 +21,11 @@ export function generateStaticParams() {
 }
 
 type Props = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 };
 
 export async function generateMetadata({ params }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const route = serviceRouteAliases[slug];
 
   if (!route) {
@@ -31,13 +36,14 @@ export async function generateMetadata({ params }: Props) {
     title: route.title,
     description: route.summary,
     path: `/services/${slug}`,
+    locale,
   });
 }
 
 export default async function ServiceDetailPage({
   params,
 }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const route = serviceRouteAliases[slug];
 
   if (!route) {
@@ -52,6 +58,43 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
+  const isBpo = slug === "business-process-outsourcing";
+  const faqs = isBpo
+    ? [
+        {
+          question: "Which processes can Quozira outsource?",
+          answer:
+            "Depending on the agreed scope, BPO work can include customer service, call centre enquiry handling, back-office administration, document processing, order and request management, and workflow coordination.",
+        },
+        {
+          question: "Does Quozira provide BPO services in Senegal and across Africa?",
+          answer:
+            "Quozira works with organisations in Senegal and across Africa. Service availability, languages, working hours and channels are confirmed during scoping.",
+        },
+        {
+          question: "How are service quality and escalations managed?",
+          answer:
+            "Before launch, we agree procedures, response standards, quality checks, reporting measures and escalation contacts with your team.",
+        },
+      ]
+    : [
+        {
+          question: "What work is included?",
+          answer:
+            "The exact scope is agreed in writing. The activities above illustrate possible work and are not a guarantee of every capability.",
+        },
+        {
+          question: "How do you confirm service requirements?",
+          answer:
+            "We begin with a review of objectives, systems, working hours, approved information and escalation requirements before recommending a plan.",
+        },
+        {
+          question: "Can the service change over time?",
+          answer:
+            "Yes. Capacity, channels and procedures can be reviewed as your organisation's needs, volumes and priorities change.",
+        },
+      ];
+
   return (
     <>
       <StructuredData
@@ -62,7 +105,17 @@ export default async function ServiceDetailPage({
           serviceType: route.title,
           description: route.summary,
           provider: { "@id": `${SITE_URL}/#organization` },
-          url: absoluteSiteUrl(`/services/${slug}`),
+          url: absoluteSiteUrl(
+            localizedSitePath(locale, `/services/${slug}`)
+          ),
+          ...(isBpo
+            ? {
+                areaServed: [
+                  { "@type": "Country", name: "Senegal" },
+                  { "@type": "Continent", name: "Africa" },
+                ],
+              }
+            : {}),
         }}
       />
       <StructuredData
@@ -70,10 +123,13 @@ export default async function ServiceDetailPage({
           { name: "Home", path: "/" },
           { name: "Services", path: "/services" },
           { name: route.title, path: `/services/${slug}` },
-        ])}
+        ], locale)}
       />
       <PageHero
-        crumbs={[{ label: "Services", href: "/services" }, { label: route.title }]}
+        crumbs={[
+          { label: "Services", href: `/${locale}/services` },
+          { label: route.title },
+        ]}
         eyebrow="Quozira services"
         title={route.title}
         text={route.summary}
@@ -141,6 +197,41 @@ export default async function ServiceDetailPage({
         </aside>
       </section>
 
+      {isBpo && (
+        <section className="mx-auto max-w-7xl px-6 pb-16 md:pb-20">
+          <div className="max-w-3xl">
+            <p className="section-kicker">
+              Business process outsourcing in Senegal and across Africa
+            </p>
+            <h2 className="mt-4 font-serif text-3xl font-semibold text-navy-950 md:text-4xl">
+              Customer service outsourcing and back-office support
+            </h2>
+            <p className="mt-5 text-lg leading-8 text-ink-soft">
+              Quozira is a BPO company serving organisations in Senegal and
+              across Africa. Our business process outsourcing can include
+              customer service outsourcing, call centre services, back-office
+              processing and operational coordination. Each engagement is
+              scoped around your processes, agreed service hours, quality
+              requirements and customer needs.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-4">
+              <Link
+                href={`/${locale}/services/customer-care`}
+                className="font-semibold text-brand underline underline-offset-4 hover:text-brand-dark"
+              >
+                Customer care services
+              </Link>
+              <Link
+                href={`/${locale}/services/quality-reporting`}
+                className="font-semibold text-brand underline underline-offset-4 hover:text-brand-dark"
+              >
+                Quality assurance and reporting
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="border-y border-silver-200 bg-silver-50">
         <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
           <h2 className="font-serif text-3xl font-semibold text-navy-950 md:text-4xl">
@@ -199,20 +290,7 @@ export default async function ServiceDetailPage({
             </h2>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {[
-              {
-                question: "What work is included?",
-                answer: "The exact scope is agreed in writing. The activities above illustrate possible work and are not a guarantee of every capability.",
-              },
-              {
-                question: "How do you confirm service requirements?",
-                answer: "We begin with a review of objectives, systems, working hours, approved information and escalation requirements before recommending a plan.",
-              },
-              {
-                question: "Can the service change over time?",
-                answer: "Yes. Capacity, channels and procedures can be reviewed as your organisation's needs, volumes and priorities change.",
-              },
-            ].map((faq) => (
+            {faqs.map((faq) => (
               <article key={faq.question} className="rounded-2xl border border-silver-200 bg-white p-7">
                 <h3 className="text-lg font-bold text-navy-950">{faq.question}</h3>
                 <p className="mt-3 leading-7 text-ink-soft">{faq.answer}</p>
@@ -229,16 +307,16 @@ export default async function ServiceDetailPage({
           </h2>
 
           <p className="mt-5 max-w-2xl text-lg leading-8 text-white/75">
-            Tell us what your organisation needs. We will
-            discuss the service scope, working arrangements
-            and practical next steps.
+            {isBpo
+              ? "Tell us about the processes you want to outsource. We will discuss scope, service requirements and practical next steps."
+              : "Tell us what your organisation needs. We will discuss the service scope, working arrangements and practical next steps."}
           </p>
 
           <Link
-            href="/contact?type=client"
+            href={`/${locale}/contact?type=client`}
             className="mt-8 inline-flex rounded-md bg-white px-6 py-3 font-semibold text-navy-950 hover:bg-silver-100"
           >
-            Request a consultation
+            {isBpo ? "Discuss your BPO requirements" : "Request a consultation"}
           </Link>
         </div>
       </section>

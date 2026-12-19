@@ -4,7 +4,7 @@ import { Inter, Manrope } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { locales } from "@/i18n/config";
+import { defaultLocale, locales } from "@/i18n/config";
 
 import "../globals.css";
 
@@ -21,6 +21,7 @@ import {
   SITE_URL,
   SOCIAL_IMAGE,
   absoluteSiteUrl,
+  localizedSitePath,
 } from "@/lib/seo";
 
 const inter = Inter({
@@ -42,14 +43,14 @@ export function generateStaticParams() {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Customer care and business operations",
+    default: "Business Process Outsourcing and Customer Support in Africa",
     template: "%s | Quozira",
   },
   description: SITE_DESCRIPTION,
   openGraph: {
-    title: "Customer care and business operations | Quozira",
+    title: "Business Process Outsourcing and Customer Support in Africa | Quozira",
     description: SITE_DESCRIPTION,
-    url: absoluteSiteUrl("/"),
+    url: absoluteSiteUrl(localizedSitePath(defaultLocale, "/")),
     siteName: SITE_NAME,
     type: "website",
     images: [
@@ -57,13 +58,13 @@ export const metadata: Metadata = {
         url: SOCIAL_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Quozira",
+        alt: "Official QUOZIRA logo and brand tagline",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Customer care and business operations | Quozira",
+    title: "Business Process Outsourcing and Customer Support in Africa | Quozira",
     description: SITE_DESCRIPTION,
     images: [SOCIAL_IMAGE],
   },
@@ -113,18 +114,26 @@ export default async function LocaleLayout({
                     "@type": "Organization",
                     "@id": `${SITE_URL}/#organization`,
                     name: SITE_NAME,
-                    url: absoluteSiteUrl("/"),
+                    alternateName: "QUOZIRA",
+                    url: absoluteSiteUrl(localizedSitePath(defaultLocale, "/")),
                     description: SITE_DESCRIPTION,
+                    slogan: "Building a Better Tomorrow Together",
+                    areaServed: [
+                      { "@type": "Country", name: "Senegal" },
+                      { "@type": "Continent", name: "Africa" },
+                    ],
                     logo: {
                       "@type": "ImageObject",
                       url: absoluteSiteUrl("/quozira-logo.png"),
+                      width: 1775,
+                      height: 596,
                     },
                   },
                   {
                     "@type": "WebSite",
                     "@id": `${SITE_URL}/#website`,
                     name: SITE_NAME,
-                    url: absoluteSiteUrl("/"),
+                    url: absoluteSiteUrl(localizedSitePath(locale, "/")),
                     description: SITE_DESCRIPTION,
                     inLanguage: locale,
                     publisher: { "@id": `${SITE_URL}/#organization` },
