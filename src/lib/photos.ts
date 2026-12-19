@@ -10,7 +10,7 @@ export const PHOTOS = {
   },
   team: {
     src: "/images/about/team-meeting.jpg",
-    alt: "Business professionals collaborating in a meeting",
+    alt: "Professionals sharing ideas in a modern conference room",
   },
   band: {
     src: "/images/customer-support/team-collaboration.jpg",
@@ -18,24 +18,24 @@ export const PHOTOS = {
   },
   contact: {
     src: "/images/contact/meeting.jpg",
-    alt: "Business professionals meeting to discuss a project",
+    alt: "Black colleagues discussing work around a meeting table",
   },
   collab: {
     src: "/images/hero/team-collaboration.jpg",
-    alt: "Colleagues collaborating around a table in a bright office",
+    alt: "Colleagues working together on a laptop in a bright office",
   },
   editorial: [
     {
       src: "/images/editorial/article-1.jpg",
-      alt: "Colleagues planning a customer support workflow",
+      alt: "Professionals taking part in a meeting in a conference room",
     },
     {
       src: "/images/editorial/article-2.jpg",
-      alt: "A team reviewing information together",
+      alt: "A professional using a laptop in a bright shared workspace",
     },
     {
       src: "/images/editorial/article-3.jpg",
-      alt: "A team in a collaborative planning session",
+      alt: "Professionals discussing a project around a meeting table",
     },
   ] as SitePhoto[],
 };
@@ -57,7 +57,7 @@ export const SERVICE_IMAGES: Record<string, SitePhoto> = {
   },
   "workforce-operations": {
     src: "/images/services/workforce-operations.jpg",
-    alt: "A team planning and reviewing work together in a meeting",
+    alt: "Colleagues collaborating in a modern meeting room",
   },
   "quality-reporting": {
     src: "/images/services/quality-reporting.jpg",
@@ -65,7 +65,7 @@ export const SERVICE_IMAGES: Record<string, SitePhoto> = {
   },
   "digital-solutions": {
     src: "/images/services/digital-solutions.jpg",
-    alt: "Software professionals working together on computers",
+    alt: "Hands typing on a laptop displaying code",
   },
   "ai-assisted-customer-service": {
     src: "/images/services/ai-assisted-customer-service.jpg",
@@ -73,7 +73,7 @@ export const SERVICE_IMAGES: Record<string, SitePhoto> = {
   },
   "technical-support": {
     src: "/images/services/technical-support.jpg",
-    alt: "Two IT support professionals reviewing a screen together",
+    alt: "A professional working at a computer in a modern office",
   },
   "virtual-assistant-services": {
     src: "/images/services/virtual-assistant-services.jpg",
@@ -81,7 +81,7 @@ export const SERVICE_IMAGES: Record<string, SitePhoto> = {
   },
   "sales-support": {
     src: "/images/services/sales-support.jpg",
-    alt: "A team handling customer calls at a support desk",
+    alt: "A professional speaking on the phone in a bright office",
   },
   "ecommerce-operations": {
     src: "/images/services/ecommerce-operations.jpg",
@@ -89,7 +89,7 @@ export const SERVICE_IMAGES: Record<string, SitePhoto> = {
   },
   "multilingual-support": {
     src: "/images/services/multilingual-support.jpg",
-    alt: "A diverse team of colleagues working together in an office",
+    alt: "Professionals collaborating during an office meeting",
   },
   "finance-back-office": {
     src: "/images/services/finance-back-office.jpg",

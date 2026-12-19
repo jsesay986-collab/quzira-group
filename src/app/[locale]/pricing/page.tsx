@@ -23,7 +23,7 @@ export default function PricingPage() {
       <section className="relative isolate min-h-[360px] overflow-hidden bg-navy-950 md:min-h-[430px]">
         <PricingImage
           src="/images/pricing/hero.jpg"
-          alt="Quozira team collaborating in a bright workspace"
+          alt="Black professionals working together in a bright office"
           label="Quozira Price List"
           hero
         />

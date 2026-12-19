@@ -29,6 +29,28 @@ non-commercial purposes; no permission needed).
 | `industries/real-estate.jpg` | Modern residential buildings | images.unsplash.com/photo-1560518883-ce09059eeffa |
 | `industries/manufacturing.jpg` | Manufacturing facility workers | images.unsplash.com/photo-1565793298595-6a879b1d9492 |
 
+## Nappy
+
+Source: [Nappy](https://nappy.co) — Nappy's [license](https://nappy.co/license)
+states that photos are released under CC0, allowing commercial use and
+modification. Photographer credits are included as a courtesy.
+
+| File | Photographer | Subject | Source |
+| --- | --- | --- | --- |
+| `about/team-meeting.jpg` | WOCInTech | Team Meeting in a Conference Room | [Photo](https://nappy.co/photo/zyyU5YnUy2AOWYKTbnN1k) |
+| `contact/meeting.jpg` | liwordson | Office meeting | [Photo](https://nappy.co/photo/cTFuZftUIIZfy91UU-I-U) |
+| `editorial/article-1.jpg` | WOCInTech | Office Meeting in Boardroom | [Photo](https://nappy.co/photo/3Ql__R40_tCfcbX9JsWRj) |
+| `editorial/article-2.jpg` | Aspen | Woman Engaged in Laptop Work in an Office | [Photo](https://nappy.co/photo/Bnw9ZcaVXWXfCG9_vxE5l) |
+| `editorial/article-3.jpg` | WOCInTech | Business Meeting | [Photo](https://nappy.co/photo/KwHwRhry_9cnoZPPGtfdm) |
+| `hero/team-collaboration.jpg` | thirdandwonder | Working Man and Woman in Office with a Laptop | [Photo](https://nappy.co/photo/Mv7W1ReDkhhED0amBLluy) |
+| `industries/technology.jpg` | WOCInTech | WOCInTech | [Photo](https://nappy.co/photo/vJV72dpFx6_GLOJyUCp2_) |
+| `pricing/hero.jpg` | thirdandwonder | Black Men at the Office (Working) | [Photo](https://nappy.co/photo/P4mqJw-L5_13QbN0dKoGZ) |
+| `services/digital-solutions.jpg` | WOCInTech | WOCInTech | [Photo](https://nappy.co/photo/G97esKcLXCgrHcjPFwgc9) |
+| `services/multilingual-support.jpg` | WOCInTech | Office Meeting Session | [Photo](https://nappy.co/photo/JJXFPZ-TAjJI6JlE3qNZM) |
+| `services/sales-support.jpg` | c0fbf559 | Woman phone call | [Photo](https://nappy.co/photo/owfG9CfDHcaEAPaiE5b8m) |
+| `services/technical-support.jpg` | WOCInTech | WOCInTech (Microsoft) - 53 | [Photo](https://nappy.co/photo/DPLKr6B97ix3uGsUBoczb) |
+| `services/workforce-operations.jpg` | c0fbf559 | Meeting room | [Photo](https://nappy.co/photo/hAM_tI7fu6sv9B0i8xFwf) |
+
 ## Pexels
 
 Source: https://www.pexels.com — Pexels License (free to use for commercial and

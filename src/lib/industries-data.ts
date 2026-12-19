@@ -146,7 +146,7 @@ export const industries: Industry[] = [
       "Customer support and digital operations for technology businesses.",
     image: {
       src: "/images/industries/technology.jpg",
-      alt: "A technology team collaborating around computers",
+      alt: "Hands typing on a laptop displaying programming code",
     },
     introduction:
       "Quozira helps technology companies support their users, manage enquiries, coordinate service requests, and improve everyday business operations.",
