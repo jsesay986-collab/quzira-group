@@ -11,7 +11,6 @@ import "../globals.css";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
-import ChatWidget from "@/components/ChatWidget";
 import StructuredData from "@/components/StructuredData";
 import CookieConsent from "@/components/CookieConsent";
 import { LanguageProvider } from "@/contexts/LanguageContext";
@@ -162,8 +161,6 @@ export default async function LocaleLayout({
             <main id="main">{children}</main>
 
             <Footer />
-
-            <ChatWidget />
 
             <CookieConsent />
           </LanguageProvider>
