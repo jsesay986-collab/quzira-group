@@ -1,8 +1,32 @@
 # Image Credits
 
-All photographs used on this website are stored locally in `public/images/`.
-No images are hotlinked. Every image is used under a free licence that permits
-commercial use without attribution; attribution is provided here as a courtesy.
+Photographs used on this website are stored locally in `public/images/`; no
+images are hotlinked. Licensed stock images are used under free commercial-use
+terms, with attribution provided as a courtesy. Owner-supplied images are
+documented separately below.
+
+## User-provided QUOZIRA visuals
+
+These images were supplied by the site owner and optimized for web display.
+The careers image is cropped to omit its embedded slogan. Confirm the rights and
+accuracy of any branded people or premises before publication.
+
+| File | Subject |
+| --- | --- |
+| `hero/quozira-homepage-team.webp` | Illustrative QUOZIRA customer support team |
+| `customer-support/quozira-agent-portrait.webp` | Illustrative customer support representative |
+| `customer-support/quozira-contact-centre-team.webp` | Illustrative contact centre team |
+| `quozira/analytics-reporting.webp` | Analyst reviewing service performance dashboards |
+| `quozira/team-presentation.webp` | Team reviewing performance during a presentation |
+| `quozira/customer-care-phone.webp` | Customer support professional using a phone and laptop |
+| `quozira/virtual-assistant.webp` | Professional working at a desktop computer |
+| `quozira/customer-experience-collaboration.webp` | Colleagues collaborating on a customer experience project |
+| `quozira/ai-assisted-service.webp` | Human and robotic hands representing AI-assisted service |
+| `quozira/digital-workflow-tablet.webp` | Professional using a digital workflow on a tablet |
+| `quozira/technical-support.webp` | Professional receiving technical assistance at a laptop |
+| `quozira/leadership-team.webp` | Team discussing plans around a conference table |
+| `quozira/careers-professional.webp` | Professional working at a laptop |
+| `quozira/ecommerce-fulfilment.webp` | Worker preparing an e-commerce order for dispatch |
 
 ## Unsplash
 
@@ -83,5 +107,6 @@ non-commercial purposes; no permission needed).
 - `public/images/pricing/*.jpg` files are copies of the matching
   `public/images/services/*.jpg` photographs, used for the corresponding
   pricing categories on `/pricing`.
-- Photographs illustrate service environments and sectors. They do not depict
-  Quozira staff or premises.
+- Licensed stock photographs illustrate service environments and sectors; they
+  do not depict verified Quozira staff or premises. The user-provided branded
+  images above are used separately as illustrative visuals.

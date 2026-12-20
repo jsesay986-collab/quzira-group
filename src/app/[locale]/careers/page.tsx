@@ -71,7 +71,7 @@ export default function CareersPage() {
         eyebrow="Careers at Quozira"
         title="Build dependable service with people who care."
         text="We welcome thoughtful candidates who value clear communication, customer care and continuous improvement."
-        image={PHOTOS.team}
+        image={PHOTOS.careers}
       />
 
       <section className={`${wrap} py-16 md:py-24`}>

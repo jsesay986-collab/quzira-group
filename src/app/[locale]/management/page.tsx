@@ -84,7 +84,7 @@ export default function ManagementPage() {
         eyebrow="How we work"
         title="Clear accountability for customer service and BPO."
         text="Reliable customer service and business process outsourcing start with defined ownership. Quozira connects leadership, service teams, back-office operations and quality review through agreed responsibilities."
-        image={PHOTOS.band}
+        image={PHOTOS.team}
       />
 
       <section className={`${wrap} py-16 md:py-24`}>

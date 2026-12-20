@@ -5,12 +5,16 @@ export type SitePhoto = { src: string; alt: string };
 
 export const PHOTOS = {
   hero: {
-    src: "/images/services/business-process-outsourcing.jpg",
-    alt: "Black African business professional reviewing back-office documents at work",
+    src: "/images/hero/quozira-homepage-team.webp",
+    alt: "Illustrative QUOZIRA customer support team working together in a modern contact centre",
   },
   team: {
-    src: "/images/about/team-meeting.jpg",
-    alt: "Professionals sharing ideas in a modern conference room",
+    src: "/images/quozira/leadership-team.webp",
+    alt: "Illustrative QUOZIRA team discussing plans around a conference table",
+  },
+  careers: {
+    src: "/images/quozira/careers-professional.webp",
+    alt: "Illustrative professional working at a laptop in a modern office",
   },
   band: {
     src: "/images/customer-support/team-collaboration.jpg",
@@ -44,48 +48,48 @@ export const PHOTOS = {
    (see serviceRouteAliases in src/lib/service-routes.ts). */
 export const SERVICE_IMAGES: Record<string, SitePhoto> = {
   "customer-care": {
-    src: "/images/services/customer-care.jpg",
-    alt: "A customer care agent speaking on a headset in a support team",
+    src: "/images/quozira/customer-care-phone.webp",
+    alt: "Illustrative QUOZIRA customer support professional using a phone and laptop",
   },
   "customer-experience": {
-    src: "/images/services/customer-experience.jpg",
-    alt: "A customer support professional handling an enquiry by phone",
+    src: "/images/quozira/customer-experience-collaboration.webp",
+    alt: "Illustrative colleagues collaborating on a customer experience project",
   },
   "business-process-outsourcing": {
-    src: "/images/hero/contact-centre.jpg",
-    alt: "Customer support agents working together in a modern contact centre",
+    src: "/images/customer-support/quozira-contact-centre-team.webp",
+    alt: "Illustrative QUOZIRA contact centre team assisting customers at their workstations",
   },
   "workforce-operations": {
-    src: "/images/services/workforce-operations.jpg",
-    alt: "Colleagues collaborating in a modern meeting room",
+    src: "/images/quozira/team-presentation.webp",
+    alt: "Illustrative QUOZIRA team reviewing service performance during a presentation",
   },
   "quality-reporting": {
-    src: "/images/services/quality-reporting.jpg",
-    alt: "A professional analysing performance data on a monitor",
+    src: "/images/quozira/analytics-reporting.webp",
+    alt: "Illustrative QUOZIRA analyst reviewing service performance dashboards",
   },
   "digital-solutions": {
-    src: "/images/services/digital-solutions.jpg",
-    alt: "Hands typing on a laptop displaying code",
+    src: "/images/quozira/digital-workflow-tablet.webp",
+    alt: "Illustrative professional using a digital workflow on a tablet",
   },
   "ai-assisted-customer-service": {
-    src: "/images/services/ai-assisted-customer-service.jpg",
-    alt: "A human hand reaching toward a robotic hand, representing human-centred technology",
+    src: "/images/quozira/ai-assisted-service.webp",
+    alt: "A human hand reaching toward a robotic hand, representing AI-assisted service",
   },
   "technical-support": {
-    src: "/images/services/technical-support.jpg",
-    alt: "A professional working at a computer in a modern office",
+    src: "/images/quozira/technical-support.webp",
+    alt: "Illustrative technical-support professional pointing out information on a laptop",
   },
   "virtual-assistant-services": {
-    src: "/images/services/virtual-assistant-services.jpg",
-    alt: "Hands typing on a laptop keyboard at a workspace",
+    src: "/images/quozira/virtual-assistant.webp",
+    alt: "Illustrative QUOZIRA professional working at a desktop computer",
   },
   "sales-support": {
     src: "/images/services/sales-support.jpg",
     alt: "A professional speaking on the phone in a bright office",
   },
   "ecommerce-operations": {
-    src: "/images/services/ecommerce-operations.jpg",
-    alt: "A worker packing an order into a cardboard box",
+    src: "/images/quozira/ecommerce-fulfilment.webp",
+    alt: "Illustrative e-commerce worker preparing an order for dispatch",
   },
   "multilingual-support": {
     src: "/images/services/multilingual-support.jpg",
