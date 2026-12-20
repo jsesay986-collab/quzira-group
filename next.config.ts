@@ -23,11 +23,11 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com",
+              "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://original-quozira-workspace.vercel.app",
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: https: blob:",
               "font-src 'self' data:",
-              "connect-src 'self' https://www.google-analytics.com https://api.anthropic.com",
+              "connect-src 'self' https://www.google-analytics.com https://api.anthropic.com https://original-quozira-workspace.vercel.app",
               "frame-src 'self'",
               "object-src 'none'",
               "base-uri 'self'",
