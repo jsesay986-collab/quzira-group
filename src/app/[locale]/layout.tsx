@@ -130,8 +130,8 @@ export default async function LocaleLayout({
                     ],
                     logo: {
                       "@type": "ImageObject",
-                      url: absoluteSiteUrl("/quozira-logo-transparent.webp"),
-                      width: 1183,
+                      url: absoluteSiteUrl("/quozira-logo-blue-clean.webp"),
+                      width: 1181,
                       height: 294,
                     },
                   },
