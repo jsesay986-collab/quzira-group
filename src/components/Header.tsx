@@ -114,7 +114,7 @@ export default function Header() {
   const linkClass = (href: string) => {
     const base = "py-2 transition-colors";
     if (isTransparent) {
-      return `${base} hover:text-brand-light ${isActive(href) ? "text-brand-light" : "text-white"}`;
+      return `${base} hover:text-brand ${isActive(href) ? "text-brand" : "text-navy-900"}`;
     }
     return `${base} hover:text-brand ${isActive(href) ? "text-brand" : "text-navy-900"}`;
   };
@@ -130,22 +130,14 @@ export default function Header() {
     >
       <div className={`${wrap} flex items-center justify-between py-3.5`}>
         <Link href={route("/")} onClick={close} aria-label="QUOZIRA home" className="inline-flex items-center">
-          <div
-            className={`rounded-xl border px-2 py-1 shadow-[0_8px_28px_rgba(5,16,38,.18)] backdrop-blur-xl ${
-              isTransparent
-                ? "border-white/20 bg-white/[0.10]"
-                : "border-silver-200/80 bg-white/85"
-            }`}
-          >
-            <Image
-              src="/quozira-header-high-quality.png"
-              alt="QUOZIRA Official Logo"
-              width={1183}
-              height={294}
-              loading="eager"
-              className="h-11 w-auto sm:h-12"
-            />
-          </div>
+          <Image
+            src="/quozira-header-high-quality.png"
+            alt="QUOZIRA Official Logo"
+            width={1183}
+            height={294}
+            loading="eager"
+            className="h-11 w-auto sm:h-12"
+          />
         </Link>
 
         {/* Desktop navigation */}
@@ -176,7 +168,7 @@ export default function Header() {
                   onClick={() => setOpen(open === id ? null : id)}
                   className={`inline-flex items-center gap-1.5 py-2 transition-colors ${
                     isTransparent
-                      ? `hover:text-brand-light ${open === id ? "text-brand-light" : "text-white"}`
+                      ? `hover:text-brand ${open === id ? "text-brand" : "text-navy-900"}`
                       : `hover:text-brand ${open === id ? "text-brand" : "text-navy-900"}`
                   }`}
                 >
@@ -295,7 +287,7 @@ export default function Header() {
           onClick={close}
           className={`hidden shrink-0 rounded-full px-4 py-2.5 text-[13px] font-bold shadow-lg transition hover:-translate-y-0.5 xl:px-5 xl:text-sm ${
             isTransparent
-              ? "bg-white text-navy-950 shadow-white/20 hover:bg-silver-50"
+              ? "bg-brand text-white shadow-brand/20 hover:bg-brand-dark"
               : "bg-brand text-white shadow-brand/20 hover:bg-brand-dark"
           }`}
         >
@@ -313,7 +305,7 @@ export default function Header() {
             onClick={() => setMobileOpen(!mobileOpen)}
             className={`rounded-full border px-4 py-2 text-sm font-bold transition lg:hidden ${
               isTransparent
-                ? "border-white/30 bg-white/10 text-white backdrop-blur-sm hover:border-white/50 hover:bg-white/20"
+                  ? "border-silver-300 bg-white/70 text-navy-950 backdrop-blur-sm hover:border-brand hover:text-brand"
                 : "border-silver-300 bg-white text-navy-950 hover:border-brand hover:text-brand"
             }`}
           >
