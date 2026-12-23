@@ -14,12 +14,6 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#081a2c",
     icons: [
       {
-        src: "/quozira-q-transparent.svg",
-        sizes: "any",
-        type: "image/svg+xml",
-        purpose: "any",
-      },
-      {
         src: "/android-chrome-192.png",
         sizes: "192x192",
         type: "image/png",
