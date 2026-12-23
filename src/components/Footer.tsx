@@ -39,10 +39,10 @@ export function Footer() {
               className="inline-flex items-center overflow-hidden rounded-md"
             >
               <Image
-                src="/quozira-logo.webp"
+                src="/quozira-logo-transparent.webp"
                 alt="QUOZIRA Official Logo"
-                width={1200}
-                height={312}
+                width={1183}
+                height={294}
                 className="h-11 w-auto"
               />
             </Link>

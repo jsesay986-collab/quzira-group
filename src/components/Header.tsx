@@ -132,10 +132,10 @@ export default function Header() {
         <Link href={route("/")} onClick={close} aria-label="QUOZIRA home" className="inline-flex items-center">
           <div className="overflow-hidden rounded-md">
             <Image
-              src="/quozira-logo.webp"
+              src="/quozira-logo-transparent.webp"
               alt="QUOZIRA Official Logo"
-              width={1200}
-              height={312}
+              width={1183}
+              height={294}
               loading="eager"
               className="h-11 w-auto sm:h-12"
             />
