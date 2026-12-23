@@ -130,14 +130,14 @@ export default function Header() {
     >
       <div className={`${wrap} flex items-center justify-between py-3.5`}>
         <Link href={route("/")} onClick={close} aria-label="QUOZIRA home" className="inline-flex items-center">
-          <div className={`rounded-lg p-1.5 transition-colors ${isTransparent ? "bg-white/10 backdrop-blur-sm" : "bg-white"}`}>
+          <div className="overflow-hidden rounded-md">
             <Image
-              src="/quozira-logo.png"
-              alt="QUOZIRA"
-              width={1775}
-              height={596}
+              src="/quozira-logo.webp"
+              alt="QUOZIRA Official Logo"
+              width={1200}
+              height={312}
               loading="eager"
-              className="h-12 w-auto sm:h-[3.25rem]"
+              className="h-11 w-auto sm:h-12"
             />
           </div>
         </Link>

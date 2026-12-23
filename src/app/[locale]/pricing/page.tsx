@@ -49,7 +49,7 @@ export default function PricingPage() {
             Customer care and business operations support
           </p>
           <a
-            href="/Quozira-Price-List-EN-2026.pdf"
+            href="/Quozira_Price_List-v3.pdf"
             target="_blank"
             rel="noopener noreferrer"
             download

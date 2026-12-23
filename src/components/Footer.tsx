@@ -36,14 +36,14 @@ export function Footer() {
             <Link
               href="/"
               aria-label="QUOZIRA home"
-              className="inline-flex items-center rounded-lg bg-white p-1.5"
+              className="inline-flex items-center overflow-hidden rounded-md"
             >
               <Image
-                src="/quozira-logo.png"
-                alt="QUOZIRA"
-                width={1775}
-                height={596}
-                className="h-12 w-auto"
+                src="/quozira-logo.webp"
+                alt="QUOZIRA Official Logo"
+                width={1200}
+                height={312}
+                className="h-11 w-auto"
               />
             </Link>
 
