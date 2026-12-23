@@ -110,6 +110,36 @@ export default async function Home({
         </div>
       </section>
 
+      {locale === "en" && (
+        <section className="border-b border-silver-200 bg-navy-950 text-white">
+          <div className={`${wrap} py-16 md:py-20`}>
+            <Reveal className="max-w-3xl">
+              <p className="section-kicker text-brand-light">Built for international service delivery</p>
+              <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight md:text-5xl">
+                {tHome("internationalTitle")}
+              </h2>
+              <p className="mt-5 max-w-2xl text-lg leading-8 text-white/70">
+                {tHome("internationalText")}
+              </p>
+            </Reveal>
+            <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {[
+                [tHome("internationalPoint1Title"), tHome("internationalPoint1Text")],
+                [tHome("internationalPoint2Title"), tHome("internationalPoint2Text")],
+                [tHome("internationalPoint3Title"), tHome("internationalPoint3Text")],
+                [tHome("internationalPoint4Title"), tHome("internationalPoint4Text")],
+              ].map(([title, text], index) => (
+                <Reveal key={title} delay={index * 70} className="rounded-2xl border border-white/15 bg-white/[0.05] p-6 backdrop-blur-sm">
+                  <span className="text-xs font-bold tracking-[0.16em] text-brand-light">0{index + 1}</span>
+                  <h3 className="mt-4 text-lg font-bold">{title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-white/70">{text}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Core capabilities */}
       <section className={`${wrap} py-20 md:py-28`}>
         <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -150,6 +180,11 @@ export default async function Home({
             <p className="section-kicker">{tHome("servicesOverview")}</p>
             <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight text-navy-950 md:text-4xl">{tHome("servicesOverviewTitle")}</h2>
             <p className="mt-4 text-lg leading-8 text-ink-soft">{tHome("servicesOverviewText")}</p>
+            {locale === "en" && (
+              <p className="mt-3 text-sm font-semibold text-brand">
+                Choose a service to review scope, channels, delivery considerations and next steps.
+              </p>
+            )}
           </Reveal>
           <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
@@ -209,6 +244,11 @@ export default async function Home({
               <p className="section-kicker">{tHome("industryTitle")}</p>
               <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight text-navy-950 md:text-5xl">{tHome("industrySubtitle")}</h2>
               <p className="mt-5 max-w-xl text-lg leading-8 text-ink-soft">{tHome("industryText")}</p>
+              {locale === "en" && (
+                <p className="mt-3 max-w-xl text-sm font-semibold text-brand">
+                  Explore sector context, operating considerations and where Quozira may support your team.
+                </p>
+              )}
             </div>
             <TextLink href={route("/industries")}>{tCommon("viewAllIndustries")}</TextLink>
           </Reveal>
@@ -318,7 +358,10 @@ export default async function Home({
             <h2 className="mt-4 font-sans text-3xl font-bold leading-tight tracking-tight md:text-4xl">{tHome("ctaSubtitle")}</h2>
             <p className="mt-4 max-w-xl leading-7 text-white/80">{tHome("ctaText")}</p>
           </div>
-          <Link href={route("/contact?type=client")} className={`${btnLight} shrink-0 rounded-full px-7 py-3.5 shadow-xl`}>{tHero("requestConsultation")} <Arrow /></Link>
+          <div className="shrink-0">
+            <Link href={route("/contact?type=client")} className={`${btnLight} rounded-full px-7 py-3.5 shadow-xl`}>{tHero("requestConsultation")} <Arrow /></Link>
+            <p className="mt-3 text-center text-xs text-white/75">Typically responds within one business day</p>
+          </div>
         </div>
       </section>
     </>

@@ -40,9 +40,9 @@ export default function ContactPage({ searchParams }: Props) {
     <div className="bg-white text-ink">
       <PageHero
         crumbs={[{ label: "Contact" }]}
-        eyebrow="We are ready to listen"
-        title="Tell us what your team needs."
-        text="Whether you are looking for customer support, operational assistance or a partnership, start a conversation with our team."
+        eyebrow="Request a business consultation"
+        title="Plan the right support model for your operation."
+        text="Tell us about your customer or back-office needs, expected volume and desired start date. Our team will help assess scope and the practical next step."
         image={PHOTOS.contact}
       />
 
@@ -51,10 +51,9 @@ export default function ContactPage({ searchParams }: Props) {
           <div>
             <div className="mb-8">
               <p className="section-kicker">Get in touch</p>
-              <h2 className="mt-3 font-sans text-3xl font-bold tracking-tight text-navy-950">Send us a message</h2>
+              <h2 className="mt-3 font-sans text-3xl font-bold tracking-tight text-navy-950">Request a Business Consultation</h2>
               <p className="mt-3 max-w-xl text-ink-soft">
-                Complete the form below and tell us how Quozira can help your
-                organisation.
+                Share as much as you know today. We will use the details to prepare a focused discussion; an estimate is not required.
               </p>
             </div>
 

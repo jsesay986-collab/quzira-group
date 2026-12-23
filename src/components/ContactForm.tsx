@@ -161,14 +161,45 @@ export default function ContactForm({ defaultType }: { defaultType: string }) {
               <option>No preference</option>
             </select>
           </div>
+          <div>
+            <label htmlFor="monthlyVolume" className="font-semibold">Estimated monthly volume</label>
+            <select id="monthlyVolume" name="monthlyVolume" className={field} defaultValue="">
+              <option value="" disabled>Select an approximate volume</option>
+              <option>Under 500 interactions or tasks</option>
+              <option>500 - 2,000 interactions or tasks</option>
+              <option>2,000 - 10,000 interactions or tasks</option>
+              <option>More than 10,000 interactions or tasks</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div>
+            <label htmlFor="budgetRange" className="font-semibold">Indicative budget range</label>
+            <select id="budgetRange" name="budgetRange" className={field} defaultValue="">
+              <option value="" disabled>Select a range (optional)</option>
+              <option>Under USD 1,000 per month</option>
+              <option>USD 1,000 - 5,000 per month</option>
+              <option>USD 5,000 - 15,000 per month</option>
+              <option>More than USD 15,000 per month</option>
+              <option>Prefer to discuss</option>
+            </select>
+          </div>
         </div>
       )}
 
       <div>
         <label htmlFor="requirements" className="font-semibold">
-          Project requirements
+          Business needs and project requirements
         </label>
-        <textarea id="requirements" name="requirements" required minLength={20} maxLength={4000} rows={6} className={field} />
+        <textarea
+          id="requirements"
+          name="requirements"
+          required
+          minLength={20}
+          maxLength={4000}
+          rows={6}
+          className={field}
+          placeholder="Describe the customer or operational challenge, expected channels, volume, locations/time zones and the outcome you need."
+        />
       </div>
 
       <div>
@@ -181,7 +212,7 @@ export default function ContactForm({ defaultType }: { defaultType: string }) {
         disabled={status === "submitting"}
         className="rounded-md bg-brand px-8 py-3.5 font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-70"
       >
-        {status === "submitting" ? "Submitting…" : defaultType === "client" ? "Request a consultation" : "Send message"}
+        {status === "submitting" ? "Submitting…" : defaultType === "client" ? "Request a Business Consultation" : "Send message"}
       </button>
 
       {message && (

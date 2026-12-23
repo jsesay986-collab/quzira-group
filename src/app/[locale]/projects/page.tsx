@@ -62,6 +62,32 @@ export default function ProjectsPage() {
         </div>
       </section>
 
+      <section className="bg-silver-50">
+        <div className={`${wrap} py-16 md:py-24`}>
+          <div className="max-w-3xl">
+            <p className="section-kicker">Representative engagement examples</p>
+            <h2 className="mt-4 font-sans text-3xl font-bold tracking-tight text-navy-950 md:text-4xl">
+              How the operating model may be applied
+            </h2>
+            <p className="mt-5 text-lg leading-8 text-ink-soft">
+              These examples describe typical scopes; they are not claims of named client results. Approved client case studies and measured outcomes should replace or supplement them once verified.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            {[
+              ["Multi-channel customer care", "Plan, train and operate email, chat or messaging support to agreed response standards, with escalation and quality review."],
+              ["Back-office process support", "Document and run repetitive administrative tasks with checklists, access controls, reporting and exception handling."],
+              ["Quality improvement programme", "Review service interactions or processes, identify recurring issues and introduce coaching and workflow improvements."],
+            ].map(([title, text]) => (
+              <article key={title} className="rounded-2xl border border-silver-200 bg-white p-7">
+                <h3 className="text-xl font-bold text-navy-950">{title}</h3>
+                <p className="mt-3 leading-7 text-ink-soft">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <ContactBand
         title="Have a project in mind?"
         text="Describe what you need and we will explain how we would approach it."

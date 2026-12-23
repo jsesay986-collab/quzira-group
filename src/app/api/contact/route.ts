@@ -83,6 +83,8 @@ export async function POST(request: Request) {
   const preferredContactTime = cleanText(body.preferredContactTime, 50);
   const communicationChannel = cleanText(body.communicationChannel, 50);
   const startDate = cleanText(body.startDate, 20);
+  const monthlyVolume = cleanText(body.monthlyVolume, 100);
+  const budgetRange = cleanText(body.budgetRange, 100);
   const requirements = cleanText(body.requirements, 4000);
   const comments = cleanText(body.comments, 2000);
 
@@ -102,7 +104,7 @@ export async function POST(request: Request) {
 
   if (devMode) {
     console.log("[DEV MODE] Contact enquiry received (email not configured):", {
-      type, name, company, email, phone, country, industry, service, employees, preferredContactTime, communicationChannel, startDate,
+      type, name, company, email, phone, country, industry, service, employees, preferredContactTime, communicationChannel, startDate, monthlyVolume, budgetRange,
       requirements: requirements.slice(0, 200),
       comments: comments.slice(0, 200),
     });
@@ -138,6 +140,8 @@ export async function POST(request: Request) {
       `Preferred contact time: ${preferredContactTime || "Not provided"}`,
       `Preferred communication channel: ${communicationChannel || "Not provided"}`,
       `Expected start date: ${startDate || "Not provided"}`,
+      `Estimated monthly volume: ${monthlyVolume || "Not provided"}`,
+      `Indicative budget range: ${budgetRange || "Not provided"}`,
     ] : []),
     "",
     "Requirements:",
@@ -161,6 +165,8 @@ export async function POST(request: Request) {
     <p><strong>Preferred contact time:</strong> ${escapeHtml(preferredContactTime || "Not provided")}</p>
     <p><strong>Preferred communication channel:</strong> ${escapeHtml(communicationChannel || "Not provided")}</p>
     <p><strong>Expected start date:</strong> ${escapeHtml(startDate || "Not provided")}</p>
+    <p><strong>Estimated monthly volume:</strong> ${escapeHtml(monthlyVolume || "Not provided")}</p>
+    <p><strong>Indicative budget range:</strong> ${escapeHtml(budgetRange || "Not provided")}</p>
     ` : ""}
     <p><strong>Requirements:</strong><br>${escapeHtml(requirements).replace(/\r?\n/g, "<br>")}</p>
     <p><strong>Additional comments:</strong><br>${escapeHtml(comments || "Not provided").replace(/\r?\n/g, "<br>")}</p>
