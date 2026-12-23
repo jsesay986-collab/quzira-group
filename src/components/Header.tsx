@@ -138,9 +138,9 @@ export default function Header() {
             }`}
           >
             <Image
-              src="/quozira-logo-blue-clean.webp"
+              src="/quozira-header-transparent.webp"
               alt="QUOZIRA Official Logo"
-              width={1181}
+              width={1188}
               height={294}
               loading="eager"
               className="h-11 w-auto sm:h-12"
