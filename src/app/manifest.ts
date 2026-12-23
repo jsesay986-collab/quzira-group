@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#081a2c",
     icons: [
       {
-        src: "/quozira-q-favicon.svg",
+        src: "/quozira-q-transparent.svg",
         sizes: "any",
         type: "image/svg+xml",
         purpose: "any",
