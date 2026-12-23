@@ -120,7 +120,7 @@ export default function Header() {
   };
 
   const headerClass = isTransparent
-    ? "sticky top-0 z-50 border-b border-transparent bg-transparent"
+    ? "sticky top-0 z-50 border-b border-white/40 bg-white/78 shadow-[0_8px_30px_rgba(8,21,47,.06)] backdrop-blur-xl"
     : "sticky top-0 z-50 border-b border-silver-200/80 bg-white/95 shadow-[0_8px_30px_rgba(8,21,47,.04)] backdrop-blur-xl";
 
   return (
@@ -138,9 +138,9 @@ export default function Header() {
             }`}
           >
             <Image
-              src="/quozira-header-transparent.webp"
+              src="/quozira-header-high-quality.png"
               alt="QUOZIRA Official Logo"
-              width={1188}
+              width={1183}
               height={294}
               loading="eager"
               className="h-11 w-auto sm:h-12"
