@@ -57,15 +57,14 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   icons: {
     icon: [
-      { url: "/Quozira-Q-logo-transparent.svg?v=20261224", type: "image/svg+xml", sizes: "any" },
-      { url: "/quozira-q-new-48.png", sizes: "48x48", type: "image/png" },
-      { url: "/quozira-q-new-96.png", sizes: "96x96", type: "image/png" },
-      { url: "/quozira-q-new-144.png", sizes: "144x144", type: "image/png" },
-      { url: "/quozira-q-new-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/quozira-q-new-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon.png", sizes: "512x512", type: "image/png" },
     ],
-    shortcut: "/quozira-q-new-48.png",
-    apple: [{ url: "/quozira-q-new-apple-180.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
     title: "Business Process Outsourcing and Customer Support in Africa | QUOZIRA",
@@ -142,9 +141,9 @@ export default async function LocaleLayout({
                     ],
                     logo: {
                       "@type": "ImageObject",
-                      url: absoluteSiteUrl("/quozira-q-new-transparent.png"),
-                      width: 1066,
-                      height: 1066,
+                      url: absoluteSiteUrl("/quozira-logo-blue-clean.webp"),
+                      width: 1181,
+                      height: 294,
                     },
                   },
                   {
