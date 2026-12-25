@@ -37,6 +37,7 @@ export default function ChatWidget() {
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState("");
   const [language, setLanguage] = useState<"en" | "fr">("en");
+  const [followBottom, setFollowBottom] = useState(true);
   const messagesRef = useRef<HTMLDivElement>(null);
 
   const copy =
@@ -116,6 +117,7 @@ export default function ChatWidget() {
 
   function openChat() {
     dismissInvitation();
+    setFollowBottom(true);
     setOpen(true);
   }
 
@@ -158,9 +160,25 @@ export default function ChatWidget() {
   }, [open]);
 
   useEffect(() => {
+    if (!open || !followBottom) return;
     const target = messagesRef.current;
     if (target) target.scrollTop = target.scrollHeight;
-  }, [messages, agentTyping]);
+  }, [open, messages, agentTyping, followBottom]);
+
+  function handleMessagesScroll() {
+    const target = messagesRef.current;
+    if (!target) return;
+    const distanceFromBottom =
+      target.scrollHeight - target.scrollTop - target.clientHeight;
+    setFollowBottom(distanceFromBottom < 80);
+  }
+
+  function scrollToLatest() {
+    const target = messagesRef.current;
+    if (!target) return;
+    target.scrollTo({ top: target.scrollHeight, behavior: "smooth" });
+    setFollowBottom(true);
+  }
 
   async function sendMessage(event: FormEvent) {
     event.preventDefault();
@@ -210,7 +228,7 @@ export default function ChatWidget() {
         <section
           role="dialog"
           aria-label={copy.title}
-          className="mb-3 flex h-[min(620px,calc(100vh-100px))] w-[calc(100vw-32px)] max-w-[390px] flex-col overflow-hidden rounded-lg border border-silver-300 bg-white shadow-[0_24px_70px_rgba(8,26,44,.28)]"
+          className="relative mb-3 flex h-[min(620px,calc(100vh-100px))] w-[calc(100vw-32px)] max-w-[390px] flex-col overflow-hidden rounded-lg border border-silver-300 bg-white shadow-[0_24px_70px_rgba(8,26,44,.28)]"
         >
           <header className="flex items-start justify-between bg-navy-950 px-5 py-4 text-white">
             <div>
@@ -241,6 +259,7 @@ export default function ChatWidget() {
             ref={messagesRef}
             className="flex-1 overflow-y-auto bg-silver-50 px-4 py-4"
             aria-live="polite"
+            onScroll={handleMessagesScroll}
           >
             {aiState === "WAITING_FOR_AGENT" && (
               <p className="mb-3 rounded-md border border-brand/20 bg-brand-pale px-3 py-2 text-xs leading-5 text-navy-950">
@@ -292,6 +311,16 @@ export default function ChatWidget() {
               </div>
             )}
           </div>
+
+          {!followBottom && (
+            <button
+              type="button"
+              onClick={scrollToLatest}
+              className="absolute bottom-[92px] left-1/2 -translate-x-1/2 rounded-full border border-silver-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-950 shadow-md"
+            >
+              {language === "en" ? "Jump to latest" : "Voir les derniers"}
+            </button>
+          )}
 
           <div className="border-t border-silver-200 bg-white p-3">
             <button
