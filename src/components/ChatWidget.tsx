@@ -29,6 +29,7 @@ function formatTimestamp(value?: string) {
 
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
+  const [invitationVisible, setInvitationVisible] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [agentTyping, setAgentTyping] = useState(false);
   const [aiState, setAiState] = useState<WorkspaceMessages["aiState"]>("AI_ACTIVE");
@@ -44,6 +45,9 @@ export default function ChatWidget() {
           title: "QUOZIRA support",
           ai: "AI customer-support assistant",
           welcome: "Hello. I’m QUOZIRA’s virtual assistant. How can I help?",
+          invitationTitle: "How can we help?",
+          invitationText: "Questions about our services or need support? Let’s start a conversation.",
+          invitationAction: "Start chat",
           placeholder: "Write your message...",
           send: "Send",
           human: "Request a human agent",
@@ -66,6 +70,9 @@ export default function ChatWidget() {
           ai: "Assistant virtuel du service client",
           welcome:
             "Bonjour. Je suis l’assistant virtuel de QUOZIRA. Comment puis-je vous aider ?",
+          invitationTitle: "Comment pouvons-nous vous aider ?",
+          invitationText: "Une question sur nos services ou besoin d’assistance ? Commençons la conversation.",
+          invitationAction: "Démarrer le chat",
           placeholder: "Écrivez votre message...",
           send: "Envoyer",
           human: "Demander un agent humain",
@@ -83,6 +90,34 @@ export default function ChatWidget() {
           open: "Ouvrir le chat QUOZIRA",
           typing: "L’assistant écrit",
         };
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        if (window.sessionStorage.getItem("quozira-chat-invitation-dismissed") !== "true") {
+          setInvitationVisible(true);
+        }
+      } catch {
+        setInvitationVisible(true);
+      }
+    }, 2800);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  function dismissInvitation() {
+    setInvitationVisible(false);
+    try {
+      window.sessionStorage.setItem("quozira-chat-invitation-dismissed", "true");
+    } catch {
+      // The invitation remains hidden for the current component session.
+    }
+  }
+
+  function openChat() {
+    dismissInvitation();
+    setOpen(true);
+  }
 
   async function refresh() {
     try {
@@ -291,15 +326,46 @@ export default function ChatWidget() {
         </section>
       )}
 
+      {!open && invitationVisible && (
+        <div className="absolute bottom-[72px] right-0 w-[calc(100vw-32px)] max-w-[320px] rounded-lg border border-silver-200 bg-white p-4 shadow-[0_18px_50px_rgba(8,26,44,.22)]">
+          <button
+            type="button"
+            onClick={dismissInvitation}
+            className="absolute right-2.5 top-2.5 grid h-7 w-7 place-items-center rounded text-lg text-ink-soft hover:bg-silver-50 hover:text-navy-950"
+            aria-label={language === "en" ? "Dismiss chat invitation" : "Fermer l’invitation"}
+          >
+            ×
+          </button>
+          <p className="pr-7 text-sm font-bold text-navy-950">{copy.invitationTitle}</p>
+          <p className="mt-1.5 pr-2 text-sm leading-5 text-ink-soft">{copy.invitationText}</p>
+          <button
+            type="button"
+            onClick={openChat}
+            className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-brand hover:text-brand-dark"
+          >
+            {copy.invitationAction}
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      )}
+
       <button
         type="button"
-        onClick={() => setOpen(!open)}
+        onClick={() => (open ? setOpen(false) : openChat())}
         aria-expanded={open}
         aria-label={open ? copy.close : copy.open}
-        className="ml-auto flex h-14 items-center gap-2 rounded-md bg-navy-950 px-5 text-sm font-bold text-white shadow-[0_12px_35px_rgba(8,26,44,.28)]"
+        className="ml-auto flex h-14 items-center gap-2.5 rounded-full bg-navy-950 px-5 text-sm font-bold text-white shadow-[0_12px_35px_rgba(8,26,44,.28)] transition-transform hover:-translate-y-0.5"
       >
-        <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-teal" />
-        {open ? "×" : "Chat"}
+        {open ? (
+          <span aria-hidden="true" className="text-xl leading-none">×</span>
+        ) : (
+          <>
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8Z" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>{language === "en" ? "Chat with us" : "Parlons-nous"}</span>
+          </>
+        )}
       </button>
     </div>
   );
