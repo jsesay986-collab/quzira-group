@@ -110,9 +110,14 @@ export default function ChatWidget() {
   useEffect(() => {
     if (!open) return;
     fetch("/api/connect/session", { method: "POST" }).catch(() => undefined);
-    refresh();
+    const initialRefresh = window.setTimeout(() => {
+      void refresh();
+    }, 0);
     const interval = window.setInterval(refresh, 2000);
-    return () => window.clearInterval(interval);
+    return () => {
+      window.clearTimeout(initialRefresh);
+      window.clearInterval(interval);
+    };
     // refresh reads the current language only for status copy.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
@@ -217,9 +222,11 @@ export default function ChatWidget() {
                 {copy.queue}
               </p>
             )}
-            <div className="max-w-[85%] rounded-md rounded-bl-sm border border-silver-200 bg-white px-3.5 py-3 text-sm leading-6 text-navy-950">
-              {copy.welcome}
-            </div>
+            {messages.length === 0 && (
+              <div className="max-w-[85%] rounded-md rounded-bl-sm border border-silver-200 bg-white px-3.5 py-3 text-sm leading-6 text-navy-950">
+                {copy.welcome}
+              </div>
+            )}
             {messages.map((message, index) => {
               const visitor = message.sender_type === "visitor";
               return (
