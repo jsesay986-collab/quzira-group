@@ -50,38 +50,24 @@ export default async function Home({
     <>
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-navy-950 text-white">
-        <div aria-hidden="true" className="absolute inset-0">
-          <Photo
-            photo={PHOTOS.hero}
-            loading="eager"
-            fetchPriority="high"
-            sizes="100vw"
-            className="h-full w-full"
-          />
-        </div>
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/80 to-navy-950/45"
-        />
-        <div aria-hidden="true" className="editorial-grid absolute inset-0 opacity-40" />
-        <div className={`${wrap} relative flex min-h-[620px] flex-col justify-center py-20 md:min-h-[720px] md:py-28`}>
-          <div className="max-w-3xl">
+        <div className={`${wrap} grid min-h-[580px] items-stretch gap-10 py-12 md:min-h-[620px] md:py-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16`}>
+          <div className="flex flex-col justify-center">
             <p className="section-kicker text-brand-light animate-rise">{tHero("kicker")}</p>
-            <h1 className="mt-7 font-sans text-[2.6rem] font-bold leading-[1.04] tracking-[-0.045em] sm:text-6xl lg:text-[4.4rem] animate-rise" style={{ "--d": "90ms" } as CSSProperties}>
+            <h1 className="mt-5 max-w-3xl font-sans text-[2.65rem] font-bold leading-[1.05] tracking-[-0.035em] sm:text-5xl lg:text-[3.75rem] animate-rise" style={{ "--d": "90ms" } as CSSProperties}>
               {tHero("title")}
             </h1>
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-white/80 md:text-xl md:leading-9 animate-rise" style={{ "--d": "180ms" } as CSSProperties}>
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-white/78 animate-rise" style={{ "--d": "180ms" } as CSSProperties}>
               {tHero("subtitle")}
             </p>
-            <div className="mt-9 flex flex-wrap gap-3 animate-rise" style={{ "--d": "270ms" } as CSSProperties}>
-              <Link href={route("/services/business-process-outsourcing")} className={`${btnLight} rounded-full px-7 py-3.5 shadow-lg`}>
+            <div className="mt-8 flex flex-wrap gap-3 animate-rise" style={{ "--d": "270ms" } as CSSProperties}>
+              <Link href={route("/services/business-process-outsourcing")} className={`${btnLight}`}>
                 {tHero("exploreServices")} <Arrow />
               </Link>
-              <Link href={route("/contact?type=client")} className={`${btnPrimary} rounded-full px-7 py-3.5 shadow-lg shadow-brand/25`}>
+              <Link href={route("/contact?type=client")} className={`${btnPrimary}`}>
                 {tHero("requestConsultation")}
               </Link>
             </div>
-            <p className="mt-5 text-sm text-white/75">
+            <p className="mt-5 text-sm text-white/70">
               {tCommon("contact")}:{" "}
               <a
                 href={`mailto:${SITE.businessEmail}`}
@@ -90,6 +76,15 @@ export default async function Home({
                 {SITE.businessEmail}
               </a>
             </p>
+          </div>
+          <div className="hidden self-end lg:block">
+            <Photo
+              photo={PHOTOS.hero}
+              loading="eager"
+              fetchPriority="high"
+              sizes="45vw"
+              className="h-[520px] w-full border-l border-t border-white/15"
+            />
           </div>
         </div>
       </section>
@@ -129,7 +124,7 @@ export default async function Home({
                 [tHome("internationalPoint3Title"), tHome("internationalPoint3Text")],
                 [tHome("internationalPoint4Title"), tHome("internationalPoint4Text")],
               ].map(([title, text], index) => (
-                <Reveal key={title} delay={index * 70} className="rounded-2xl border border-white/15 bg-white/[0.05] p-6 backdrop-blur-sm">
+                <Reveal key={title} delay={index * 70} className="border-t border-white/20 py-5">
                   <span className="text-xs font-bold tracking-[0.16em] text-brand-light">0{index + 1}</span>
                   <h3 className="mt-4 text-lg font-bold">{title}</h3>
                   <p className="mt-3 text-sm leading-6 text-white/70">{text}</p>

@@ -285,10 +285,10 @@ export default function Header() {
         <Link
           href={route("/contact?type=client")}
           onClick={close}
-          className={`hidden shrink-0 rounded-full px-4 py-2.5 text-[13px] font-bold shadow-lg transition hover:-translate-y-0.5 xl:px-5 xl:text-sm ${
+          className={`hidden shrink-0 rounded-md px-4 py-2.5 text-[13px] font-bold transition xl:px-5 xl:text-sm ${
             isTransparent
-              ? "bg-brand text-white shadow-brand/20 hover:bg-brand-dark"
-              : "bg-brand text-white shadow-brand/20 hover:bg-brand-dark"
+              ? "bg-brand text-white hover:bg-brand-dark"
+              : "bg-brand text-white hover:bg-brand-dark"
           }`}
         >
           {tCommon("requestConsultation")}
@@ -303,9 +303,9 @@ export default function Header() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className={`rounded-full border px-4 py-2 text-sm font-bold transition lg:hidden ${
+            className={`rounded-md border px-3 py-2 text-sm font-bold transition lg:hidden ${
               isTransparent
-                  ? "border-silver-300 bg-white/70 text-navy-950 backdrop-blur-sm hover:border-brand hover:text-brand"
+                  ? "border-silver-300 bg-white text-navy-950 hover:border-brand hover:text-brand"
                 : "border-silver-300 bg-white text-navy-950 hover:border-brand hover:text-brand"
             }`}
           >
@@ -389,7 +389,7 @@ export default function Header() {
               <Link
                 href={route("/contact?type=client")}
                 onClick={close}
-                className="block rounded-full bg-brand px-6 py-3 text-center font-semibold text-white"
+                className="block rounded-md bg-brand px-6 py-3 text-center font-semibold text-white"
               >
                 {tCommon("requestConsultation")}
               </Link>

@@ -25,21 +25,16 @@ const linkClass = "transition-colors hover:text-white";
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-navy-950 text-white/70">
-      <div
-        aria-hidden="true"
-        className="absolute -right-32 -top-56 h-[34rem] w-[34rem] rounded-full border border-white/[0.06]"
-      />
-
       <div className={`${wrap} relative py-16 md:py-20`}>
         <div className="grid gap-12 border-b border-white/10 pb-14 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div className="max-w-sm">
             <Link
               href="/"
               aria-label="QUOZIRA home"
-              className="inline-flex items-center rounded-xl border border-white/10 bg-white/[0.06] px-2 py-1 shadow-[0_10px_30px_rgba(0,0,0,.18)] backdrop-blur-xl"
+              className="inline-flex items-center"
             >
               <Image
-                src="/quozira-logo-blue-clean.webp"
+                src="/quozira-header-high-quality.png"
                 alt="QUOZIRA Official Logo"
                 width={1181}
                 height={294}

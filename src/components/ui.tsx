@@ -55,11 +55,8 @@ export function PageHero({
   eyebrow?: string;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy-950 text-white">
-      <div aria-hidden="true" className="editorial-grid absolute inset-0 opacity-60" />
-      <div aria-hidden="true" className="absolute -right-36 -top-56 h-[34rem] w-[34rem] rounded-full border border-white/10" />
-      <div aria-hidden="true" className="absolute -right-12 -top-32 h-[26rem] w-[26rem] rounded-full border border-white/10" />
-      <div className={`${wrap} relative grid items-center gap-12 py-14 md:py-20 ${image ? "lg:grid-cols-[1.1fr_0.9fr] lg:py-24" : "lg:min-h-[22rem]"}`}>
+    <section className="relative isolate overflow-hidden border-b border-navy-800 bg-navy-950 text-white">
+      <div className={`${wrap} relative grid items-center gap-10 py-12 md:py-16 ${image ? "lg:grid-cols-[1.1fr_0.9fr] lg:py-20" : "lg:min-h-[20rem]"}`}>
         <div className="max-w-3xl">
           <nav aria-label="Breadcrumb" className="text-sm text-white/60">
             <ol className="flex flex-wrap items-center gap-2">
@@ -72,28 +69,18 @@ export function PageHero({
               ))}
             </ol>
           </nav>
-          <p className="section-kicker mt-8 text-brand-light">{eyebrow ?? "Quozira · People-first support"}</p>
-          <h1 className="mt-5 max-w-4xl font-sans text-4xl font-bold leading-[1.04] tracking-[-0.045em] md:text-6xl lg:text-[4.25rem]">
+          <p className="section-kicker mt-7 text-brand-light">{eyebrow ?? "QUOZIRA · People-first support"}</p>
+          <h1 className="mt-4 max-w-4xl font-sans text-4xl font-bold leading-[1.06] tracking-[-0.035em] md:text-5xl lg:text-6xl">
             {title}
           </h1>
-          {text && <p className="mt-6 max-w-2xl text-lg leading-8 text-white/75 md:text-xl">{text}</p>}
+          {text && <p className="mt-5 max-w-2xl text-lg leading-8 text-white/75">{text}</p>}
         </div>
         {image ? (
           <div className="relative mx-auto w-full max-w-xl lg:mx-0">
-            <div aria-hidden="true" className="absolute -inset-4 rounded-[2rem] bg-brand/25 blur-2xl" />
-            <Photo photo={image} sizes="(min-width: 1024px) 42vw, 100vw" loading="eager" fetchPriority="high" className="relative aspect-[5/4] w-full rounded-[1.5rem] border border-white/15 shadow-2xl shadow-black/30" />
-            <div className="absolute -bottom-5 left-5 right-5 rounded-xl border border-white/15 bg-navy-900/90 p-4 shadow-xl backdrop-blur-md sm:left-auto sm:right-6 sm:w-64">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-light">The Quozira approach</p>
-              <p className="mt-2 text-sm leading-6 text-white/85">Clear plans. Thoughtful people. Better everyday service.</p>
-            </div>
+            <Photo photo={image} sizes="(min-width: 1024px) 42vw, 100vw" loading="eager" fetchPriority="high" className="relative aspect-[5/4] w-full border border-white/15" />
+            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-white/55">QUOZIRA service delivery</p>
           </div>
-        ) : (
-          <div aria-hidden="true" className="relative hidden h-56 lg:block">
-            <div className="absolute right-8 top-2 h-48 w-48 rounded-full border border-white/15" />
-            <div className="absolute right-16 top-10 h-32 w-32 rounded-full border border-brand-light/50" />
-            <div className="absolute right-[5.5rem] top-[4.5rem] h-20 w-20 rounded-full bg-gradient-to-br from-brand to-teal shadow-[0_0_70px_rgba(39,93,245,.45)]" />
-          </div>
-        )}
+        ) : null}
       </div>
     </section>
   );
